@@ -1,0 +1,348 @@
+{% extends "base.html" %}
+{% block title %}
+Значення усіх карт Таро
+{% endblock %}
+
+{% block head %}
+<meta name="description" content="Детальний путівник по картах Таро: значення Старших і Малих Арканів, символіка, поради для гадання та розкриття сенсу карт.">
+<meta name="keywords" content="Таро, карти Таро, значення карт Таро, Старші Аркани, Малі Аркани, символіка карт, гадання онлайн, Таро онлайн">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://tarot-online.com.ua/taro-meaning">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="Значення усіх карт Таро">
+<meta property="og:description" content="Детальний путівник по картах Таро: значення Старших і Малих Арканів, символіка, поради для гадання та розкриття сенсу карт.">
+<meta property="og:url" content="https://tarot-online.com.ua/taro-meaningo">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Значення усіх карт Таро">
+<meta name="twitter:description" content="Детальний путівник по картах Таро: значення Старших і Малих Арканів, символіка, поради для гадання та розкриття сенсу карт.">
+{% endblock %}
+
+{% block content %}
+  <section id="hero" class="relative w-full overflow-hidden  text-white">
+
+    <div id="card-bg" class="absolute inset-0 overflow-hidden z-0 pointer-events-none"></div>
+    <div class="absolute inset-0 bg-black/70 z-0"></div>
+
+    <div class="relative z-10 flex justify-center bg-gradient-to-b from-transparent to-black/100 mt-40 h-full">
+      <div data-aos="fade-up" data-aos-duration="1000" class="container mx-auto px-4 mb-16">
+        <h1 class="text-4xl md:text-5xl font-bold bg-clip-text mb-4">Достовірні значення карт Таро</h1>
+        <p class="text-white/80 text-lg max-w-3xl">
+          Наш детальний путівник по Таро допоможе вам розкрити сенс та символіку кожної карти, від потужних архетипів Старших Арканів до тонких нюансів Малих Арканів. Для кожної карти ви знайдете високоякісне зображення, ключові символи та детальний опис значень у прямому та перевернутому положенні. Крім того, ми надаємо практичні поради щодо тлумачення карт у різних сферах життя: кохання, кар’єра, фінанси та особистий розвиток. Використовуйте наші значення карт Таро для точного гадання та глибокого розуміння послань колоди.
+        </p>
+      </div>
+    </div>
+
+  </section>
+
+ <section data-aos="fade-up" data-aos-duration="1200" class="container mx-auto  px-4">
+  <h2 class=" text-3xl font-semibold">Значення карт Таро</h2>
+  <div class="flex flex-wrap gap-4 mt-4">
+
+    <a href="#arcan" class="flex flex-row gap-2 items-center p-2 bg-purple-950/50 rounded-xl text-center cursor-pointer text-gray-200 hover:scale-105 transition transform">
+      <div class="w-16 h-16">
+        <img src="/static/cards/02-TheHighPriestess.png" alt="" class="w-full h-full object-cover rounded-xl">
+      </div>
+      <span class="text-sm font-semibold">СТАРШІ АРКАНИ</span>
+    </a>
+
+    <a href="#wands" class="flex flex-row gap-2 items-center p-2 bg-purple-950/50 rounded-xl text-center cursor-pointer text-gray-200  hover:scale-105 transition transform">
+      <div class="w-16 h-16">
+        <img src="/static/cards/Wands08.png" alt="" class="w-full h-full object-cover rounded-xl">
+      </div>
+      <span class="text-sm font-semibold">ЖЕЗЛИ</span>
+    </a>
+
+    <a href="#cups" class="flex flex-row gap-2 items-center p-2 bg-purple-950/50 rounded-xl text-center cursor-pointer text-gray-200  hover:scale-105 transition transform">
+      <div class="w-16 h-16">
+        <img src="/static/cards/Cups08.png" alt="" class="w-full h-full object-cover rounded-xl">
+      </div>
+      <span class="text-sm font-semibold">КУБКИ</span>
+    </a>
+
+    <a href="#swords" class="flex flex-row gap-2 items-center p-2 bg-purple-950/50 rounded-xl text-center cursor-pointer text-gray-200  hover:scale-105 transition transform">
+      <div class="w-16 h-16">
+        <img src="/static/cards/Swords06.png" alt="" class="w-full h-full object-cover rounded-xl">
+      </div>
+      <span class="text-sm font-semibold">МЕЧІ</span>
+    </a>
+
+    <a href="#pentacles" class="flex flex-row gap-2 items-center p-2 bg-purple-950/50 rounded-xl text-center cursor-pointer text-gray-200  hover:scale-105 transition transform">
+      <div class="w-16 h-16">
+        <img src="/static/cards/Pentacles04.png" alt="" class="w-full h-full object-cover rounded-xl">
+      </div>
+      <span class="text-sm font-semibold">ПЕНТАКЛІ</span>
+    </a>
+
+  </div>
+</section>
+
+  <section data-aos="fade-up" data-aos-duration="1500" class="w-full mt-16 bg-[#0E0011]  flex items-center min-h-[50vh]">
+   <div class="container mx-auto px-4 pb-16">
+    <div class="flex items-start justify-center">
+     <div>
+         <h2 class="mt-16 text-3xl font-semibold">Старші Аркани</h3>
+        <p class="max-w-xl mt-2 text-white/80 text-lg">Старші Аркани Таро складають основу всієї колоди та символізують ключові життєві етапи, глибокі трансформації й універсальні архетипи людського досвіду. Ці карти відображають важливі події, доленосні рішення та духовні уроки, які формують шлях людини. Кожен Аркан несе потужне смислове навантаження та відкриває новий рівень розуміння себе і світу. Робота зі Старшими Арканами дозволяє побачити загальну картину життя, усвідомити приховані процеси та отримати глибоке символічне керівництво для особистого зростання і розвитку.</p>
+    </div>
+    <div class="hidden relative md:block md:relative w-full max-w-md mx-auto">
+    <img src="/static/cards/00-TheFool.png" 
+        class="absolute top-0 left-0 w-32 sm:w-56 rotate-[-10deg] z-10 shadow-lg rounded-lg">
+    <img src="/static/cards/04-TheEmperor.png" 
+        class="absolute top-4 left-6 w-32 sm:w-56 rotate-[8deg] z-20 shadow-lg rounded-lg">
+    <img src="/static/cards/02-TheHighPriestess.png" 
+        class="absolute top-8 left-12 w-32 sm:w-56 rotate-[-5deg] z-30 shadow-lg rounded-lg">
+    <img src="/static/cards/08-Strength.png" 
+        class="absolute top-12 left-18 w-32 sm:w-56 rotate-[12deg] z-40 shadow-lg rounded-lg">
+    </div>
+   </div>
+   </div>
+  </section>
+  <section data-aos="fade-up" data-aos-duration="1000" class="container mx-auto px-4 mt-16">
+   <div id="arcan" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4">
+     {% for card in categories['arcan'] %}
+    <a href="/taro-card/{{ card.slug }}" class="bg-purple-950/50 rounded-xl p-3 text-center hover:scale-105 transition cursor-pointer block">
+        <img src="/static{{ card.image }}" class="w-full rounded-lg mb-2">
+        <h3 class="font-semibold">{{ card.name_ua }}</h3>
+        <p class="text-sm text-white/70 break-words whitespace-normal">{{ card.keywords | join(", ") }}</p>
+    </a>
+    {% endfor %}
+   </div>
+  </section>
+
+  <section data-aos="fade-up" data-aos-duration="1000" class="w-full mt-16 bg-[#0E0011]  flex items-center min-h-[50vh]">
+   <div class="container mx-auto px-4 pb-16">
+    <div class="flex items-start justify-center">
+     <div>
+         <h2 class="mt-16 text-3xl font-semibold">Масть Жезлів</h3>
+        <p class="max-w-xl mt-2 text-white/80 text-lg">Масть Жезлів у системі Таро уособлює внутрішній вогонь, енергію дії та прагнення до самореалізації. Вона асоціюється зі стихією вогню та відображає ініціативу, амбіції, творчий імпульс і бажання рухатися вперед. Карти Жезлів часто з’являються у розкладах, коли мова йде про нові починання, розвиток ідеї або потребу зробити сміливий крок. Їхнє тлумачення допомагає розкрити потенціал, знайти мотивацію та зрозуміти, де варто діяти рішуче, щоб досягти поставлених цілей і реалізувати особисте покликання.</p>
+    </div>
+    <div class="hidden relative md:block md:relative w-full max-w-md mx-auto">
+    <img src="/static/cards/Wands01.png" 
+        class="absolute top-0 left-0 w-32 sm:w-56 rotate-[-20deg] z-10 shadow-lg rounded-lg">
+    <img src="/static/cards/Wands06.png" 
+        class="absolute top-4 left-6 w-32 sm:w-56 rotate-[38deg] z-20 shadow-lg rounded-lg">
+    <img src="/static/cards/Wands03.png" 
+        class="absolute top-8 left-12 w-32 sm:w-56 rotate-[-5deg] z-30 shadow-lg rounded-lg">
+    <img src="/static/cards/Wands09.png" 
+        class="absolute top-12 left-18 w-32 sm:w-56 rotate-[16deg] z-40 shadow-lg rounded-lg">
+    </div>
+   </div>
+   </div>
+  </section>
+    <section data-aos="fade-up" data-aos-duration="1000" class="container mx-auto px-4 mt-16">
+        <div id="wands" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4">
+        {% for card in categories['wands'] %}
+        <a href="/taro-card/{{ card.slug }}" class="bg-purple-950/50 rounded-xl p-3 text-center hover:scale-105 transition cursor-pointer block">
+            <img src="/static{{ card.image }}" class="w-full rounded-lg mb-2">
+            <h3 class="font-semibold">{{ card.name_ua }}</h3>
+            <p class="text-sm text-white/70 break-words whitespace-normal">{{ card.keywords | join(", ") }}</p>
+        </a>
+        {% endfor %}
+        </div>
+  </section>
+
+    <section data-aos="fade-up" data-aos-duration="1000" class="w-full mt-16 bg-[#0E0011] flex items-center min-h-[50vh]">
+   <div class="container mx-auto px-4 pb-16">
+    <div class="flex items-start justify-center">
+     <div>
+         <h2 class="mt-16 text-3xl font-semibold">Масть Кубків</h3>
+        <p class="max-w-xl mt-2 text-white/80 text-lg">Масть Кубків у Таро занурює у світ почуттів, емоцій та внутрішніх переживань. Пов’язана зі стихією води, вона символізує любов, інтуїцію, співчуття та духовний зв’язок. Карти цієї масті розкривають емоційний стан людини, її стосунки з іншими та глибокі потреби серця. Інтерпретація Кубків допомагає краще зрозуміти власні почуття, налагодити гармонійні взаємини та знайти внутрішній баланс. Вони часто вказують на важливість щирості, довіри та емоційної відкритості у житті.</p>
+    </div>
+    <div class="hidden relative md:block md:relative w-full max-w-md mx-auto">
+    <img src="/static/cards/Cups01.png" 
+        class="absolute top-0 left-0 w-32 sm:w-56 rotate-[-5deg] z-10 shadow-lg rounded-lg">
+    <img src="/static/cards/Cups02.png" 
+        class="absolute top-4 left-6 w-32 sm:w-56 rotate-[8deg] z-20 shadow-lg rounded-lg">
+    <img src="/static/cards/Cups03.png" 
+        class="absolute top-8 left-12 w-32 sm:w-56 rotate-[-45deg] z-30 shadow-lg rounded-lg">
+    <img src="/static/cards/Cups06.png" 
+        class="absolute top-12 left-18 w-32 sm:w-56 rotate-[-16deg] z-40 shadow-lg rounded-lg">
+    </div>
+   </div>
+   </div>
+  </section>
+  <section data-aos="fade-up" data-aos-duration="1000" class="container mx-auto px-4 mt-16">
+   <div id="cups" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4">
+    {% for card in categories['cups'] %}
+        <a href="/taro-card/{{ card.slug }}" class="bg-purple-950/50 rounded-xl p-3 text-center hover:scale-105 transition cursor-pointer block">
+            <img src="/static{{ card.image }}" class="w-full rounded-lg mb-2">
+            <h3 class="font-semibold">{{ card.name_ua }}</h3>
+            <p class="text-sm text-white/70 break-words whitespace-normal">{{ card.keywords | join(", ") }}</p>
+        </a>
+        {% endfor %}
+   </div>
+  </section>
+
+    <section data-aos="fade-up" data-aos-duration="1000" class="w-full mt-16 bg-[#0E0011] flex items-center min-h-[50vh]">
+   <div class="container mx-auto px-4 pb-16">
+    <div class="flex items-start justify-center">
+     <div>
+         <h2 class="mt-16 text-3xl font-semibold">Масть Мечів</h3>
+        <p class="max-w-xl mt-2 text-white/80 text-lg">Масть Мечів у Таро пов’язана з мисленням, словами та силою розуму. Вона асоціюється зі стихією повітря та відображає логіку, аналіз, конфлікти і прийняття рішень. Карти Мечів показують ситуації, де ключову роль відіграють думки, переконання та комунікація. Їхнє тлумачення допомагає розплутати складні обставини, побачити правду та усвідомити наслідки власних виборів. Масть Мечів часто вказує на внутрішню боротьбу або зовнішні виклики, закликаючи до ясності, чесності та відповідальності за прийняті рішення.</p>
+    </div>
+    <div class="hidden relative md:block md:relative w-full max-w-md mx-auto">
+    <img src="/static/cards/Swords01.png" 
+        class="absolute top-0 left-0 w-32 sm:w-56 rotate-[-15deg] z-10 shadow-lg rounded-lg">
+    <img src="/static/cards/Swords04.png" 
+        class="absolute top-4 left-6 w-32 sm:w-56 rotate-[-2deg] z-20 shadow-lg rounded-lg">
+    <img src="/static/cards/Swords03.png" 
+        class="absolute top-8 left-12 w-32 sm:w-56 rotate-[45deg] z-30 shadow-lg rounded-lg">
+    <img src="/static/cards/Swords08.png" 
+        class="absolute top-12 left-18 w-32 sm:w-56 rotate-[16deg] z-40 shadow-lg rounded-lg">
+    </div>
+   </div>
+   </div>
+  </section>
+  <section data-aos="fade-up" data-aos-duration="1000" class="container mx-auto px-4 mt-16">
+   <div id="swords" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4">
+    {% for card in categories['swords'] %}
+        <a href="/taro-card/{{ card.slug }}" class="bg-purple-950/50 rounded-xl p-3 text-center hover:scale-105 transition cursor-pointer block">
+            <img src="/static{{ card.image }}" class="w-full rounded-lg mb-2">
+            <h3 class="font-semibold">{{ card.name_ua }}</h3>
+            <p class="text-sm text-white/70 break-words whitespace-normal">{{ card.keywords | join(", ") }}</p>
+        </a>
+        {% endfor %}
+   </div>
+  </section>
+
+    <section data-aos="fade-up" data-aos-duration="1000" class="w-full mt-16 bg-[#0E0011] flex items-center min-h-[50vh]">
+   <div class="container mx-auto px-4 pb-16">
+    <div class="flex items-start justify-center">
+     <div>
+         <h2 class="mt-16 text-3xl font-semibold">Масть Пентаклів</h3>
+        <p class="max-w-xl mt-2 text-white/80 text-lg">Масть Пентаклів у Таро зосереджується на реальному, відчутному боці життя — грошах, роботі, стабільності, ресурсах і фізичному добробуті. Вона тісно пов’язана зі стихією землі та символізує наполегливість, відповідальність і поступовий розвиток. Карти цієї масті показують, як людина будує фундамент свого життя, розпоряджається матеріальними благами та досягає довготривалих результатів. Тлумачення Пентаклів допомагає краще зрозуміти фінансові перспективи, професійні можливості та питання безпеки, надаючи практичні орієнтири для досягнення стабільності й впевненості у майбутньому.</p>
+    </div>
+    <div class="hidden relative md:block md:relative w-full max-w-md mx-auto">
+    <img src="/static/cards/Pentacles01.png" 
+        class="absolute top-0 left-0 w-32 sm:w-56 rotate-[-15deg] z-10 shadow-lg rounded-lg">
+    <img src="/static/cards/Pentacles02.png" 
+        class="absolute top-4 left-6 w-32 sm:w-56 rotate-[18deg] z-20 shadow-lg rounded-lg">
+    <img src="/static/cards/Pentacles03.png" 
+        class="absolute top-8 left-12 w-32 sm:w-56 rotate-[-35deg] z-30 shadow-lg rounded-lg">
+    <img src="/static/cards/Pentacles10.png" 
+        class="absolute top-12 left-18 w-32 sm:w-56 rotate-[-16deg] z-40 shadow-lg rounded-lg">
+    </div>
+   </div>
+   </div>
+  </section>
+  <section data-aos="fade-up" data-aos-duration="1000" class="container mx-auto px-4 mt-16">
+   <div id="pentacles" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4 mb-16">
+    {% for card in categories['pentacles'] %}
+        <a href="/taro-card/{{ card.slug }}" class="bg-purple-950/50 rounded-xl p-3 text-center hover:scale-105 transition cursor-pointer block">
+            <img src="/static{{ card.image }}" class="w-full rounded-lg mb-2">
+            <h3 class="font-semibold">{{ card.name_ua }}</h3>
+            <p class="text-sm text-white/70 break-words whitespace-normal">{{ card.keywords | join(", ") }}</p>
+        </a>
+        {% endfor %}
+   </div>
+  </section>
+
+<a href="#hero" id="scroll-top" 
+   class="fixed bottom-8 right-8 w-12 h-12 bg-purple-700 text-white rounded-full shadow-lg flex items-center justify-center opacity-0 pointer-events-none transition-opacity duration-300 hover:bg-purple-500 hover:scale-110 z-50">
+  <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 15l7-7 7 7" />
+  </svg>
+</a>
+
+<script>
+  const scrollBtn = document.getElementById('scroll-top');
+
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 1000) {
+      scrollBtn.classList.remove('opacity-0', 'pointer-events-none');
+      scrollBtn.classList.add('opacity-100');
+    } else {
+      scrollBtn.classList.add('opacity-0', 'pointer-events-none');
+      scrollBtn.classList.remove('opacity-100');
+    }
+  });
+</script>
+
+
+<script>
+const images = [
+"/static/cards/00-TheFool.png",
+  "/static/cards/01-TheMagician.png",
+  "/static/cards/03-TheEmpress.png",
+  "/static/cards/06-TheLovers.png",
+  "/static/cards/07-TheChariot.png",
+  "/static/cards/09-TheHermit.png",
+  "/static/cards/11-Justice.png",
+  "/static/cards/Wands01.png",
+  "/static/cards/Wands04.png",
+  "/static/cards/Wands07.png",
+  "/static/cards/Wands10.png",
+  "/static/cards/Cups01.png",
+  "/static/cards/Cups03.png",
+  "/static/cards/Cups06.png",
+  "/static/cards/Cups09.png",
+  "/static/cards/Swords01.png",
+  "/static/cards/Swords02.png",
+  "/static/cards/Swords04.png",
+  "/static/cards/Swords09.png",
+  "/static/cards/Pentacles07.png",
+  "/static/cards/Pentacles08.png",
+  "/static/cards/CardBacks.png",
+  "/static/cards/CardBacks.png"
+];
+
+const container = document.getElementById("card-bg");
+
+const CARD_W = 120;
+const CARD_H = 190;
+const GAP = 16;
+
+// скільки колонок вміщається по ширині
+const cols = Math.floor(window.innerWidth / (CARD_W + GAP));
+const rows = Math.floor(window.innerHeight / (CARD_H + GAP)) + 3;
+
+// створюємо масив колонок
+const columns = [];
+
+for (let c = 0; c < cols; c++) {
+  const speed = 0.2 + Math.random() * 0.8; // швидкість кожної колонки
+  const imgs = [];
+
+  for (let r = 0; r < rows; r++) {
+    const img = document.createElement("img");
+    img.src = images[Math.floor(Math.random() * images.length)];
+    img.className = "absolute opacity-60 rounded-xl shadow-lg";
+    img.style.width = CARD_W + "px";
+    img.style.height = CARD_H + "px";
+    img.style.left = c * (CARD_W + GAP) + "px";
+    img.style.top = r * (CARD_H + GAP) + "px";
+
+    container.appendChild(img);
+    imgs.push(img);
+  }
+
+  columns.push({ imgs, speed });
+}
+
+// анімація
+function animate() {
+  columns.forEach(col => {
+    col.imgs.forEach(img => {
+      let y = parseFloat(img.style.top);
+      y += col.speed;
+
+      if (y > window.innerHeight) {
+        // Знаходимо найвищу картку в цій колонці
+        let minY = Math.min(...col.imgs.map(i => parseFloat(i.style.top)));
+        // Ставимо цю картку над нею
+        y = minY - (CARD_H + GAP);
+        // Випадково змінюємо картку
+        img.src = images[Math.floor(Math.random() * images.length)];
+      }
+
+      img.style.top = y + "px";
+    });
+  });
+
+  requestAnimationFrame(animate);
+}
+
+animate();
+</script>
+{% endblock %}

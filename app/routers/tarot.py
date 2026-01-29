@@ -1,0 +1,87 @@
+import random
+from fastapi import APIRouter, Request, HTTPException
+from fastapi.responses import HTMLResponse, Response
+from fastapi.templating import Jinja2Templates
+
+from app.core.data_loader import load_tarot_cards
+
+router = APIRouter()
+templates = Jinja2Templates(directory="app/templates")
+
+tarot_data, cards_by_slug = load_tarot_cards()
+
+@router.get("/taro-online", response_class=HTMLResponse)
+async def taro(request: Request):
+    cards = tarot_data.copy()
+    random.shuffle(cards)
+    return templates.TemplateResponse("taro.html", {
+        "request": request,
+        "cards": cards
+    })
+
+@router.get("/taro-meaning") 
+async def about(request: Request): 
+    categories = { "arcan": [c for c in tarot_data if 0 <= c.get("id", -1) <= 21],
+    "wands": [c for c in tarot_data if c.get("suit") == "wands"], 
+    "cups": [c for c in tarot_data if c.get("suit") == "cups"], 
+    "swords": [c for c in tarot_data if c.get("suit") == "swords"], 
+    "pentacles": [c for c in tarot_data if c.get("suit") == "pentacles"] 
+} 
+    return templates.TemplateResponse("about.html", {"request": request, "categories": categories})
+
+@router.get("/taro-yes-or-no", response_class=HTMLResponse)
+async def yes_no(request: Request):
+    cards = tarot_data.copy()
+    random.shuffle(cards)
+    return templates.TemplateResponse("yes_no.html", {
+        "request": request,
+        "cards": cards
+    })
+
+@router.get("/taro-card/{card_slug}", response_class=HTMLResponse)
+async def card_page(request: Request, card_slug: str):
+    card = cards_by_slug.get(card_slug)
+    if not card:
+        raise HTTPException(status_code=404, detail="Card not found")
+    return templates.TemplateResponse("card.html", {
+        "request": request,
+        "card": card
+    })
+
+
+@router.get("/sitemap.xml", response_class=Response)
+async def sitemap(request: Request):
+    base_url = "https://tarot-online.com.ua"  
+    static_pages = [
+        "/", 
+        "/taro-online", 
+        "/taro-meaning", 
+        "/taro-yes-or-no"
+    ]
+    
+    urls = "".join([
+        f"""
+        <url>
+            <loc>{base_url}{page}</loc>
+            <priority>0.9</priority>
+            <changefreq>weekly</changefreq>
+        </url>
+        """ for page in static_pages
+    ])
+    
+    for card in tarot_data:
+        urls += f"""
+        <url>
+            <loc>{base_url}/taro-card/{card['slug']}</loc>
+            <priority>0.8</priority>
+            <changefreq>monthly</changefreq>
+        </url>
+        """
+    
+    xml_content = f"""<?xml version="1.0" encoding="UTF-8"?>
+    <urlset xmlns="https://www.sitemaps.org/schemas/sitemap/0.9">
+        {urls}
+    </urlset>
+    """
+    
+    return Response(content=xml_content, media_type="application/xml")

@@ -1,0 +1,195 @@
+{% extends "base.html" %}
+
+{% block title %}{{ card.name_ua }} — Значення карти Таро{% endblock %}
+
+{% block head %}
+<meta name="description" content="Дізнайтеся повне значення карти Таро {{ card.name_ua }}: ключові сенси, пряме та перевернуте положення, символіка, вплив на любов, кар’єру та фінанси, астрологія та стихія.">
+<meta name="keywords" content="{{ card.name_ua }}, {{ card.name }}, значення карти Таро, Таро онлайн, гадання Таро, карта Таро {{ card.name_ua }}, символіка карти Таро, пряма та перевернута карта">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://tarot-online.com.ua/taro-card/{{ card.slug }}">
+
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="{{ card.name_ua }} — Значення карти Таро">
+<meta property="og:description" content="Дізнайтеся повне значення карти Таро {{ card.name_ua }}: ключові сенси, пряме та перевернуте положення, символіка, вплив на любов, кар’єру та фінанси, астрологія та стихія.">
+<meta property="og:url" content="https://tarot-online.com.ua/taro-card/{{ card.slug }}">
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{ card.name_ua }} — Значення карти Таро">
+<meta name="twitter:description" content="Дізнайтеся повне значення карти Таро {{ card.name_ua }}: ключові сенси, пряме та перевернуте положення, символіка, вплив на любов, кар’єру та фінанси, астрологія та стихія.">
+{% endblock %}
+
+
+{% block content %}
+<section class="max-w-6xl mx-auto">
+    <img src="/static/img/GIF.gif" class="absolute inset-0 -z-10 w-full h-[30vh] object-cover pointer-events-none" alt="Background GIF">
+    <div class="absolute bg-gradient-to-b from-transparent to-black/100 inset-0 -z-10 w-full h-[30vh] object-cover pointer-events-none"></div>
+  <section id="hero" class="container mx-auto px-4">
+    <nav class="text-sm text-gray-400 mb-4 pt-40">
+      <a href="/taro-meaning" class="hover:text-purple-400">< Значення карт Таро</a> / 
+      <span class="text-purple-300">{{ card.name_ua }}</span>
+    </nav>
+
+    <div  class="flex flex-col md:flex-row gap-6 items-start">
+      
+      <div data-aos="fade-up-right" data-aos-duration="1000" class="">
+          <img src="/static{{ card.image }}" 
+               alt="{{ card.name_ua }}" 
+               class="w-40 sm:w-56 md:w-80 rounded-2xl md:rotate-6">
+        </div>
+      
+      <div class="w-full space-y-8">
+        <div data-aos="fade-up" data-aos-duration="1100">
+          <h1  class="text-3xl md:text-5xl font-bold bg-clip-text  mb-4">
+            Карта таро {{ card.name_ua }}
+          </h1>
+          <div class="h-1 w-20 bg-purple-500 rounded-full"></div>
+        </div>
+
+        <div data-aos="fade-up" data-aos-duration="1200">
+          <h2 class="text-xl font-semibold mb-3 ">Ключові сенси</h2>
+          <div class="flex flex-wrap gap-2">
+            {% for keyword in card.keywords %}
+              <span class="bg-purple-500/10 border border-purple-500/30 px-3 py-1 rounded-full text-sm text-purple-200">
+                {{ keyword }}
+              </span>
+            {% endfor %}
+          </div>
+        </div>
+
+        <div data-aos="fade-up" data-aos-duration="1300" class="mb-4">
+          <h2 class="text-2xl font-semibold mb-2 text-white">{{ card.name }} ({{ card.name_ua }}) — загальне значення карти Таро</h2>
+          <p class="text-gray-300 text-md leading-relaxed ">
+            <span class="font-semibold">{{ card.name }}</span> ({{ card.name_ua }}) {{ card.about }}
+          </p>
+    </div>
+</section>
+  <section class="container mx-auto px-4 mt-16">
+      <div data-aos="fade-up" data-aos-duration="1000" class="mb-16 bg-[#0E0011] border border-purple-950 p-6 rounded-xl">
+          <h2 class="text-2xl font-semibold mb-2 text-white">Візуальний образ карти {{ card.name }} ({{ card.name_ua }})</h2>
+          <p class="text-gray-300 text-md leading-relaxed ">
+            {{ card.look }}
+        </div>
+
+      <div data-aos="fade-up" data-aos-duration="1000" class="mb-16 flex flex-col lg:flex-row gap-4 items-center  justify-center">
+          <div  class="relative">
+            <img src="/static{{ card.image }}" 
+                alt="{{ card.name_ua }}" 
+                class="w-40 sm:w-56  rounded-2xl">
+          </div>
+          <div  class=" max-w-3xl">
+            <h2 class="text-2xl font-semibold mb-2 text-white">Значення карти {{ card.name }} ({{ card.name_ua }}) у прямому положенні</h2>
+            <p class="text-gray-300 text-md leading-relaxed ">
+              {{ card.meanings.upright }}
+              </p>
+          </div>
+        </div>
+
+       <div data-aos="fade-up" data-aos-duration="1000" class="mb-4 flex flex-col lg:flex-row gap-4 items-center justify-center">
+  
+        <div class= "max-w-3xl order-2 lg:order-1">
+          <h2 class="text-2xl font-semibold mb-2 text-white bg-black">
+            Значення карти {{ card.name }} ({{ card.name_ua }}) у перевернутому положенні
+          </h2>
+          <p class="text-gray-300 text-md leading-relaxed bg-black">
+            {{ card.meanings.reversed }}
+          </p>
+        </div>
+
+        <div  class="order-1 lg:order-2">
+          <img src="/static{{ card.image }}" 
+              alt="{{ card.name_ua }}" 
+              class="w-40 sm:w-56  rounded-2xl rotate-180">
+        </div>
+
+      </div>
+
+
+        <div data-aos="fade-up" data-aos-duration="1000" class="mt-16 p-4 rounded-xl border border-amber-900 flex flex-col lg:flex-row gap-4 items-center justify-center bg-[radial-gradient(circle_at_center,rgba(237,227,203)_0%,rgba(209,177,135)_100%)]">
+          <div class="">
+            <img src="/static/img/love.png" 
+                alt="{{ card.name_ua }}" 
+                class="w-56 md:w-80  md:rotate-12 rounded-2xl">
+          </div>
+         <div class=" max-w-3xl">
+          <h2 class="text-2xl font-semibold mb-2 text-red-950">{{ card.name }} ({{ card.name_ua }}) у коханні та стосунках</h2>
+          <p class=" text-md leading-relaxed text-red-950">
+            {{ card.love }}
+          </p>
+         </div>
+        </div>
+
+        <div data-aos="fade-up" data-aos-duration="1000" class="mt-16 p-4 rounded-xl border border-yellow-600 flex flex-col lg:flex-row gap-4 items-center justify-center bg-[radial-gradient(circle_at_center,rgba(62,121,111)_0%,rgba(33,63,77)_100%)]">
+          <div class="">
+            <img src="/static/img/work.png" 
+                alt="{{ card.name_ua }}" 
+                class="w-56 md:w-80  md:-rotate-12 rounded-2xl">
+          </div>
+          <div class=" max-w-3xl">
+            <h2 class="text-2xl font-semibold mb-2 ">{{ card.name }} ({{ card.name_ua }}) у кар’єрі, роботі та фінансах</h2>
+          <p class="text-gray-300 text-md leading-relaxed ">
+            {{ card.work }}
+          </p>
+          </div>
+        </div>
+
+        <div data-aos="fade-up" data-aos-duration="1000" class="mt-16 p-4 rounded-xl border border-gray-600 flex flex-col lg:flex-row gap-4 items-center justify-center bg-[radial-gradient(circle_at_center,rgba(155,45,185)_0%,rgba(25,5,32)_100%)]">
+          <div class=" p-8">
+            <img src="/static/img/taro.png" 
+                alt="{{ card.name_ua }}" 
+                class="w-56 md:w-80  md:rotate-12 rounded-2xl">
+          </div>
+          <div class="max-w-3xl">
+            <h2 class="text-2xl font-semibold mb-2 text-white">Астрологія, стихія та символізм карти {{ card.name }} ({{ card.name_ua }})</h2>
+          <p class="text-gray-300 text-md leading-relaxed ">
+            {{ card.astrology }}
+          </p>
+          </div>
+        </div>
+
+         <div data-aos="fade-up" data-aos-duration="1000" class="my-16 p-4 rounded-xl border border-yellow-700 flex flex-col lg:flex-row gap-4 items-center justify-center bg-[radial-gradient(circle_at_center,rgba(136,61,67)_0%,rgba(37,43,62)_100%)]">
+          <div class="">
+            <img src="/static/img/yes_no.png" 
+                alt="{{ card.name_ua }}" 
+                class="w-56 md:w-80  md:-rotate-12 rounded-2xl">
+          </div>
+          <div class="max-w-3xl">
+            <h2 class="text-2xl font-semibold mb-2 text-white">{{ card.name }} ({{ card.name_ua }}) у гаданні «так чи ні»</h2>
+          <p class="text-gray-300 text-md leading-relaxed ">
+            {{ card.yes_no_text }}
+          </p>
+          </div>
+        </div>
+  </section>
+  <a href="#hero" id="scroll-top" 
+   class="fixed bottom-8 right-8 w-12 h-12 bg-purple-700 text-white rounded-full shadow-lg flex items-center justify-center opacity-0 pointer-events-none transition-opacity duration-300 hover:bg-purple-500 hover:scale-110 z-50">
+  <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 15l7-7 7 7" />
+  </svg>
+</a>
+</section>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CreativeWork",
+  "name": "Карта Таро {{ card.name_ua }}",
+  "description": "{{ card.about }}",
+  "image": "https://tarot-online.com.ua/static{{ card.image }}"
+}
+</script>
+
+<script>
+  const scrollBtn = document.getElementById('scroll-top');
+
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 700) {
+      scrollBtn.classList.remove('opacity-0', 'pointer-events-none');
+      scrollBtn.classList.add('opacity-100');
+    } else {
+      scrollBtn.classList.add('opacity-0', 'pointer-events-none');
+      scrollBtn.classList.remove('opacity-100');
+    }
+  });
+</script>
+{% endblock %}

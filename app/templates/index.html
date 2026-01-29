@@ -1,0 +1,203 @@
+{% extends "base.html" %}
+{% block title %}Головна — Карти Таро Онлайн{% endblock %}
+
+{% block head %}
+<meta name="description" content="Карти Таро онлайн: робіть безкоштовні розклади, дізнавайтеся значення всіх карт, отримуйте відповіді на запитання про кохання, кар’єру, фінанси та особистий розвиток. Онлайн-Таро допомагає приймати усвідомлені рішення.">
+<meta name="keywords" content="Таро онлайн, карти Таро, розклад Таро, онлайн гадання, значення карт Таро, карти Таро онлайн безкоштовно, Таро для самопізнання">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://tarot-online.com.ua/">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="Карти Таро Онлайн — Головна">
+<meta property="og:description" content="Карти Таро онлайн: робіть безкоштовні розклади, дізнавайтеся значення всіх карт, отримуйте відповіді на запитання про кохання, кар’єру, фінанси та особистий розвиток. Онлайн-Таро допомагає приймати усвідомлені рішення.">
+<meta property="og:url" content="https://tarot-online.com.ua/">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Карти Таро Онлайн — Головна">
+<meta name="twitter:description" content="Карти Таро онлайн: робіть безкоштовні розклади, дізнавайтеся значення всіх карт, отримуйте відповіді на запитання про кохання, кар’єру, фінанси та особистий розвиток. Онлайн-Таро допомагає приймати усвідомлені рішення.">
+{% endblock %}
+
+{% block content %}
+
+  <section id="hero" class="top-0 w-full h-screen overflow-hidden bg-black text-white">
+
+    <div id="card-bg" class="absolute inset-0 overflow-hidden z-0 pointer-events-none"></div>
+
+    <div class="absolute inset-0 bg-black/70 z-0"></div>
+
+    <div class="relative z-10 flex items-center pt-32 justify-start h-full px-4">
+      <div data-aos="fade-up" data-aos-duration="1000" class="container mx-auto">
+        <h1 class="text-3xl md:text-5xl font-medium max-w-4xl mb-6"><span class="font-bold">Карти Таро онлайн</span> – знайдіть відповіді на будь-які питання</h1>
+        <p class="text-white/80 mb-6 text-lg max-w-3xl">
+         Відкрийте світ карт Таро онлайн і отримайте точні підказки для самопізнання, розваг та обдуманих рішень. Наш сервіс дозволяє робити розклади Таро для кохання, стосунків, кар’єри, фінансів та особистого розвитку, допомагаючи зрозуміти ситуацію та оцінити можливі варіанти дій.
+        </p>
+
+      </div>
+    </div>
+
+  </section>
+<canvas
+  id="tarot-canvas"
+  class="fixed top-0 left-0 w-full h-full pointer-events-none z-20">
+</canvas>
+  <section data-card-point="1" class="container mx-auto">
+  <div class="flex flex-col lg:flex-row items-center justify-center lg:justify-end w-full min-h-[100vh] gap-6">
+    
+    <div data-aos="fade-up" data-aos-duration="2000" class="max-w-2xl text-white p-3 py-16 bg-black/90 backdrop-blur-none z-40 lg:bg-none lg:backdrop-blur-none lg:z-10 ">
+      <h1 class="text-3xl lg:text-5xl font-bold mb-6">Розклад карт Таро онлайн</h1>
+      <p class="text-white/80 text-md  mb-6 max-w-3xl">
+        Розклад карт Таро онлайн — це зручний спосіб отримати підказку для будь-якої життєвої ситуації. Карти Таро допомагають глибше зрозуміти свої думки, емоції та можливі варіанти розвитку подій. Такий формат підходить для питань про кохання, стосунки, роботу, фінанси або особистий шлях.
+        <br><br>
+        Онлайн-розклад Таро дозволяє зосередитися на питанні та побачити ситуацію з різних сторін, не потребуючи спеціальних знань чи досвіду. Це інструмент для самопізнання, роздумів і усвідомлених рішень, який можна використовувати у будь-який зручний момент.
+      </p>
+     <a href="/taro-online" class="btn inline-flex text-white items-center gap-4 transform transition-all duration-300">
+      Розклад карт Таро онлайн
+      <div class=" rounded-full">
+        <img src="/static/icons/logo.png" alt="Логотип Tarot Online" class="max-w-10">
+      </div>
+    </a>
+    </div>
+  </div>
+</section>
+  <section data-card-point="2" class="container mx-auto">
+  <div class="flex flex-col lg:flex-row items-center justify-center lg:justify-start w-full min-h-[100vh]  gap-6">
+    <div data-aos="fade-up" data-aos-duration="2000" class="max-w-2xl text-white p-3 py-16 bg-black/90 backdrop-blur-none z-40 lg:bg-none lg:backdrop-blur-none lg:z-10 ">
+      <h2 class="text-3xl lg:text-5xl font-bold mb-6 ">Значення усіх карт Таро</h2>
+      <p class="text-white/80 text-md mb-6 max-w-3xl">
+        Значення карт Таро — це основа для правильного тлумачення будь-якого розкладу. На сайті зібрані детальні описи всіх карт Таро, включаючи Старші та Молодші Аркани, їхню символіку, ключові значення та життєві інтерпретації.
+        <br><br>
+        Кожна карта Таро має глибокий сенс і може по-різному розкриватися залежно від контексту питання. Детальне розуміння значень карт допомагає не лише у ворожінні, а й у глибшому аналізі ситуацій, внутрішніх станів та особистих рішень.
+      </p>
+     <a href="/taro-meaning" class="btn inline-flex text-white items-center gap-4 transform transition-all duration-300">
+      Значення усіх карт Таро
+      <div class=" rounded-full">
+        <img src="/static/icons/logo.png" alt="Логотип Tarot Online" class="max-w-10">
+      </div>
+    </a>
+    </div>
+  </div>
+</section>
+<section data-card-point="3" class="container mx-auto">
+  <div class="flex flex-col lg:flex-row items-center justify-center lg:justify-end w-full min-h-[100vh]  gap-6">
+    <div data-aos="fade-up" data-aos-duration="2000" class="max-w-2xl text-white p-3 py-16 bg-black/90 backdrop-blur-none z-40 lg:bg-none lg:backdrop-blur-none lg:z-10 ">
+      <h2 class="text-3xl lg:text-5xl font-bold mb-6">Отримай відповідь "Так чи ні"</h2>
+      <p class="text-white/80 mb-6 text-md max-w-3xl">
+        Гадання «Так чи ні» на картах Таро — це швидкий і зрозумілий формат для отримання відповіді на конкретне запитання. Карта у прямому положенні дає чітку підказку, яка допомагає оцінити ситуацію без зайвих деталей.
+        <br><br>
+        Такий спосіб підходить для питань, де важлива ясність і напрямок дій: чи варто робити крок, приймати рішення або змінювати підхід. «Так чи ні» на картах Таро допомагає зосередитися на головному та прийняти більш усвідомлений вибір.
+      </p>
+     <a href="/taro-yes-or-no" class="btn inline-flex text-white items-center gap-4 transform transition-all duration-300">
+      Отримати відповідь "Так чи ні"
+      <div class=" rounded-full">
+        <img src="/static/icons/logo.png" alt="Логотип Tarot Online" class="max-w-10">
+      </div>
+    </a>
+    </div>
+  </div>
+</section>
+<section data-card-point="4" class="container mx-auto">
+  <div class="flex flex-col lg:flex-row items-center justify-start w-full min-h-[100vh]  gap-6">
+    <div data-aos="fade-up" data-aos-duration="2000" class="max-w-2xl text-whitep-3 p-3 bg-black/90 backdrop-blur-none z-40 lg:bg-none lg:backdrop-blur-none lg:z-10 " >
+      <h2 class="text-3xl lg:text-5xl font-bold mt-16 mb-6">Статті з пошириними питаннями про крати Таро</h2>
+      <p class="text-white/80 text-md mb-8 max-w-3xl">
+        Карти Таро часто викликають багато запитань — від значень окремих карт до правильного формулювання запитів і тлумачення розкладів. У цьому розділі зібрані корисні статті з відповідями на найпопулярніші питання про Таро.
+        <br><br>
+        Матеріали допоможуть краще зрозуміти, як працюють карти Таро, для чого їх використовують і як сприймати отримані відповіді. Таро розглядається як безпечний, пізнавальний і творчий інструмент для саморефлексії, розваги та дослідження внутрішніх питань, без шкоди для себе чи оточуючих.
+      </p>
+      <a href="/faq" class="btn inline-flex text-white items-center gap-4 transform transition-all duration-300">
+     Переглянути статті
+      <div class=" rounded-full">
+        <img src="/static/icons/logo.png" alt="Логотип Tarot Online" class="max-w-10">
+      </div>
+    </a>
+    </div>
+  </div>
+</section>
+
+<script src="{{ url_for('static', path='card3d.js') }}" type="module"></script>
+
+<script>
+const images = [
+  "/static/cards/00-TheFool.png",
+  "/static/cards/01-TheMagician.png",
+  "/static/cards/03-TheEmpress.png",
+  "/static/cards/06-TheLovers.png",
+  "/static/cards/07-TheChariot.png",
+  "/static/cards/09-TheHermit.png",
+  "/static/cards/11-Justice.png",
+  "/static/cards/Wands01.png",
+  "/static/cards/Wands04.png",
+  "/static/cards/Wands07.png",
+  "/static/cards/Wands10.png",
+  "/static/cards/Cups01.png",
+  "/static/cards/Cups03.png",
+  "/static/cards/Cups06.png",
+  "/static/cards/Cups09.png",
+  "/static/cards/Swords01.png",
+  "/static/cards/Swords02.png",
+  "/static/cards/Swords04.png",
+  "/static/cards/Swords09.png",
+  "/static/cards/Pentacles07.png",
+  "/static/cards/Pentacles08.png",
+  "/static/cards/Pentacles04.png"
+];
+
+const container = document.getElementById("card-bg");
+
+const CARD_W = 120;
+const CARD_H = 190;
+const GAP = 16;
+
+// скільки колонок вміщається по ширині
+const cols = Math.floor(window.innerWidth / (CARD_W + GAP));
+const rows = Math.floor(window.innerHeight / (CARD_H + GAP)) + 3;
+
+// створюємо масив колонок
+const columns = [];
+
+for (let c = 0; c < cols; c++) {
+  const speed = 0.2 + Math.random() * 0.8; // швидкість кожної колонки
+  const imgs = [];
+
+  for (let r = 0; r < rows; r++) {
+    const img = document.createElement("img");
+    img.src = images[Math.floor(Math.random() * images.length)];
+    img.className = "absolute opacity-60 rounded-xl shadow-lg";
+    img.style.width = CARD_W + "px";
+    img.style.height = CARD_H + "px";
+    img.style.left = c * (CARD_W + GAP) + "px";
+    img.style.top = r * (CARD_H + GAP) + "px";
+
+    container.appendChild(img);
+    imgs.push(img);
+  }
+
+  columns.push({ imgs, speed });
+}
+
+// анімація
+function animate() {
+  columns.forEach(col => {
+    col.imgs.forEach(img => {
+      let y = parseFloat(img.style.top);
+      y += col.speed;
+
+      if (y > window.innerHeight) {
+        // Знаходимо найвищу картку в цій колонці
+        let minY = Math.min(...col.imgs.map(i => parseFloat(i.style.top)));
+        // Ставимо цю картку над нею
+        y = minY - (CARD_H + GAP);
+        // Випадково змінюємо картку
+        img.src = images[Math.floor(Math.random() * images.length)];
+      }
+
+      img.style.top = y + "px";
+    });
+  });
+
+  requestAnimationFrame(animate);
+}
+
+animate();
+</script>
+{% endblock %}

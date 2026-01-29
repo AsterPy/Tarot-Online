@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://tarot-online.com.ua/sitemap.xml
+<lastmod>2026-01-29</lastmod>
