@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="uk">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -21,6 +22,16 @@
   <meta property="og:image" content="https://tarot-online.com.ua/static/img/og.png">
   <meta name="twitter:image" content="https://tarot-online.com.ua/static/img/og.png">
 </head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-5RCLL5M84B"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag() { dataLayer.push(arguments); }
+  gtag('js', new Date());
+
+  gtag('config', 'G-FTDN0HHWQN');
+</script>
+
 <body class="bg-black text-white font-sans overflow-x-hidden">
 
   <header class="w-full fixed top-0 left-0 z-50 transition-transform duration-300">
@@ -50,66 +61,67 @@
          opacity-0 pointer-events-none
          transition-all duration-300 z-50 lg:hidden">
     <div class="flex flex-col items-center space-y-8 text-xl">
-        <a href="/" class="hover:text-purple-300 transition">Головна</a>
-        <a href="/taro-online" class="hover:text-purple-300 transition">Розклад таро Онлайн</a>
-        <a href="/taro-meaning" class="hover:text-purple-300 transition">Значення карт Таро</a>
-        <a href="/taro-yes-or-no" class="hover:text-purple-300 transition">Гадання так чи ні</a>
-        <a href="/faq" class="hover:text-purple-300 transition">Поширені питання про карти Таро</a>
-        <div class="flex justify-end p-6 w-full">
-          <button id="menu-close" class="mt-12  text-sm text-white border rounded-xl w-full py-4 border-white">
-              Закрити
-      </button>
+      <a href="/" class="hover:text-purple-300 transition">Головна</a>
+      <a href="/taro-online" class="hover:text-purple-300 transition">Розклад таро Онлайн</a>
+      <a href="/taro-meaning" class="hover:text-purple-300 transition">Значення карт Таро</a>
+      <a href="/taro-yes-or-no" class="hover:text-purple-300 transition">Гадання так чи ні</a>
+      <a href="/faq" class="hover:text-purple-300 transition">Поширені питання про карти Таро</a>
+      <div class="flex justify-end p-6 w-full">
+        <button id="menu-close" class="mt-12  text-sm text-white border rounded-xl w-full py-4 border-white">
+          Закрити
+        </button>
       </div>
     </div>
   </nav>
 
 
-    <main>
-      {% block content %}
-      {% endblock %}
-    </main>
+  <main>
+    {% block content %}
+    {% endblock %}
+  </main>
 
   <footer data-card-point="5" class="bg-black text-gray-300 mt-20 border-t border-slate-900 ">
-  <div class="container mx-auto px-4 py-12 grid grid-cols-1 md:grid-cols-3 gap-10">
-    
-    <div>
-      <h3 class="text-lg font-semibold text-white mb-4">Про Таро Онлайн</h3>
-      <p class="text-gray-400 text-sm max-w-sm">
-        Наш сайт пропонує безпечні та пізнавальні розклади карт Таро, значення карт, статті для початківців та просунутих користувачів. Тут ви знайдете відповіді на свої запитання та зможете краще зрозуміти себе.
-      </p>
+    <div class="container mx-auto px-4 py-12 grid grid-cols-1 md:grid-cols-3 gap-10">
+
+      <div>
+        <h3 class="text-lg font-semibold text-white mb-4">Про Таро Онлайн</h3>
+        <p class="text-gray-400 text-sm max-w-sm">
+          Наш сайт пропонує безпечні та пізнавальні розклади карт Таро, значення карт, статті для початківців та
+          просунутих користувачів. Тут ви знайдете відповіді на свої запитання та зможете краще зрозуміти себе.
+        </p>
+      </div>
+
+      <div>
+        <h3 class="text-lg font-semibold text-white mb-4">Навігація</h3>
+        <ul class="space-y-2 text-gray-400 text-sm">
+          <li><a href="/" class="hover:text-purple-400">Головна</a></li>
+          <li><a href="/taro-online" class="hover:text-purple-400">Розклад таро Онлайн</a></li>
+          <li><a href="/taro-meaning" class="hover:text-purple-400">Значення карт Таро</a></li>
+          <li><a href="/taro-yes-or-no" class="hover:text-purple-400">Гадання «Так чи ні»</a></li>
+          <li><a href="/faq" class="hover:text-purple-400">Поширені питання</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="text-lg font-semibold text-white mb-4">Контакти</h3>
+        <p class="text-gray-400 text-sm mb-4">
+          Зв'яжіться з нами для питань про Таро, пропозицій або співпраці.
+        </p>
+        <p class="text-gray-400 text-sm mb-4">
+          tarot.online.com.ua@gmail.com
+        </p>
+      </div>
+
     </div>
 
-    <div>
-      <h3 class="text-lg font-semibold text-white mb-4">Навігація</h3>
-      <ul class="space-y-2 text-gray-400 text-sm">
-        <li><a href="/" class="hover:text-purple-400">Головна</a></li>
-        <li><a href="/taro-online" class="hover:text-purple-400">Розклад таро Онлайн</a></li>
-        <li><a href="/taro-meaning" class="hover:text-purple-400">Значення карт Таро</a></li>
-        <li><a href="/taro-yes-or-no" class="hover:text-purple-400">Гадання «Так чи ні»</a></li>
-        <li><a href="/faq" class="hover:text-purple-400">Поширені питання</a></li>
-      </ul>
+    <div class="border-t border-slate-900 py-4 text-gray-500 text-sm">
+      <div class="container mx-auto px-4">© 2026 Tarot Online. All rights reserved. Using Tarot cards is a safe and
+        entertaining tool.</div>
     </div>
+  </footer>
 
-    <div>
-      <h3 class="text-lg font-semibold text-white mb-4">Контакти</h3>
-      <p class="text-gray-400 text-sm mb-4">
-        Зв'яжіться з нами для питань про Таро, пропозицій або співпраці.
-      </p>
-      <p class="text-gray-400 text-sm mb-4">
-        tarot.online.com.ua@gmail.com
-      </p>
-    </div>
-
-  </div>
-
-  <div class="border-t border-slate-900 py-4 text-gray-500 text-sm">
-    <div class="container mx-auto px-4">© 2026 Tarot Online. All rights reserved. Using Tarot cards is a safe and entertaining tool.</div>
-  </div>
-</footer>
-
-    
-    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
-    <script>
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script>
     AOS.init();
   </script>
   <script>
@@ -133,34 +145,35 @@
 
   </script>
   <script>
-const header = document.querySelector("header");
-let lastScroll = 0;
-let headerHidden = false;
+    const header = document.querySelector("header");
+    let lastScroll = 0;
+    let headerHidden = false;
 
-window.addEventListener("scroll", () => {
-  const currentScroll = window.scrollY;
+    window.addEventListener("scroll", () => {
+      const currentScroll = window.scrollY;
 
-  // --- 1. Поява напівпрозорого фону при скролі ---
-  if (currentScroll > 10) {
-    header.classList.add("bg-black/20", "backdrop-blur-sm");
-  } else {
-    header.classList.remove("bg-black/20", "backdrop-blur-sm");
-  }
+      // --- 1. Поява напівпрозорого фону при скролі ---
+      if (currentScroll > 10) {
+        header.classList.add("bg-black/20", "backdrop-blur-sm");
+      } else {
+        header.classList.remove("bg-black/20", "backdrop-blur-sm");
+      }
 
-  // --- 2. Ховати / показувати меню при великому скролі ---
-  if (currentScroll > lastScroll && currentScroll > 500 && !headerHidden) {
-    // скролимо вниз - ховаємо
-    header.style.transform = "translateY(-100%)";
-    headerHidden = true;
-  } else if (currentScroll < lastScroll - 10 && headerHidden) {
-    // скролимо вверх на 100px - показуємо
-    header.style.transform = "translateY(0)";
-    headerHidden = false;
-  }
+      // --- 2. Ховати / показувати меню при великому скролі ---
+      if (currentScroll > lastScroll && currentScroll > 500 && !headerHidden) {
+        // скролимо вниз - ховаємо
+        header.style.transform = "translateY(-100%)";
+        headerHidden = true;
+      } else if (currentScroll < lastScroll - 10 && headerHidden) {
+        // скролимо вверх на 100px - показуємо
+        header.style.transform = "translateY(0)";
+        headerHidden = false;
+      }
 
-  lastScroll = currentScroll;
-});
-</script>
+      lastScroll = currentScroll;
+    });
+  </script>
 
 </body>
+
 </html>
