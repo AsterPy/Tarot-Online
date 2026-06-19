@@ -53,10 +53,20 @@ async def card_page(request: Request, card_slug: str):
 async def sitemap(request: Request):
     base_url = "https://tarot-online.com.ua"  
     static_pages = [
-        "/", 
-        "/taro-online", 
-        "/taro-meaning", 
-        "/taro-yes-or-no"
+        "/",
+        "/taro-online",
+        "/taro-meaning",
+        "/taro-yes-or-no",
+        "/faq",
+        "/shcho-take-karty-taro",
+        "/yak-robyty-rozklad-taro",
+        "/pryame-polozhennia-karty-taro",
+        "/perevernute-polozhennia-karty-taro",
+        "/gadannia-tak-chy-ni-taro",
+        "/karty-taro-i-kokhannia",
+        "/taro-kariera-finansy",
+        "/taro-pomylky",
+        "/traktuvannya-symvoliv-taro",
     ]
     
     urls = "".join([

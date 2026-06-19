@@ -19,6 +19,27 @@
 <meta name="twitter:title" content="Карти Таро Онлайн — Головна">
 <meta name="twitter:description"
   content="Карти Таро онлайн: робіть безкоштовні розклади, дізнавайтеся значення всіх карт, отримуйте відповіді на запитання про кохання, кар’єру, фінанси та особистий розвиток. Онлайн-Таро допомагає приймати усвідомлені рішення.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "name": "Tarot Online",
+      "url": "https://tarot-online.com.ua/",
+      "description": "Карти Таро онлайн: безкоштовні розклади, значення всіх карт та відповіді на запитання про кохання, кар'єру та фінанси.",
+      "inLanguage": "uk"
+    },
+    {
+      "@type": "Organization",
+      "name": "Tarot Online",
+      "url": "https://tarot-online.com.ua/",
+      "logo": "https://tarot-online.com.ua/static/icons/logo_h.webp",
+      "email": "tarot.online.com.ua@gmail.com"
+    }
+  ]
+}
+</script>
 {% endblock %}
 
 {% block content %}
@@ -50,7 +71,7 @@
 
     <div data-aos="fade-up" data-aos-duration="2000"
       class="max-w-2xl text-white p-3 py-16 bg-black/90 backdrop-blur-none z-40 lg:bg-none lg:backdrop-blur-none lg:z-10 ">
-      <h1 class="text-3xl lg:text-5xl font-bold mb-6">Розклад карт Таро онлайн</h1>
+      <h2 class="text-3xl lg:text-5xl font-bold mb-6">Розклад карт Таро онлайн</h2>
       <p class="text-white/80 text-md  mb-6 max-w-3xl">
         Розклад карт Таро онлайн — це зручний спосіб отримати підказку для будь-якої життєвої ситуації. Карти Таро
         допомагають глибше зрозуміти свої думки, емоції та можливі варіанти розвитку подій. Такий формат підходить для
@@ -64,7 +85,7 @@
         class="btn inline-flex text-white items-center gap-4 transform transition-all duration-300">
         Розклад карт Таро онлайн
         <div class=" rounded-full">
-          <img src="/static/icons/logo.png" alt="Логотип Tarot Online" class="max-w-10">
+          <img decoding="async" src="/static/icons/logo.webp" alt="Логотип Tarot Online" class="max-w-10">
         </div>
       </a>
     </div>
@@ -87,7 +108,7 @@
         class="btn inline-flex text-white items-center gap-4 transform transition-all duration-300">
         Значення усіх карт Таро
         <div class=" rounded-full">
-          <img src="/static/icons/logo.png" alt="Логотип Tarot Online" class="max-w-10">
+          <img decoding="async" src="/static/icons/logo.webp" alt="Логотип Tarot Online" class="max-w-10">
         </div>
       </a>
     </div>
@@ -110,7 +131,7 @@
         class="btn inline-flex text-white items-center gap-4 transform transition-all duration-300">
         Отримати відповідь "Так чи ні"
         <div class=" rounded-full">
-          <img src="/static/icons/logo.png" alt="Логотип Tarot Online" class="max-w-10">
+          <img decoding="async" src="/static/icons/logo.webp" alt="Логотип Tarot Online" class="max-w-10">
         </div>
       </a>
     </div>
@@ -129,10 +150,17 @@
         відповіді. Таро розглядається як безпечний, пізнавальний і творчий інструмент для саморефлексії, розваги та
         дослідження внутрішніх питань, без шкоди для себе чи оточуючих.
       </p>
+      <ul class="space-y-2 text-white/70 text-sm mb-8 max-w-3xl">
+        <li><a href="/shcho-take-karty-taro" class="hover:text-purple-400 underline">Що таке карти Таро?</a></li>
+        <li><a href="/yak-robyty-rozklad-taro" class="hover:text-purple-400 underline">Як робити розклад карт Таро</a></li>
+        <li><a href="/gadannia-tak-chy-ni-taro" class="hover:text-purple-400 underline">Гадання «Так чи ні» на Таро</a></li>
+        <li><a href="/karty-taro-i-kokhannia" class="hover:text-purple-400 underline">Карти Таро і кохання</a></li>
+        <li><a href="/taro-pomylky" class="hover:text-purple-400 underline">Помилки при гаданні на Таро</a></li>
+      </ul>
       <a href="/faq" class="btn inline-flex text-white items-center gap-4 transform transition-all duration-300">
         Переглянути статті
         <div class=" rounded-full">
-          <img src="/static/icons/logo.png" alt="Логотип Tarot Online" class="max-w-10">
+          <img decoding="async" src="/static/icons/logo.webp" alt="Логотип Tarot Online" class="max-w-10">
         </div>
       </a>
     </div>
@@ -143,28 +171,28 @@
 
 <script>
   const images = [
-    "/static/cards/00-TheFool.png",
-    "/static/cards/01-TheMagician.png",
-    "/static/cards/03-TheEmpress.png",
-    "/static/cards/06-TheLovers.png",
-    "/static/cards/07-TheChariot.png",
-    "/static/cards/09-TheHermit.png",
-    "/static/cards/11-Justice.png",
-    "/static/cards/Wands01.png",
-    "/static/cards/Wands04.png",
-    "/static/cards/Wands07.png",
-    "/static/cards/Wands10.png",
-    "/static/cards/Cups01.png",
-    "/static/cards/Cups03.png",
-    "/static/cards/Cups06.png",
-    "/static/cards/Cups09.png",
-    "/static/cards/Swords01.png",
-    "/static/cards/Swords02.png",
-    "/static/cards/Swords04.png",
-    "/static/cards/Swords09.png",
-    "/static/cards/Pentacles07.png",
-    "/static/cards/Pentacles08.png",
-    "/static/cards/Pentacles04.png"
+    "/static/cards/00-TheFool.webp",
+    "/static/cards/01-TheMagician.webp",
+    "/static/cards/03-TheEmpress.webp",
+    "/static/cards/06-TheLovers.webp",
+    "/static/cards/07-TheChariot.webp",
+    "/static/cards/09-TheHermit.webp",
+    "/static/cards/11-Justice.webp",
+    "/static/cards/Wands01.webp",
+    "/static/cards/Wands04.webp",
+    "/static/cards/Wands07.webp",
+    "/static/cards/Wands10.webp",
+    "/static/cards/Cups01.webp",
+    "/static/cards/Cups03.webp",
+    "/static/cards/Cups06.webp",
+    "/static/cards/Cups09.webp",
+    "/static/cards/Swords01.webp",
+    "/static/cards/Swords02.webp",
+    "/static/cards/Swords04.webp",
+    "/static/cards/Swords09.webp",
+    "/static/cards/Pentacles07.webp",
+    "/static/cards/Pentacles08.webp",
+    "/static/cards/Pentacles04.webp"
   ];
 
   const container = document.getElementById("card-bg");
@@ -187,6 +215,7 @@
     for (let r = 0; r < rows; r++) {
       const img = document.createElement("img");
       img.src = images[Math.floor(Math.random() * images.length)];
+      img.alt = "Декоративне зображення карти Таро";
       img.className = "absolute opacity-60 rounded-xl shadow-lg";
       img.style.width = CARD_W + "px";
       img.style.height = CARD_H + "px";

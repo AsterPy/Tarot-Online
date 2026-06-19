@@ -15,11 +15,91 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Поширені питання про карти Таро">
 <meta name="twitter:description" content="Корисні відповіді про карти Таро для початківців та всіх, хто цікавиться гаданням.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Що таке карти Таро?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Карти Таро — це колода з 78 карт, яка використовується як інструмент для самопізнання, аналізу життєвих ситуацій та отримання символічних підказок."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Як робити розклад карт Таро для початківців?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Для першого розкладу сформулюйте чітке питання, перемішайте колоду, оберіть карти та інтерпретуйте їх значення з урахуванням контексту ситуації."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Що означає карта Таро у прямому положенні?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Пряме положення карти зазвичай відображає її основне, відкрите значення — позитивні або нейтральні аспекти ситуації без блокувань чи ускладнень."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Що означає карта Таро у перевернутому положенні?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Перевернуте положення вказує на затримку, внутрішній блок, слабкість енергії карти або протилежний аспект її основного значення."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Як працює гадання «Так чи ні» на картах Таро?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Ви формулюєте конкретне питання, обираєте одну карту та інтерпретуєте її як відповідь «так», «ні» або «потрібно зачекати» залежно від значення карти."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Як карти Таро допомагають у коханні та стосунках?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Розклади на кохання допомагають зрозуміти почуття, динаміку стосунків, приховані мотиви та можливий розвиток відносин між партнерами."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Що кажуть карти Таро про кар'єру та фінанси?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Карти Таро можуть підказати напрямок професійного розвитку, фінансові перспективи, ризики та можливості для стабільності й зростання."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Які найпоширеніші помилки при гаданні на Таро?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Типові помилки: надто розмиті питання, повторні розклади на одне й те саме, ігнорування інтуїції та неправильне тлумачення перевернутих карт."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Як правильно трактувати символи на картах Таро?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Символи на картах розкривають глибший сенс: кольори, фігури, стихії та деталі образу доповнюють основне значення карти в розкладі."
+      }
+    }
+  ]
+}
+</script>
 {% endblock %}
 
 {% block content %}
 <section class="container mx-auto px-4 mt-32">
-    <img src="/static/img/GIF.gif" class="absolute inset-0 -z-10 w-full h-[30vh] object-cover pointer-events-none" alt="Background GIF">
+    <img decoding="async" src="/static/img/GIF-bg.webp" class="absolute inset-0 -z-10 w-full h-[30vh] object-cover pointer-events-none" alt="Фонове зображення карт Таро">
   <div class="absolute bg-gradient-to-b from-transparent to-black/100 inset-0 -z-10 w-full h-[30vh] object-cover pointer-events-none"></div>
 
   <div data-aos="fade-up" data-aos-duration="1000">
@@ -29,33 +109,60 @@
    Нижче ви знайдете відповіді на найпопулярніші питання:</p>
   </div>
  <div data-aos="fade-up" data-aos-duration="1300">
-   <a href="/shcho-take-karty-taro" class="p-2 pb-6 rounded-t-xl text-xl cursor-pointer border-b border-b-slate-900 text-slate-300 hover:ps-8  transition-all transform inline-block w-full">
-      Що таке карти Таро?
-   </a>
-   <a href="/yak-robyty-rozklad-taro" class="p-2 pb-6 rounded-t-xl text-xl cursor-pointer border-b border-b-slate-900 text-slate-300 hover:ps-8  transition-all transform inline-block w-full">
-      Як робити розклад карт Таро для початківців
-   </a>
-   <a href="/pryame-polozhennia-karty-taro" class="p-2 pb-6 rounded-t-xl text-xl cursor-pointer border-b border-b-slate-900 text-slate-300 hover:ps-8  transition-all transform inline-block w-full">
-      Що означає карта Таро у прямому положенні
-   </a>
-   <a href="/perevernute-polozhennia-karty-taro" class="p-2 pb-6 rounded-t-xl text-xl cursor-pointer border-b border-b-slate-900 text-slate-300 hover:ps-8  transition-all transform inline-block w-full">
-      Що означає карта Таро у перевернутому положенні
-   </a>
-   <a href="/gadannia-tak-chy-ni-taro" class="p-2 pb-6 rounded-t-xl text-xl cursor-pointer border-b border-b-slate-900 text-slate-300 hover:ps-8  transition-all transform inline-block w-full">
-      Гадання «Так чи ні» на картах Таро: як отримати точну відповідь
-   </a>
-   <a href="/karty-taro-i-kokhannia" class="p-2 pb-6 rounded-t-xl text-xl cursor-pointer border-b border-b-slate-900 text-slate-300 hover:ps-8  transition-all transform inline-block w-full">
-      Карти Таро і кохання: розклади для відносин
-   </a>
-   <a href="/taro-kariera-finansy" class="p-2 pb-6 rounded-t-xl text-xl cursor-pointer border-b border-b-slate-900 text-slate-300 hover:ps-8  transition-all transform inline-block w-full">
-      Карти Таро для кар’єри та фінансів: як зрозуміти перспективи
-   </a>
-   <a href="/taro-pomylky" class="p-2 pb-6 rounded-t-xl text-xl cursor-pointer border-b border-b-slate-900 text-slate-300 hover:ps-8  transition-all transform inline-block w-full">
-      Найпоширеніші помилки при гаданні на Таро
-   </a>
-   <a href="/traktuvannya-symvoliv-taro" class="p-2 pb-6 rounded-t-xl text-xl cursor-pointer text-slate-300 hover:ps-8  transition-all transform inline-block w-full">
-      Як правильно трактувати символи на картах Таро?
-   </a>
+   <div class="p-2 pb-6 border-b border-b-slate-900">
+     <a href="/shcho-take-karty-taro" class="text-xl text-slate-300 hover:text-purple-400 hover:ps-8 transition-all transform inline-block w-full">
+        Що таке карти Таро?
+     </a>
+     <p class="text-sm text-gray-500 mt-2">Карти Таро — це колода з 78 карт, яка використовується як інструмент для самопізнання, аналізу життєвих ситуацій та отримання символічних підказок.</p>
+   </div>
+   <div class="p-2 pb-6 border-b border-b-slate-900">
+     <a href="/yak-robyty-rozklad-taro" class="text-xl text-slate-300 hover:text-purple-400 hover:ps-8 transition-all transform inline-block w-full">
+        Як робити розклад карт Таро для початківців
+     </a>
+     <p class="text-sm text-gray-500 mt-2">Для першого розкладу сформулюйте чітке питання, перемішайте колоду, оберіть карти та інтерпретуйте їх значення з урахуванням контексту ситуації.</p>
+   </div>
+   <div class="p-2 pb-6 border-b border-b-slate-900">
+     <a href="/pryame-polozhennia-karty-taro" class="text-xl text-slate-300 hover:text-purple-400 hover:ps-8 transition-all transform inline-block w-full">
+        Що означає карта Таро у прямому положенні
+     </a>
+     <p class="text-sm text-gray-500 mt-2">Пряме положення карти зазвичай відображає її основне, відкрите значення — позитивні або нейтральні аспекти ситуації без блокувань чи ускладнень.</p>
+   </div>
+   <div class="p-2 pb-6 border-b border-b-slate-900">
+     <a href="/perevernute-polozhennia-karty-taro" class="text-xl text-slate-300 hover:text-purple-400 hover:ps-8 transition-all transform inline-block w-full">
+        Що означає карта Таро у перевернутому положенні
+     </a>
+     <p class="text-sm text-gray-500 mt-2">Перевернуте положення вказує на затримку, внутрішній блок, слабкість енергії карти або протилежний аспект її основного значення.</p>
+   </div>
+   <div class="p-2 pb-6 border-b border-b-slate-900">
+     <a href="/gadannia-tak-chy-ni-taro" class="text-xl text-slate-300 hover:text-purple-400 hover:ps-8 transition-all transform inline-block w-full">
+        Гадання «Так чи ні» на картах Таро: як отримати точну відповідь
+     </a>
+     <p class="text-sm text-gray-500 mt-2">Ви формулюєте конкретне питання, обираєте одну карту та інтерпретуєте її як відповідь «так», «ні» або «потрібно зачекати» залежно від значення карти.</p>
+   </div>
+   <div class="p-2 pb-6 border-b border-b-slate-900">
+     <a href="/karty-taro-i-kokhannia" class="text-xl text-slate-300 hover:text-purple-400 hover:ps-8 transition-all transform inline-block w-full">
+        Карти Таро і кохання: розклади для відносин
+     </a>
+     <p class="text-sm text-gray-500 mt-2">Розклади на кохання допомагають зрозуміти почуття, динаміку стосунків, приховані мотиви та можливий розвиток відносин між партнерами.</p>
+   </div>
+   <div class="p-2 pb-6 border-b border-b-slate-900">
+     <a href="/taro-kariera-finansy" class="text-xl text-slate-300 hover:text-purple-400 hover:ps-8 transition-all transform inline-block w-full">
+        Карти Таро для кар’єри та фінансів: як зрозуміти перспективи
+     </a>
+     <p class="text-sm text-gray-500 mt-2">Карти Таро можуть підказати напрямок професійного розвитку, фінансові перспективи, ризики та можливості для стабільності й зростання.</p>
+   </div>
+   <div class="p-2 pb-6 border-b border-b-slate-900">
+     <a href="/taro-pomylky" class="text-xl text-slate-300 hover:text-purple-400 hover:ps-8 transition-all transform inline-block w-full">
+        Найпоширеніші помилки при гаданні на Таро
+     </a>
+     <p class="text-sm text-gray-500 mt-2">Типові помилки: надто розмиті питання, повторні розклади на одне й те саме, ігнорування інтуїції та неправильне тлумачення перевернутих карт.</p>
+   </div>
+   <div class="p-2 pb-6">
+     <a href="/traktuvannya-symvoliv-taro" class="text-xl text-slate-300 hover:text-purple-400 hover:ps-8 transition-all transform inline-block w-full">
+        Як правильно трактувати символи на картах Таро?
+     </a>
+     <p class="text-sm text-gray-500 mt-2">Символи на картах розкривають глибший сенс: кольори, фігури, стихії та деталі образу доповнюють основне значення карти в розкладі.</p>
+   </div>
  </div>
 </section>
 

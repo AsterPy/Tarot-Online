@@ -21,7 +21,7 @@
 {% endblock %}
 
 {% block content %}
-    <img src="/static/img/GIF.gif" class="absolute inset-0 -z-10 w-full h-[30vh] object-cover pointer-events-none" alt="Символічний фон із картами Таро">
+    <img decoding="async" src="/static/img/GIF-bg.webp" class="absolute inset-0 -z-10 w-full h-[30vh] object-cover pointer-events-none" alt="Символічний фон із картами Таро">
   <div class="absolute bg-gradient-to-b from-transparent to-black/100 inset-0 -z-10 w-full h-[30vh] object-cover pointer-events-none"></div>
 <section class="container mx-auto px-4 mt-32" id="taro">
     <nav class="text-sm text-gray-400 mb-4">
@@ -124,5 +124,12 @@
     }
   });
 </script>
+
+{% from "macros/seo.html" import article_schema %}
+{{ article_schema(
+  "Що таке карти Таро — значення та принцип роботи",
+  "Повний і зрозумілий гід про карти Таро: значення, структура колоди та безпечне використання для самопізнання.",
+  "https://tarot-online.com.ua/shcho-take-karty-taro"
+) }}
 
 {% endblock %}

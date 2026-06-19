@@ -21,7 +21,7 @@
 {% endblock %}
 
 {% block content %}
-<img src="/static/img/GIF.gif" class="absolute inset-0 -z-10 w-full h-[30vh] object-cover pointer-events-none" alt="Фон для гадання Так чи Ні на картах Таро">
+<img decoding="async" src="/static/img/GIF-bg.webp" class="absolute inset-0 -z-10 w-full h-[30vh] object-cover pointer-events-none" alt="Фон для гадання Так чи Ні на картах Таро">
 <div class="absolute bg-gradient-to-b from-transparent to-black/100 inset-0 -z-10 w-full h-[30vh] object-cover pointer-events-none"></div>
 
 <section class="container mx-auto px-4 mt-32" id="taro">
@@ -104,4 +104,12 @@
 
   </article>
 </section>
+
+{% from "macros/seo.html" import article_schema %}
+{{ article_schema(
+  "Гадання «Так чи ні» на картах Таро",
+  "Як отримати чітку відповідь «так» або «ні» за допомогою карт Таро. Пояснення для початківців.",
+  "https://tarot-online.com.ua/gadannia-tak-chy-ni-taro"
+) }}
+
 {% endblock %}

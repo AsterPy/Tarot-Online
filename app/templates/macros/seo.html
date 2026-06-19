@@ -1,0 +1,18 @@
+{% macro article_schema(headline, description, url) %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": {{ headline|tojson }},
+  "description": {{ description|tojson }},
+  "url": {{ url|tojson }},
+  "inLanguage": "uk",
+  "publisher": {
+    "@type": "Organization",
+    "name": "Tarot Online",
+    "url": "https://tarot-online.com.ua/"
+  },
+  "image": "https://tarot-online.com.ua/static/img/og.webp"
+}
+</script>
+{% endmacro %}

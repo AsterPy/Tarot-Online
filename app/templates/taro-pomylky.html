@@ -21,7 +21,7 @@
 {% endblock %}
 
 {% block content %}
-<img src="/static/img/GIF.gif" class="absolute inset-0 -z-10 w-full h-[30vh] object-cover pointer-events-none" alt="Карти Таро — помилки гадання">
+<img decoding="async" src="/static/img/GIF-bg.webp" class="absolute inset-0 -z-10 w-full h-[30vh] object-cover pointer-events-none" alt="Карти Таро — помилки гадання">
 <div class="absolute bg-gradient-to-b from-transparent to-black/100 inset-0 -z-10 w-full h-[30vh] object-cover pointer-events-none"></div>
 
 <section class="container mx-auto px-4 mt-32" id="taro">
@@ -110,4 +110,12 @@
 
   </article>
 </section>
+
+{% from "macros/seo.html" import article_schema %}
+{{ article_schema(
+  "Найпоширеніші помилки при гаданні на Таро",
+  "Уникайте помилок при розкладах Таро та навчіться правильно інтерпретувати карти.",
+  "https://tarot-online.com.ua/taro-pomylky"
+) }}
+
 {% endblock %}

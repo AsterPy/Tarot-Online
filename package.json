@@ -8,6 +8,6 @@
   },
   "scripts": {
     "dev": "npx tailwindcss -i ./app/static/input.css -o ./app/static/output.css --watch",
-    "build": "tailwindcss -i ./app/static/input.css -o ./app/static/output.csss --minify"
+    "build": "tailwindcss -i ./app/static/input.css -o ./app/static/output.css --minify"
   }
 }

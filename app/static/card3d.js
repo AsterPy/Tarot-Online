@@ -27,10 +27,10 @@ dirLight.position.set(2, 4, 5);
 scene.add(dirLight);
 
 /* ---------- CARD ---------- */
-const frontTexture = new THREE.TextureLoader().load("/static/cards/00-TheFool.png");
+const frontTexture = new THREE.TextureLoader().load("/static/cards/00-TheFool.webp");
 frontTexture.encoding = THREE.sRGBEncoding;
 
-const backTexture = new THREE.TextureLoader().load("/static/cards/CardBacks.png");
+const backTexture = new THREE.TextureLoader().load("/static/cards/CardBacks.webp");
 backTexture.encoding = THREE.sRGBEncoding;
 
 const frontMaterial = new THREE.MeshStandardMaterial({

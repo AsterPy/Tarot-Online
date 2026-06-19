@@ -21,7 +21,7 @@
 
 {% block content %}
 <section class="container mx-auto px-4 mt-32">
-    <img src="/static/img/taro_col.gif" class="absolute inset-0 -z-10 w-full h-[30vh] object-cover pointer-events-none" alt="Background GIF">
+    <img decoding="async" src="/static/img/taro_col-bg.webp" class="absolute inset-0 -z-10 w-full h-[30vh] object-cover pointer-events-none" alt="Background GIF">
   <div class="absolute bg-gradient-to-b from-transparent to-black/100 inset-0 -z-10 w-full h-[30vh] object-cover pointer-events-none"></div>
 
   <div data-aos="fade-up" data-aos-duration="1000">
@@ -42,7 +42,7 @@
        <a href="/taro-yes-or-no" class="btn inline-flex text-white items-center gap-4 transform transition-all duration-300">
      Зробити новий розклад
       <div class=" rounded-full">
-        <img src="/static/icons/logo.png" alt="" class="max-w-10">
+        <img decoding="async" src="/static/icons/logo.webp" alt="Логотип Tarot Online" class="max-w-10">
       </div>
     </a>
     </div>
@@ -59,8 +59,9 @@
       data-yes_no="{{ card.yes_no|e }}"
       data-slug="{{ card.slug }}"
     >
-      <img
-        src="/static/cards/CardBacks.png"
+      <img decoding="async"
+        src="/static/cards/CardBacks.webp"
+        alt="Рубашка карти Таро"
         class="w-24 h-40 rounded-lg shadow-xl"
       >
     </div>

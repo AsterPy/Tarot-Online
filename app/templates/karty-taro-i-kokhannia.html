@@ -8,12 +8,12 @@
 <meta name="description" content="Карти Таро і кохання: популярні розклади для стосунків, почуттів і взаєморозуміння. Як Таро допомагає краще зрозуміти відносини.">
 <meta name="keywords" content="таро і кохання, розклади таро на кохання, таро стосунки, гадання таро на відносини, карти таро почуття">
 <meta name="robots" content="index, follow">
-<link rel="canonical" href="https://tarot-online.com.ua/taro-i-kokhannia">
+<link rel="canonical" href="https://tarot-online.com.ua/karty-taro-i-kokhannia">
 
 <meta property="og:type" content="article">
 <meta property="og:title" content="Карти Таро і кохання — розклади для відносин">
 <meta property="og:description" content="Як карти Таро допомагають зрозуміти кохання, почуття та розвиток стосунків.">
-<meta property="og:url" content="https://tarot-online.com.ua/taro-i-kokhannia">
+<meta property="og:url" content="https://tarot-online.com.ua/karty-taro-i-kokhannia">
 
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Карти Таро і кохання">
@@ -21,7 +21,7 @@
 {% endblock %}
 
 {% block content %}
-<img src="/static/img/GIF.gif" class="absolute inset-0 -z-10 w-full h-[30vh] object-cover pointer-events-none" alt="Карти Таро та тема кохання">
+<img decoding="async" src="/static/img/GIF-bg.webp" class="absolute inset-0 -z-10 w-full h-[30vh] object-cover pointer-events-none" alt="Карти Таро та тема кохання">
 <div class="absolute bg-gradient-to-b from-transparent to-black/100 inset-0 -z-10 w-full h-[30vh] object-cover pointer-events-none"></div>
 
 <section class="container mx-auto px-4 mt-32" id="taro">
@@ -106,4 +106,12 @@
 
   </article>
 </section>
+
+{% from "macros/seo.html" import article_schema %}
+{{ article_schema(
+  "Карти Таро і кохання — розклади для відносин",
+  "Як карти Таро допомагають зрозуміти кохання, почуття та розвиток стосунків.",
+  "https://tarot-online.com.ua/karty-taro-i-kokhannia"
+) }}
+
 {% endblock %}

@@ -23,7 +23,7 @@
 
 {% block content %}
 <section class="max-w-6xl mx-auto">
-    <img src="/static/img/GIF.gif" class="absolute inset-0 -z-10 w-full h-[30vh] object-cover pointer-events-none" alt="Background GIF">
+    <img decoding="async" src="/static/img/GIF-bg.webp" class="absolute inset-0 -z-10 w-full h-[30vh] object-cover pointer-events-none" alt="Background GIF">
     <div class="absolute bg-gradient-to-b from-transparent to-black/100 inset-0 -z-10 w-full h-[30vh] object-cover pointer-events-none"></div>
   <section id="hero" class="container mx-auto px-4">
     <nav class="text-sm text-gray-400 mb-4 pt-40">
@@ -34,7 +34,7 @@
     <div  class="flex flex-col md:flex-row gap-6 items-start">
       
       <div data-aos="fade-up-right" data-aos-duration="1000" class="">
-          <img src="/static{{ card.image }}" 
+          <img decoding="async" src="/static{{ card.image }}" 
                alt="{{ card.name_ua }}" 
                class="w-40 sm:w-56 md:w-80 rounded-2xl md:rotate-6">
         </div>
@@ -74,7 +74,7 @@
 
       <div data-aos="fade-up" data-aos-duration="1000" class="mb-16 flex flex-col lg:flex-row gap-4 items-center  justify-center">
           <div  class="relative">
-            <img src="/static{{ card.image }}" 
+            <img decoding="async" src="/static{{ card.image }}" 
                 alt="{{ card.name_ua }}" 
                 class="w-40 sm:w-56  rounded-2xl">
           </div>
@@ -98,7 +98,7 @@
         </div>
 
         <div  class="order-1 lg:order-2">
-          <img src="/static{{ card.image }}" 
+          <img decoding="async" src="/static{{ card.image }}" 
               alt="{{ card.name_ua }}" 
               class="w-40 sm:w-56  rounded-2xl rotate-180">
         </div>
@@ -108,7 +108,7 @@
 
         <div data-aos="fade-up" data-aos-duration="1000" class="mt-16 p-4 rounded-xl border border-amber-900 flex flex-col lg:flex-row gap-4 items-center justify-center bg-[radial-gradient(circle_at_center,rgba(237,227,203)_0%,rgba(209,177,135)_100%)]">
           <div class="">
-            <img src="/static/img/love.png" 
+            <img decoding="async" src="/static/img/love.webp" 
                 alt="{{ card.name_ua }}" 
                 class="w-56 md:w-80  md:rotate-12 rounded-2xl">
           </div>
@@ -122,7 +122,7 @@
 
         <div data-aos="fade-up" data-aos-duration="1000" class="mt-16 p-4 rounded-xl border border-yellow-600 flex flex-col lg:flex-row gap-4 items-center justify-center bg-[radial-gradient(circle_at_center,rgba(62,121,111)_0%,rgba(33,63,77)_100%)]">
           <div class="">
-            <img src="/static/img/work.png" 
+            <img decoding="async" src="/static/img/work.webp" 
                 alt="{{ card.name_ua }}" 
                 class="w-56 md:w-80  md:-rotate-12 rounded-2xl">
           </div>
@@ -136,7 +136,7 @@
 
         <div data-aos="fade-up" data-aos-duration="1000" class="mt-16 p-4 rounded-xl border border-gray-600 flex flex-col lg:flex-row gap-4 items-center justify-center bg-[radial-gradient(circle_at_center,rgba(155,45,185)_0%,rgba(25,5,32)_100%)]">
           <div class=" p-8">
-            <img src="/static/img/taro.png" 
+            <img decoding="async" src="/static/img/taro.webp" 
                 alt="{{ card.name_ua }}" 
                 class="w-56 md:w-80  md:rotate-12 rounded-2xl">
           </div>
@@ -150,7 +150,7 @@
 
          <div data-aos="fade-up" data-aos-duration="1000" class="my-16 p-4 rounded-xl border border-yellow-700 flex flex-col lg:flex-row gap-4 items-center justify-center bg-[radial-gradient(circle_at_center,rgba(136,61,67)_0%,rgba(37,43,62)_100%)]">
           <div class="">
-            <img src="/static/img/yes_no.png" 
+            <img decoding="async" src="/static/img/yes_no.webp" 
                 alt="{{ card.name_ua }}" 
                 class="w-56 md:w-80  md:-rotate-12 rounded-2xl">
           </div>
@@ -172,10 +172,37 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "CreativeWork",
-  "name": "Карта Таро {{ card.name_ua }}",
-  "description": "{{ card.about }}",
-  "image": "https://tarot-online.com.ua/static{{ card.image }}"
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Головна",
+          "item": "https://tarot-online.com.ua/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Значення карт Таро",
+          "item": "https://tarot-online.com.ua/taro-meaning"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": {{ card.name_ua|tojson }},
+          "item": "https://tarot-online.com.ua/taro-card/{{ card.slug }}"
+        }
+      ]
+    },
+    {
+      "@type": "CreativeWork",
+      "name": {{ ("Карта Таро " ~ card.name_ua)|tojson }},
+      "description": {{ card.about|tojson }},
+      "image": "https://tarot-online.com.ua/static{{ card.image }}"
+    }
+  ]
 }
 </script>
 

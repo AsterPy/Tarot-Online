@@ -12,7 +12,7 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="Значення усіх карт Таро">
 <meta property="og:description" content="Детальний путівник по картах Таро: значення Старших і Малих Арканів, символіка, поради для гадання та розкриття сенсу карт.">
-<meta property="og:url" content="https://tarot-online.com.ua/taro-meaningo">
+<meta property="og:url" content="https://tarot-online.com.ua/taro-meaning">
 
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Значення усіх карт Таро">
@@ -42,35 +42,35 @@
 
     <a href="#arcan" class="flex flex-row gap-2 items-center p-2 bg-purple-950/50 rounded-xl text-center cursor-pointer text-gray-200 hover:scale-105 transition transform">
       <div class="w-16 h-16">
-        <img src="/static/cards/02-TheHighPriestess.png" alt="" class="w-full h-full object-cover rounded-xl">
+        <img decoding="async" src="/static/cards/02-TheHighPriestess.webp" alt="Карта Таро Верховна Жриця" class="w-full h-full object-cover rounded-xl">
       </div>
       <span class="text-sm font-semibold">СТАРШІ АРКАНИ</span>
     </a>
 
     <a href="#wands" class="flex flex-row gap-2 items-center p-2 bg-purple-950/50 rounded-xl text-center cursor-pointer text-gray-200  hover:scale-105 transition transform">
       <div class="w-16 h-16">
-        <img src="/static/cards/Wands08.png" alt="" class="w-full h-full object-cover rounded-xl">
+        <img decoding="async" src="/static/cards/Wands08.webp" alt="Карта Таро Вісімка Жезлів" class="w-full h-full object-cover rounded-xl">
       </div>
       <span class="text-sm font-semibold">ЖЕЗЛИ</span>
     </a>
 
     <a href="#cups" class="flex flex-row gap-2 items-center p-2 bg-purple-950/50 rounded-xl text-center cursor-pointer text-gray-200  hover:scale-105 transition transform">
       <div class="w-16 h-16">
-        <img src="/static/cards/Cups08.png" alt="" class="w-full h-full object-cover rounded-xl">
+        <img decoding="async" src="/static/cards/Cups08.webp" alt="Карта Таро Вісімка Кубків" class="w-full h-full object-cover rounded-xl">
       </div>
       <span class="text-sm font-semibold">КУБКИ</span>
     </a>
 
     <a href="#swords" class="flex flex-row gap-2 items-center p-2 bg-purple-950/50 rounded-xl text-center cursor-pointer text-gray-200  hover:scale-105 transition transform">
       <div class="w-16 h-16">
-        <img src="/static/cards/Swords06.png" alt="" class="w-full h-full object-cover rounded-xl">
+        <img decoding="async" src="/static/cards/Swords06.webp" alt="Карта Таро Шістка Мечів" class="w-full h-full object-cover rounded-xl">
       </div>
       <span class="text-sm font-semibold">МЕЧІ</span>
     </a>
 
     <a href="#pentacles" class="flex flex-row gap-2 items-center p-2 bg-purple-950/50 rounded-xl text-center cursor-pointer text-gray-200  hover:scale-105 transition transform">
       <div class="w-16 h-16">
-        <img src="/static/cards/Pentacles04.png" alt="" class="w-full h-full object-cover rounded-xl">
+        <img decoding="async" src="/static/cards/Pentacles04.webp" alt="Карта Таро Четвірка Пентаклів" class="w-full h-full object-cover rounded-xl">
       </div>
       <span class="text-sm font-semibold">ПЕНТАКЛІ</span>
     </a>
@@ -86,13 +86,13 @@
         <p class="max-w-xl mt-2 text-white/80 text-lg">Старші Аркани Таро складають основу всієї колоди та символізують ключові життєві етапи, глибокі трансформації й універсальні архетипи людського досвіду. Ці карти відображають важливі події, доленосні рішення та духовні уроки, які формують шлях людини. Кожен Аркан несе потужне смислове навантаження та відкриває новий рівень розуміння себе і світу. Робота зі Старшими Арканами дозволяє побачити загальну картину життя, усвідомити приховані процеси та отримати глибоке символічне керівництво для особистого зростання і розвитку.</p>
     </div>
     <div class="hidden relative md:block md:relative w-full max-w-md mx-auto">
-    <img src="/static/cards/00-TheFool.png" 
+    <img decoding="async" src="/static/cards/00-TheFool.webp" alt="Карта Таро Блазень"
         class="absolute top-0 left-0 w-32 sm:w-56 rotate-[-10deg] z-10 shadow-lg rounded-lg">
-    <img src="/static/cards/04-TheEmperor.png" 
+    <img decoding="async" src="/static/cards/04-TheEmperor.webp" alt="Карта Таро Імператор"
         class="absolute top-4 left-6 w-32 sm:w-56 rotate-[8deg] z-20 shadow-lg rounded-lg">
-    <img src="/static/cards/02-TheHighPriestess.png" 
+    <img decoding="async" src="/static/cards/02-TheHighPriestess.webp" alt="Карта Таро Верховна Жриця"
         class="absolute top-8 left-12 w-32 sm:w-56 rotate-[-5deg] z-30 shadow-lg rounded-lg">
-    <img src="/static/cards/08-Strength.png" 
+    <img decoding="async" src="/static/cards/08-Strength.webp" alt="Карта Таро Сила"
         class="absolute top-12 left-18 w-32 sm:w-56 rotate-[12deg] z-40 shadow-lg rounded-lg">
     </div>
    </div>
@@ -102,7 +102,7 @@
    <div id="arcan" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4">
      {% for card in categories['arcan'] %}
     <a href="/taro-card/{{ card.slug }}" class="bg-purple-950/50 rounded-xl p-3 text-center hover:scale-105 transition cursor-pointer block">
-        <img src="/static{{ card.image }}" class="w-full rounded-lg mb-2">
+        <img decoding="async" src="/static{{ card.image }}" alt="{{ card.name_ua }} — карта Таро" class="w-full rounded-lg mb-2">
         <h3 class="font-semibold">{{ card.name_ua }}</h3>
         <p class="text-sm text-white/70 break-words whitespace-normal">{{ card.keywords | join(", ") }}</p>
     </a>
@@ -118,13 +118,13 @@
         <p class="max-w-xl mt-2 text-white/80 text-lg">Масть Жезлів у системі Таро уособлює внутрішній вогонь, енергію дії та прагнення до самореалізації. Вона асоціюється зі стихією вогню та відображає ініціативу, амбіції, творчий імпульс і бажання рухатися вперед. Карти Жезлів часто з’являються у розкладах, коли мова йде про нові починання, розвиток ідеї або потребу зробити сміливий крок. Їхнє тлумачення допомагає розкрити потенціал, знайти мотивацію та зрозуміти, де варто діяти рішуче, щоб досягти поставлених цілей і реалізувати особисте покликання.</p>
     </div>
     <div class="hidden relative md:block md:relative w-full max-w-md mx-auto">
-    <img src="/static/cards/Wands01.png" 
+    <img decoding="async" src="/static/cards/Wands01.webp" alt="Карта Таро Туз Жезлів"
         class="absolute top-0 left-0 w-32 sm:w-56 rotate-[-20deg] z-10 shadow-lg rounded-lg">
-    <img src="/static/cards/Wands06.png" 
+    <img decoding="async" src="/static/cards/Wands06.webp" alt="Карта Таро Шістка Жезлів"
         class="absolute top-4 left-6 w-32 sm:w-56 rotate-[38deg] z-20 shadow-lg rounded-lg">
-    <img src="/static/cards/Wands03.png" 
+    <img decoding="async" src="/static/cards/Wands03.webp" alt="Карта Таро Трійка Жезлів"
         class="absolute top-8 left-12 w-32 sm:w-56 rotate-[-5deg] z-30 shadow-lg rounded-lg">
-    <img src="/static/cards/Wands09.png" 
+    <img decoding="async" src="/static/cards/Wands09.webp" alt="Карта Таро Дев'ятка Жезлів"
         class="absolute top-12 left-18 w-32 sm:w-56 rotate-[16deg] z-40 shadow-lg rounded-lg">
     </div>
    </div>
@@ -134,7 +134,7 @@
         <div id="wands" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4">
         {% for card in categories['wands'] %}
         <a href="/taro-card/{{ card.slug }}" class="bg-purple-950/50 rounded-xl p-3 text-center hover:scale-105 transition cursor-pointer block">
-            <img src="/static{{ card.image }}" class="w-full rounded-lg mb-2">
+            <img decoding="async" src="/static{{ card.image }}" alt="{{ card.name_ua }} — карта Таро" class="w-full rounded-lg mb-2">
             <h3 class="font-semibold">{{ card.name_ua }}</h3>
             <p class="text-sm text-white/70 break-words whitespace-normal">{{ card.keywords | join(", ") }}</p>
         </a>
@@ -150,13 +150,13 @@
         <p class="max-w-xl mt-2 text-white/80 text-lg">Масть Кубків у Таро занурює у світ почуттів, емоцій та внутрішніх переживань. Пов’язана зі стихією води, вона символізує любов, інтуїцію, співчуття та духовний зв’язок. Карти цієї масті розкривають емоційний стан людини, її стосунки з іншими та глибокі потреби серця. Інтерпретація Кубків допомагає краще зрозуміти власні почуття, налагодити гармонійні взаємини та знайти внутрішній баланс. Вони часто вказують на важливість щирості, довіри та емоційної відкритості у житті.</p>
     </div>
     <div class="hidden relative md:block md:relative w-full max-w-md mx-auto">
-    <img src="/static/cards/Cups01.png" 
+    <img decoding="async" src="/static/cards/Cups01.webp" alt="Карта Таро Туз Кубків"
         class="absolute top-0 left-0 w-32 sm:w-56 rotate-[-5deg] z-10 shadow-lg rounded-lg">
-    <img src="/static/cards/Cups02.png" 
+    <img decoding="async" src="/static/cards/Cups02.webp" alt="Карта Таро Двійка Кубків"
         class="absolute top-4 left-6 w-32 sm:w-56 rotate-[8deg] z-20 shadow-lg rounded-lg">
-    <img src="/static/cards/Cups03.png" 
+    <img decoding="async" src="/static/cards/Cups03.webp" alt="Карта Таро Трійка Кубків"
         class="absolute top-8 left-12 w-32 sm:w-56 rotate-[-45deg] z-30 shadow-lg rounded-lg">
-    <img src="/static/cards/Cups06.png" 
+    <img decoding="async" src="/static/cards/Cups06.webp" alt="Карта Таро Шістка Кубків"
         class="absolute top-12 left-18 w-32 sm:w-56 rotate-[-16deg] z-40 shadow-lg rounded-lg">
     </div>
    </div>
@@ -166,7 +166,7 @@
    <div id="cups" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4">
     {% for card in categories['cups'] %}
         <a href="/taro-card/{{ card.slug }}" class="bg-purple-950/50 rounded-xl p-3 text-center hover:scale-105 transition cursor-pointer block">
-            <img src="/static{{ card.image }}" class="w-full rounded-lg mb-2">
+            <img decoding="async" src="/static{{ card.image }}" alt="{{ card.name_ua }} — карта Таро" class="w-full rounded-lg mb-2">
             <h3 class="font-semibold">{{ card.name_ua }}</h3>
             <p class="text-sm text-white/70 break-words whitespace-normal">{{ card.keywords | join(", ") }}</p>
         </a>
@@ -182,13 +182,13 @@
         <p class="max-w-xl mt-2 text-white/80 text-lg">Масть Мечів у Таро пов’язана з мисленням, словами та силою розуму. Вона асоціюється зі стихією повітря та відображає логіку, аналіз, конфлікти і прийняття рішень. Карти Мечів показують ситуації, де ключову роль відіграють думки, переконання та комунікація. Їхнє тлумачення допомагає розплутати складні обставини, побачити правду та усвідомити наслідки власних виборів. Масть Мечів часто вказує на внутрішню боротьбу або зовнішні виклики, закликаючи до ясності, чесності та відповідальності за прийняті рішення.</p>
     </div>
     <div class="hidden relative md:block md:relative w-full max-w-md mx-auto">
-    <img src="/static/cards/Swords01.png" 
+    <img decoding="async" src="/static/cards/Swords01.webp" alt="Карта Таро Туз Мечів"
         class="absolute top-0 left-0 w-32 sm:w-56 rotate-[-15deg] z-10 shadow-lg rounded-lg">
-    <img src="/static/cards/Swords04.png" 
+    <img decoding="async" src="/static/cards/Swords04.webp" alt="Карта Таро Четвірка Мечів"
         class="absolute top-4 left-6 w-32 sm:w-56 rotate-[-2deg] z-20 shadow-lg rounded-lg">
-    <img src="/static/cards/Swords03.png" 
+    <img decoding="async" src="/static/cards/Swords03.webp" alt="Карта Таро Трійка Мечів"
         class="absolute top-8 left-12 w-32 sm:w-56 rotate-[45deg] z-30 shadow-lg rounded-lg">
-    <img src="/static/cards/Swords08.png" 
+    <img decoding="async" src="/static/cards/Swords08.webp" alt="Карта Таро Вісімка Мечів"
         class="absolute top-12 left-18 w-32 sm:w-56 rotate-[16deg] z-40 shadow-lg rounded-lg">
     </div>
    </div>
@@ -198,7 +198,7 @@
    <div id="swords" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4">
     {% for card in categories['swords'] %}
         <a href="/taro-card/{{ card.slug }}" class="bg-purple-950/50 rounded-xl p-3 text-center hover:scale-105 transition cursor-pointer block">
-            <img src="/static{{ card.image }}" class="w-full rounded-lg mb-2">
+            <img decoding="async" src="/static{{ card.image }}" alt="{{ card.name_ua }} — карта Таро" class="w-full rounded-lg mb-2">
             <h3 class="font-semibold">{{ card.name_ua }}</h3>
             <p class="text-sm text-white/70 break-words whitespace-normal">{{ card.keywords | join(", ") }}</p>
         </a>
@@ -214,13 +214,13 @@
         <p class="max-w-xl mt-2 text-white/80 text-lg">Масть Пентаклів у Таро зосереджується на реальному, відчутному боці життя — грошах, роботі, стабільності, ресурсах і фізичному добробуті. Вона тісно пов’язана зі стихією землі та символізує наполегливість, відповідальність і поступовий розвиток. Карти цієї масті показують, як людина будує фундамент свого життя, розпоряджається матеріальними благами та досягає довготривалих результатів. Тлумачення Пентаклів допомагає краще зрозуміти фінансові перспективи, професійні можливості та питання безпеки, надаючи практичні орієнтири для досягнення стабільності й впевненості у майбутньому.</p>
     </div>
     <div class="hidden relative md:block md:relative w-full max-w-md mx-auto">
-    <img src="/static/cards/Pentacles01.png" 
+    <img decoding="async" src="/static/cards/Pentacles01.webp" alt="Карта Таро Туз Пентаклів"
         class="absolute top-0 left-0 w-32 sm:w-56 rotate-[-15deg] z-10 shadow-lg rounded-lg">
-    <img src="/static/cards/Pentacles02.png" 
+    <img decoding="async" src="/static/cards/Pentacles02.webp" alt="Карта Таро Двійка Пентаклів"
         class="absolute top-4 left-6 w-32 sm:w-56 rotate-[18deg] z-20 shadow-lg rounded-lg">
-    <img src="/static/cards/Pentacles03.png" 
+    <img decoding="async" src="/static/cards/Pentacles03.webp" alt="Карта Таро Трійка Пентаклів"
         class="absolute top-8 left-12 w-32 sm:w-56 rotate-[-35deg] z-30 shadow-lg rounded-lg">
-    <img src="/static/cards/Pentacles10.png" 
+    <img decoding="async" src="/static/cards/Pentacles10.webp" alt="Карта Таро Десятка Пентаклів"
         class="absolute top-12 left-18 w-32 sm:w-56 rotate-[-16deg] z-40 shadow-lg rounded-lg">
     </div>
    </div>
@@ -230,7 +230,7 @@
    <div id="pentacles" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4 mb-16">
     {% for card in categories['pentacles'] %}
         <a href="/taro-card/{{ card.slug }}" class="bg-purple-950/50 rounded-xl p-3 text-center hover:scale-105 transition cursor-pointer block">
-            <img src="/static{{ card.image }}" class="w-full rounded-lg mb-2">
+            <img decoding="async" src="/static{{ card.image }}" alt="{{ card.name_ua }} — карта Таро" class="w-full rounded-lg mb-2">
             <h3 class="font-semibold">{{ card.name_ua }}</h3>
             <p class="text-sm text-white/70 break-words whitespace-normal">{{ card.keywords | join(", ") }}</p>
         </a>
@@ -262,29 +262,29 @@
 
 <script>
 const images = [
-"/static/cards/00-TheFool.png",
-  "/static/cards/01-TheMagician.png",
-  "/static/cards/03-TheEmpress.png",
-  "/static/cards/06-TheLovers.png",
-  "/static/cards/07-TheChariot.png",
-  "/static/cards/09-TheHermit.png",
-  "/static/cards/11-Justice.png",
-  "/static/cards/Wands01.png",
-  "/static/cards/Wands04.png",
-  "/static/cards/Wands07.png",
-  "/static/cards/Wands10.png",
-  "/static/cards/Cups01.png",
-  "/static/cards/Cups03.png",
-  "/static/cards/Cups06.png",
-  "/static/cards/Cups09.png",
-  "/static/cards/Swords01.png",
-  "/static/cards/Swords02.png",
-  "/static/cards/Swords04.png",
-  "/static/cards/Swords09.png",
-  "/static/cards/Pentacles07.png",
-  "/static/cards/Pentacles08.png",
-  "/static/cards/CardBacks.png",
-  "/static/cards/CardBacks.png"
+"/static/cards/00-TheFool.webp",
+  "/static/cards/01-TheMagician.webp",
+  "/static/cards/03-TheEmpress.webp",
+  "/static/cards/06-TheLovers.webp",
+  "/static/cards/07-TheChariot.webp",
+  "/static/cards/09-TheHermit.webp",
+  "/static/cards/11-Justice.webp",
+  "/static/cards/Wands01.webp",
+  "/static/cards/Wands04.webp",
+  "/static/cards/Wands07.webp",
+  "/static/cards/Wands10.webp",
+  "/static/cards/Cups01.webp",
+  "/static/cards/Cups03.webp",
+  "/static/cards/Cups06.webp",
+  "/static/cards/Cups09.webp",
+  "/static/cards/Swords01.webp",
+  "/static/cards/Swords02.webp",
+  "/static/cards/Swords04.webp",
+  "/static/cards/Swords09.webp",
+  "/static/cards/Pentacles07.webp",
+  "/static/cards/Pentacles08.webp",
+  "/static/cards/CardBacks.webp",
+  "/static/cards/CardBacks.webp"
 ];
 
 const container = document.getElementById("card-bg");
@@ -307,6 +307,7 @@ for (let c = 0; c < cols; c++) {
   for (let r = 0; r < rows; r++) {
     const img = document.createElement("img");
     img.src = images[Math.floor(Math.random() * images.length)];
+    img.alt = "Декоративне зображення карти Таро";
     img.className = "absolute opacity-60 rounded-xl shadow-lg";
     img.style.width = CARD_W + "px";
     img.style.height = CARD_H + "px";

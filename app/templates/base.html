@@ -19,8 +19,8 @@
 
   {% block head %}{% endblock %}
   <meta property="og:site_name" content="Tarot Online">
-  <meta property="og:image" content="https://tarot-online.com.ua/static/img/og.png">
-  <meta name="twitter:image" content="https://tarot-online.com.ua/static/img/og.png">
+  <meta property="og:image" content="https://tarot-online.com.ua/static/img/og.webp">
+  <meta name="twitter:image" content="https://tarot-online.com.ua/static/img/og.webp">
 </head>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-5RCLL5M84B"></script>
@@ -37,7 +37,7 @@
   <header class="w-full fixed top-0 left-0 z-50 transition-transform duration-300">
     <div class="mx-auto px-4 flex justify-between items-center h-16">
       <div class="flex justify-center items-center gap-2">
-        <img class="max-w-10" src="/static/icons/logo_h.png" alt="">
+        <img decoding="async" class="max-w-10" src="/static/icons/logo_h.webp" alt="Логотип Tarot Online">
         <div class="font-semibold text-xl">TAROT-ONLINE</div>
       </div>
       <nav class="hidden lg:flex space-x-6">
@@ -81,7 +81,7 @@
   </main>
 
   <footer data-card-point="5" class="bg-black text-gray-300 mt-20 border-t border-slate-900 ">
-    <div class="container mx-auto px-4 py-12 grid grid-cols-1 md:grid-cols-3 gap-10">
+    <div class="container mx-auto px-4 py-12 grid grid-cols-1 md:grid-cols-4 gap-10">
 
       <div>
         <h3 class="text-lg font-semibold text-white mb-4">Про Таро Онлайн</h3>
@@ -99,6 +99,21 @@
           <li><a href="/taro-meaning" class="hover:text-purple-400">Значення карт Таро</a></li>
           <li><a href="/taro-yes-or-no" class="hover:text-purple-400">Гадання «Так чи ні»</a></li>
           <li><a href="/faq" class="hover:text-purple-400">Поширені питання</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="text-lg font-semibold text-white mb-4">Статті про Таро</h3>
+        <ul class="space-y-2 text-gray-400 text-sm">
+          <li><a href="/shcho-take-karty-taro" class="hover:text-purple-400">Що таке карти Таро?</a></li>
+          <li><a href="/yak-robyty-rozklad-taro" class="hover:text-purple-400">Як робити розклад Таро</a></li>
+          <li><a href="/pryame-polozhennia-karty-taro" class="hover:text-purple-400">Пряме положення карти</a></li>
+          <li><a href="/perevernute-polozhennia-karty-taro" class="hover:text-purple-400">Перевернуте положення</a></li>
+          <li><a href="/gadannia-tak-chy-ni-taro" class="hover:text-purple-400">Гадання «Так чи ні»</a></li>
+          <li><a href="/karty-taro-i-kokhannia" class="hover:text-purple-400">Таро і кохання</a></li>
+          <li><a href="/taro-kariera-finansy" class="hover:text-purple-400">Таро, кар'єра та фінанси</a></li>
+          <li><a href="/taro-pomylky" class="hover:text-purple-400">Помилки при гаданні</a></li>
+          <li><a href="/traktuvannya-symvoliv-taro" class="hover:text-purple-400">Символи на картах Таро</a></li>
         </ul>
       </div>
 
