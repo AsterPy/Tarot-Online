@@ -7,7 +7,6 @@
 {% block head %}
 <meta name="description" content="Дізнайтеся, що означає карта Таро у перевернутому положенні. Пояснення значень, особливості трактування та поради для початківців.">
 <meta name="keywords" content="карта таро у перевернутому положенні, перевернуті карти таро, значення таро перевернуті, тлумачення карт таро">
-<meta name="robots" content="index, follow">
 <link rel="canonical" href="https://tarot-online.com.ua/perevernute-polozhennia-karty-taro">
 
 <meta property="og:type" content="article">
@@ -111,6 +110,12 @@
       Головне — використовувати Таро як безпечний інструмент для самопізнання,
       не завдаючи шкоди собі або іншим.
     </p>
+
+    {% from "macros/seo.html" import article_cta %}
+    {{ article_cta([
+      ("/taro-online", "Зробити розклад карт Таро онлайн"),
+      ("/pryame-polozhennia-karty-taro", "Пряме положення карти Таро")
+    ]) }}
 
   </article>
 </section>

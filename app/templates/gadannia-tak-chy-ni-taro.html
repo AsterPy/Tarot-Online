@@ -7,7 +7,6 @@
 {% block head %}
 <meta name="description" content="Гадання «Так чи ні» на картах Таро — простий спосіб отримати чітку відповідь на важливе питання. Дізнайтеся, як правильно гадати та тлумачити результат.">
 <meta name="keywords" content="гадання так чи ні таро, так чи ні таро, відповідь так чи ні таро, карти таро так чи ні, гадання таро">
-<meta name="robots" content="index, follow">
 <link rel="canonical" href="https://tarot-online.com.ua/gadannia-tak-chy-ni-taro">
 
 <meta property="og:type" content="article">
@@ -101,6 +100,12 @@
       Гадання «Так чи ні» — це безпечний,
       фановий інструмент для самопізнання та внутрішнього діалогу.
     </p>
+
+    {% from "macros/seo.html" import article_cta %}
+    {{ article_cta([
+      ("/taro-yes-or-no", "Гадання «Так чи ні» онлайн"),
+      ("/taro-meaning", "Значення всіх карт Таро")
+    ]) }}
 
   </article>
 </section>

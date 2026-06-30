@@ -7,7 +7,6 @@
 {% block head %}
 <meta name="description" content="Карти Таро і кохання: популярні розклади для стосунків, почуттів і взаєморозуміння. Як Таро допомагає краще зрозуміти відносини.">
 <meta name="keywords" content="таро і кохання, розклади таро на кохання, таро стосунки, гадання таро на відносини, карти таро почуття">
-<meta name="robots" content="index, follow">
 <link rel="canonical" href="https://tarot-online.com.ua/karty-taro-i-kokhannia">
 
 <meta property="og:type" content="article">
@@ -103,6 +102,12 @@
       У контексті кохання Таро — це інструмент
       для усвідомлення, роздумів і внутрішнього балансу.
     </p>
+
+    {% from "macros/seo.html" import article_cta %}
+    {{ article_cta([
+      ("/taro-online", "Розклад Таро про кохання та стосунки"),
+      ("/taro-yes-or-no", "Гадання «Так чи ні»")
+    ]) }}
 
   </article>
 </section>

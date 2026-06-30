@@ -7,7 +7,6 @@
 {% block head %}
 <meta name="description" content="Дізнайтеся, як правильно робити розклад карт Таро для початківців. Покрокова інструкція, підготовка до гадання та прості поради для першого розкладу.">
 <meta name="keywords" content="розклад таро, як робити розклад таро, таро для початківців, гадання таро, простий розклад таро, як гадати на таро">
-<meta name="robots" content="index, follow">
 <link rel="canonical" href="https://tarot-online.com.ua/yak-robyty-rozklad-taro">
 
 <meta property="og:type" content="article">
@@ -100,6 +99,12 @@
       Пам’ятайте: розклад карт Таро — це інструмент для усвідомлення, а не точний прогноз.
       Використовуйте його як допомогу в роздумах, а не як остаточну істину.
     </p>
+
+    {% from "macros/seo.html" import article_cta %}
+    {{ article_cta([
+      ("/taro-online", "Спробувати розклад карт Таро онлайн"),
+      ("/shcho-take-karty-taro", "Що таке карти Таро?")
+    ]) }}
   </article>
 </section>
 

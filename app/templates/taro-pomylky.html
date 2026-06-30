@@ -7,7 +7,6 @@
 {% block head %}
 <meta name="description" content="Дізнайтеся про найпоширеніші помилки при гаданні на картах Таро та як правильно проводити розклади. Поради для початківців і досвідчених тарологів.">
 <meta name="keywords" content="помилки таро, гадання на таро, як гадати на таро, розклади таро, поради таро, таро для початківців">
-<meta name="robots" content="index, follow">
 <link rel="canonical" href="https://tarot-online.com.ua/taro-pomylky">
 
 <meta property="og:type" content="article">
@@ -107,6 +106,12 @@
       Дотримуючись цих рекомендацій, ви зможете робити більш точні, усвідомлені та безпечні розклади на картах Таро.
       Це допоможе краще зрозуміти себе, свої дії та життєві ситуації, використовуючи Таро як ефективний інструмент для розвитку.
     </p>
+
+    {% from "macros/seo.html" import article_cta %}
+    {{ article_cta([
+      ("/taro-online", "Зробити розклад карт Таро онлайн"),
+      ("/yak-robyty-rozklad-taro", "Як робити розклад Таро")
+    ]) }}
 
   </article>
 </section>

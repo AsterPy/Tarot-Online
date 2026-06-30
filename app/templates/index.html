@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% from "macros/section_video.html" import section_video %}
 {% block title %}Головна — Карти Таро Онлайн{% endblock %}
 
 {% block head %}
@@ -6,7 +7,6 @@
   content="Карти Таро онлайн: робіть безкоштовні розклади, дізнавайтеся значення всіх карт, отримуйте відповіді на запитання про кохання, кар’єру, фінанси та особистий розвиток. Онлайн-Таро допомагає приймати усвідомлені рішення.">
 <meta name="keywords"
   content="Таро онлайн, карти Таро, розклад Таро, онлайн гадання, значення карт Таро, карти Таро онлайн безкоштовно, Таро для самопізнання">
-<meta name="robots" content="index, follow">
 <link rel="canonical" href="https://tarot-online.com.ua/">
 
 <meta property="og:type" content="website">
@@ -50,8 +50,8 @@
 
   <div class="absolute inset-0 bg-black/70 z-0"></div>
 
-  <div class="relative z-10 flex items-center pt-32 justify-start h-full px-4">
-    <div data-aos="fade-up" data-aos-duration="1000" class="container mx-auto">
+  <div class="relative z-10 flex items-center pt-32 justify-center h-full px-4">
+    <div class="container mx-auto">
       <h1 class="text-3xl md:text-5xl font-medium max-w-4xl mb-6"><span class="font-bold">Карти Таро онлайн</span> –
         знайдіть відповіді на будь-які питання</h1>
       <p class="text-white/80 mb-6 text-lg max-w-3xl">
@@ -64,13 +64,13 @@
   </div>
 
 </section>
-<canvas id="tarot-canvas" class="fixed top-0 left-0 w-full h-full pointer-events-none z-20">
-</canvas>
-<section data-card-point="1" class="container mx-auto">
-  <div class="flex flex-col lg:flex-row items-center justify-center lg:justify-end w-full min-h-[100vh] gap-6">
+<section class="container mx-auto">
+  <div class="flex flex-col lg:flex-row items-center justify-center lg:justify-between w-full min-h-[100vh] gap-8 px-2">
 
-    <div data-aos="fade-up" data-aos-duration="2000"
-      class="max-w-2xl text-white p-3 py-16 bg-black/90 backdrop-blur-none z-40 lg:bg-none lg:backdrop-blur-none lg:z-10 ">
+    {{ section_video("/static/videos/1.mp4", "Розклад карт Таро онлайн") }}
+
+    <div
+      class="max-w-2xl text-white p-3 bg-black/90 backdrop-blur-none z-40 lg:bg-none lg:backdrop-blur-none lg:z-10 ">
       <h2 class="text-3xl lg:text-5xl font-bold mb-6">Розклад карт Таро онлайн</h2>
       <p class="text-white/80 text-md  mb-6 max-w-3xl">
         Розклад карт Таро онлайн — це зручний спосіб отримати підказку для будь-якої життєвої ситуації. Карти Таро
@@ -91,10 +91,10 @@
     </div>
   </div>
 </section>
-<section data-card-point="2" class="container mx-auto">
-  <div class="flex flex-col lg:flex-row items-center justify-center lg:justify-start w-full min-h-[100vh]  gap-6">
-    <div data-aos="fade-up" data-aos-duration="2000"
-      class="max-w-2xl text-white p-3 py-16 bg-black/90 backdrop-blur-none z-40 lg:bg-none lg:backdrop-blur-none lg:z-10 ">
+<section class="container mx-auto">
+  <div class="flex flex-col lg:flex-row items-center justify-center lg:justify-between w-full min-h-[90vh] gap-8 px-2">
+    <div
+      class="order-2 lg:order-1 max-w-2xl text-white p-3 bg-black/90 backdrop-blur-none z-40 lg:bg-none lg:backdrop-blur-none lg:z-10 ">
       <h2 class="text-3xl lg:text-5xl font-bold mb-6 ">Значення усіх карт Таро</h2>
       <p class="text-white/80 text-md mb-6 max-w-3xl">
         Значення карт Таро — це основа для правильного тлумачення будь-якого розкладу. На сайті зібрані детальні описи
@@ -112,13 +112,18 @@
         </div>
       </a>
     </div>
+
+    {{ section_video("/static/videos/2.mp4", "Значення усіх карт Таро", "order-1 lg:order-2") }}
   </div>
 </section>
-<section data-card-point="3" class="container mx-auto">
-  <div class="flex flex-col lg:flex-row items-center justify-center lg:justify-end w-full min-h-[100vh]  gap-6">
-    <div data-aos="fade-up" data-aos-duration="2000"
-      class="max-w-2xl text-white p-3 py-16 bg-black/90 backdrop-blur-none z-40 lg:bg-none lg:backdrop-blur-none lg:z-10 ">
-      <h2 class="text-3xl lg:text-5xl font-bold mb-6">Отримай відповідь "Так чи ні"</h2>
+<section class="container mx-auto">
+  <div class="flex flex-col lg:flex-row items-center justify-center lg:justify-between w-full min-h-[100vh] gap-8 px-2">
+
+    {{ section_video("/static/videos/3.mp4", "Гадання Так чи ні") }}
+
+    <div
+      class="max-w-2xl text-white p-3 bg-black/90 backdrop-blur-none z-40 lg:bg-none lg:backdrop-blur-none lg:z-10 ">
+      <h2 class="text-3xl lg:text-5xl font-bold mb-6">Отримай відповідь <br> "Так чи ні"</h2>
       <p class="text-white/80 mb-6 text-md max-w-3xl">
         Гадання «Так чи ні» на картах Таро — це швидкий і зрозумілий формат для отримання відповіді на конкретне
         запитання. Карта у прямому положенні дає чітку підказку, яка допомагає оцінити ситуацію без зайвих деталей.
@@ -137,11 +142,11 @@
     </div>
   </div>
 </section>
-<section data-card-point="4" class="container mx-auto">
-  <div class="flex flex-col lg:flex-row items-center justify-start w-full min-h-[100vh]  gap-6">
-    <div data-aos="fade-up" data-aos-duration="2000"
-      class="max-w-2xl text-whitep-3 p-3 bg-black/90 backdrop-blur-none z-40 lg:bg-none lg:backdrop-blur-none lg:z-10 ">
-      <h2 class="text-3xl lg:text-5xl font-bold mt-16 mb-6">Статті з пошириними питаннями про крати Таро</h2>
+<section class="container mx-auto">
+  <div class="flex flex-col lg:flex-row items-center justify-center lg:justify-between w-full min-h-[90vh] gap-8 px-2">
+    <div
+      class="order-2 lg:order-1 max-w-2xl text-whitep-3 p-3 bg-black/90 backdrop-blur-none z-40 lg:bg-none lg:backdrop-blur-none lg:z-10 ">
+      <h2 class="text-3xl lg:text-5xl font-bold mb-6">Статті з поширеними питаннями про карти Таро</h2>
       <p class="text-white/80 text-md mb-8 max-w-3xl">
         Карти Таро часто викликають багато запитань — від значень окремих карт до правильного формулювання запитів і
         тлумачення розкладів. У цьому розділі зібрані корисні статті з відповідями на найпопулярніші питання про Таро.
@@ -153,9 +158,13 @@
       <ul class="space-y-2 text-white/70 text-sm mb-8 max-w-3xl">
         <li><a href="/shcho-take-karty-taro" class="hover:text-purple-400 underline">Що таке карти Таро?</a></li>
         <li><a href="/yak-robyty-rozklad-taro" class="hover:text-purple-400 underline">Як робити розклад карт Таро</a></li>
+        <li><a href="/pryame-polozhennia-karty-taro" class="hover:text-purple-400 underline">Пряме положення карти Таро</a></li>
+        <li><a href="/perevernute-polozhennia-karty-taro" class="hover:text-purple-400 underline">Перевернуте положення карти</a></li>
         <li><a href="/gadannia-tak-chy-ni-taro" class="hover:text-purple-400 underline">Гадання «Так чи ні» на Таро</a></li>
         <li><a href="/karty-taro-i-kokhannia" class="hover:text-purple-400 underline">Карти Таро і кохання</a></li>
+        <li><a href="/taro-kariera-finansy" class="hover:text-purple-400 underline">Таро, кар'єра та фінанси</a></li>
         <li><a href="/taro-pomylky" class="hover:text-purple-400 underline">Помилки при гаданні на Таро</a></li>
+        <li><a href="/traktuvannya-symvoliv-taro" class="hover:text-purple-400 underline">Символи на картах Таро</a></li>
       </ul>
       <a href="/faq" class="btn inline-flex text-white items-center gap-4 transform transition-all duration-300">
         Переглянути статті
@@ -164,10 +173,10 @@
         </div>
       </a>
     </div>
+
+    {{ section_video("/static/videos/4.mp4", "Статті про карти Таро", "order-1 lg:order-2") }}
   </div>
 </section>
-
-<script src="{{ url_for('static', path='card3d.js') }}" type="module"></script>
 
 <script>
   const images = [
@@ -253,5 +262,33 @@
   }
 
   animate();
+
+  document.querySelectorAll(".section-video__player[data-src]").forEach((video) => {
+    const src = video.dataset.src;
+
+    const play = () => {
+      if (!video.src) {
+        video.src = src;
+        video.load();
+      }
+      video.play().catch(() => {});
+    };
+
+    const pause = () => {
+      if (!video.paused) video.pause();
+    };
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) play();
+          else pause();
+        });
+      },
+      { rootMargin: "150px 0px", threshold: 0.15 }
+    );
+
+    observer.observe(video);
+  });
 </script>
 {% endblock %}

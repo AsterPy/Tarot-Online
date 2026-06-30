@@ -7,6 +7,13 @@
   "description": {{ description|tojson }},
   "url": {{ url|tojson }},
   "inLanguage": "uk",
+  "datePublished": "2026-01-29",
+  "dateModified": "2026-06-30",
+  "author": {
+    "@type": "Organization",
+    "name": "Tarot Online",
+    "url": "https://tarot-online.com.ua/"
+  },
   "publisher": {
     "@type": "Organization",
     "name": "Tarot Online",
@@ -15,4 +22,40 @@
   "image": "https://tarot-online.com.ua/static/img/og.webp"
 }
 </script>
+{% endmacro %}
+
+{% macro web_application_schema(name, description, url) %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": {{ name|tojson }},
+  "description": {{ description|tojson }},
+  "url": {{ url|tojson }},
+  "applicationCategory": "LifestyleApplication",
+  "operatingSystem": "Web",
+  "inLanguage": "uk",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "UAH"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Tarot Online",
+    "url": "https://tarot-online.com.ua/"
+  }
+}
+</script>
+{% endmacro %}
+
+{% macro article_cta(links) %}
+<div class="mt-10 p-5 border border-purple-900/40 rounded-xl bg-purple-950/20">
+  <p class="text-white font-semibold mb-3">Корисні посилання</p>
+  <ul class="space-y-2 text-gray-300">
+    {% for href, label in links %}
+    <li><a href="{{ href }}" class="text-purple-400 underline hover:text-purple-300">{{ label }}</a></li>
+    {% endfor %}
+  </ul>
+</div>
 {% endmacro %}

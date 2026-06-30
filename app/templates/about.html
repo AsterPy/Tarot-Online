@@ -6,7 +6,6 @@
 {% block head %}
 <meta name="description" content="Детальний путівник по картах Таро: значення Старших і Малих Арканів, символіка, поради для гадання та розкриття сенсу карт.">
 <meta name="keywords" content="Таро, карти Таро, значення карт Таро, Старші Аркани, Малі Аркани, символіка карт, гадання онлайн, Таро онлайн">
-<meta name="robots" content="index, follow">
 <link rel="canonical" href="https://tarot-online.com.ua/taro-meaning">
 
 <meta property="og:type" content="website">
@@ -27,7 +26,7 @@
 
     <div class="relative z-10 flex justify-center bg-gradient-to-b from-transparent to-black/100 mt-40 h-full">
       <div data-aos="fade-up" data-aos-duration="1000" class="container mx-auto px-4 mb-16">
-        <h1 class="text-4xl md:text-5xl font-bold bg-clip-text mb-4">Достовірні значення карт Таро</h1>
+        <h1 class="text-4xl md:text-5xl font-bold bg-clip-text mb-4">Значення усіх карт Таро</h1>
         <p class="text-white/80 text-lg max-w-3xl">
           Наш детальний путівник по Таро допоможе вам розкрити сенс та символіку кожної карти, від потужних архетипів Старших Арканів до тонких нюансів Малих Арканів. Для кожної карти ви знайдете високоякісне зображення, ключові символи та детальний опис значень у прямому та перевернутому положенні. Крім того, ми надаємо практичні поради щодо тлумачення карт у різних сферах життя: кохання, кар’єра, фінанси та особистий розвиток. Використовуйте наші значення карт Таро для точного гадання та глибокого розуміння послань колоди.
         </p>
@@ -82,7 +81,7 @@
    <div class="container mx-auto px-4 pb-16">
     <div class="flex items-start justify-center">
      <div>
-         <h2 class="mt-16 text-3xl font-semibold">Старші Аркани</h3>
+         <h2 class="mt-16 text-3xl font-semibold">Старші Аркани</h2>
         <p class="max-w-xl mt-2 text-white/80 text-lg">Старші Аркани Таро складають основу всієї колоди та символізують ключові життєві етапи, глибокі трансформації й універсальні архетипи людського досвіду. Ці карти відображають важливі події, доленосні рішення та духовні уроки, які формують шлях людини. Кожен Аркан несе потужне смислове навантаження та відкриває новий рівень розуміння себе і світу. Робота зі Старшими Арканами дозволяє побачити загальну картину життя, усвідомити приховані процеси та отримати глибоке символічне керівництво для особистого зростання і розвитку.</p>
     </div>
     <div class="hidden relative md:block md:relative w-full max-w-md mx-auto">
@@ -102,7 +101,7 @@
    <div id="arcan" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4">
      {% for card in categories['arcan'] %}
     <a href="/taro-card/{{ card.slug }}" class="bg-purple-950/50 rounded-xl p-3 text-center hover:scale-105 transition cursor-pointer block">
-        <img decoding="async" src="/static{{ card.image }}" alt="{{ card.name_ua }} — карта Таро" class="w-full rounded-lg mb-2">
+        <img decoding="async" loading="lazy" src="/static{{ card.image }}" alt="{{ card.name_ua }} — карта Таро" class="w-full rounded-lg mb-2">
         <h3 class="font-semibold">{{ card.name_ua }}</h3>
         <p class="text-sm text-white/70 break-words whitespace-normal">{{ card.keywords | join(", ") }}</p>
     </a>
@@ -114,7 +113,7 @@
    <div class="container mx-auto px-4 pb-16">
     <div class="flex items-start justify-center">
      <div>
-         <h2 class="mt-16 text-3xl font-semibold">Масть Жезлів</h3>
+         <h2 class="mt-16 text-3xl font-semibold">Масть Жезлів</h2>
         <p class="max-w-xl mt-2 text-white/80 text-lg">Масть Жезлів у системі Таро уособлює внутрішній вогонь, енергію дії та прагнення до самореалізації. Вона асоціюється зі стихією вогню та відображає ініціативу, амбіції, творчий імпульс і бажання рухатися вперед. Карти Жезлів часто з’являються у розкладах, коли мова йде про нові починання, розвиток ідеї або потребу зробити сміливий крок. Їхнє тлумачення допомагає розкрити потенціал, знайти мотивацію та зрозуміти, де варто діяти рішуче, щоб досягти поставлених цілей і реалізувати особисте покликання.</p>
     </div>
     <div class="hidden relative md:block md:relative w-full max-w-md mx-auto">
@@ -134,7 +133,7 @@
         <div id="wands" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4">
         {% for card in categories['wands'] %}
         <a href="/taro-card/{{ card.slug }}" class="bg-purple-950/50 rounded-xl p-3 text-center hover:scale-105 transition cursor-pointer block">
-            <img decoding="async" src="/static{{ card.image }}" alt="{{ card.name_ua }} — карта Таро" class="w-full rounded-lg mb-2">
+            <img decoding="async" loading="lazy" src="/static{{ card.image }}" alt="{{ card.name_ua }} — карта Таро" class="w-full rounded-lg mb-2">
             <h3 class="font-semibold">{{ card.name_ua }}</h3>
             <p class="text-sm text-white/70 break-words whitespace-normal">{{ card.keywords | join(", ") }}</p>
         </a>
@@ -146,7 +145,7 @@
    <div class="container mx-auto px-4 pb-16">
     <div class="flex items-start justify-center">
      <div>
-         <h2 class="mt-16 text-3xl font-semibold">Масть Кубків</h3>
+         <h2 class="mt-16 text-3xl font-semibold">Масть Кубків</h2>
         <p class="max-w-xl mt-2 text-white/80 text-lg">Масть Кубків у Таро занурює у світ почуттів, емоцій та внутрішніх переживань. Пов’язана зі стихією води, вона символізує любов, інтуїцію, співчуття та духовний зв’язок. Карти цієї масті розкривають емоційний стан людини, її стосунки з іншими та глибокі потреби серця. Інтерпретація Кубків допомагає краще зрозуміти власні почуття, налагодити гармонійні взаємини та знайти внутрішній баланс. Вони часто вказують на важливість щирості, довіри та емоційної відкритості у житті.</p>
     </div>
     <div class="hidden relative md:block md:relative w-full max-w-md mx-auto">
@@ -166,7 +165,7 @@
    <div id="cups" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4">
     {% for card in categories['cups'] %}
         <a href="/taro-card/{{ card.slug }}" class="bg-purple-950/50 rounded-xl p-3 text-center hover:scale-105 transition cursor-pointer block">
-            <img decoding="async" src="/static{{ card.image }}" alt="{{ card.name_ua }} — карта Таро" class="w-full rounded-lg mb-2">
+            <img decoding="async" loading="lazy" src="/static{{ card.image }}" alt="{{ card.name_ua }} — карта Таро" class="w-full rounded-lg mb-2">
             <h3 class="font-semibold">{{ card.name_ua }}</h3>
             <p class="text-sm text-white/70 break-words whitespace-normal">{{ card.keywords | join(", ") }}</p>
         </a>
@@ -178,7 +177,7 @@
    <div class="container mx-auto px-4 pb-16">
     <div class="flex items-start justify-center">
      <div>
-         <h2 class="mt-16 text-3xl font-semibold">Масть Мечів</h3>
+         <h2 class="mt-16 text-3xl font-semibold">Масть Мечів</h2>
         <p class="max-w-xl mt-2 text-white/80 text-lg">Масть Мечів у Таро пов’язана з мисленням, словами та силою розуму. Вона асоціюється зі стихією повітря та відображає логіку, аналіз, конфлікти і прийняття рішень. Карти Мечів показують ситуації, де ключову роль відіграють думки, переконання та комунікація. Їхнє тлумачення допомагає розплутати складні обставини, побачити правду та усвідомити наслідки власних виборів. Масть Мечів часто вказує на внутрішню боротьбу або зовнішні виклики, закликаючи до ясності, чесності та відповідальності за прийняті рішення.</p>
     </div>
     <div class="hidden relative md:block md:relative w-full max-w-md mx-auto">
@@ -198,7 +197,7 @@
    <div id="swords" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4">
     {% for card in categories['swords'] %}
         <a href="/taro-card/{{ card.slug }}" class="bg-purple-950/50 rounded-xl p-3 text-center hover:scale-105 transition cursor-pointer block">
-            <img decoding="async" src="/static{{ card.image }}" alt="{{ card.name_ua }} — карта Таро" class="w-full rounded-lg mb-2">
+            <img decoding="async" loading="lazy" src="/static{{ card.image }}" alt="{{ card.name_ua }} — карта Таро" class="w-full rounded-lg mb-2">
             <h3 class="font-semibold">{{ card.name_ua }}</h3>
             <p class="text-sm text-white/70 break-words whitespace-normal">{{ card.keywords | join(", ") }}</p>
         </a>
@@ -210,7 +209,7 @@
    <div class="container mx-auto px-4 pb-16">
     <div class="flex items-start justify-center">
      <div>
-         <h2 class="mt-16 text-3xl font-semibold">Масть Пентаклів</h3>
+         <h2 class="mt-16 text-3xl font-semibold">Масть Пентаклів</h2>
         <p class="max-w-xl mt-2 text-white/80 text-lg">Масть Пентаклів у Таро зосереджується на реальному, відчутному боці життя — грошах, роботі, стабільності, ресурсах і фізичному добробуті. Вона тісно пов’язана зі стихією землі та символізує наполегливість, відповідальність і поступовий розвиток. Карти цієї масті показують, як людина будує фундамент свого життя, розпоряджається матеріальними благами та досягає довготривалих результатів. Тлумачення Пентаклів допомагає краще зрозуміти фінансові перспективи, професійні можливості та питання безпеки, надаючи практичні орієнтири для досягнення стабільності й впевненості у майбутньому.</p>
     </div>
     <div class="hidden relative md:block md:relative w-full max-w-md mx-auto">
@@ -230,7 +229,7 @@
    <div id="pentacles" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4 mb-16">
     {% for card in categories['pentacles'] %}
         <a href="/taro-card/{{ card.slug }}" class="bg-purple-950/50 rounded-xl p-3 text-center hover:scale-105 transition cursor-pointer block">
-            <img decoding="async" src="/static{{ card.image }}" alt="{{ card.name_ua }} — карта Таро" class="w-full rounded-lg mb-2">
+            <img decoding="async" loading="lazy" src="/static{{ card.image }}" alt="{{ card.name_ua }} — карта Таро" class="w-full rounded-lg mb-2">
             <h3 class="font-semibold">{{ card.name_ua }}</h3>
             <p class="text-sm text-white/70 break-words whitespace-normal">{{ card.keywords | join(", ") }}</p>
         </a>
@@ -346,4 +345,11 @@ function animate() {
 
 animate();
 </script>
+
+{% from "macros/seo.html" import web_application_schema %}
+{{ web_application_schema(
+  "Значення усіх карт Таро",
+  "Детальний путівник по картах Таро: значення Старших і Малих Арканів, символіка та поради для гадання.",
+  "https://tarot-online.com.ua/taro-meaning"
+) }}
 {% endblock %}

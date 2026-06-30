@@ -7,7 +7,6 @@
 {% block head %}
 <meta name="description" content="Дізнайтеся, що означає карта Таро у прямому положенні. Повне пояснення значень, як правильно трактувати карти та на що звертати увагу під час розкладу.">
 <meta name="keywords" content="карта таро у прямому положенні, значення карт таро, пряме положення таро, тлумачення таро, таро для початківців">
-<meta name="robots" content="index, follow">
 <link rel="canonical" href="https://tarot-online.com.ua/pryame-polozhennia-karty-taro">
 
 <meta property="og:type" content="article">
@@ -106,6 +105,12 @@
       не перевантажуючи його додатковими трактуваннями.
       З часом, за бажанням, можна розширити практику.
     </p>
+
+    {% from "macros/seo.html" import article_cta %}
+    {{ article_cta([
+      ("/taro-online", "Зробити розклад карт Таро онлайн"),
+      ("/perevernute-polozhennia-karty-taro", "Перевернуте положення карти Таро")
+    ]) }}
 
   </article>
 </section>

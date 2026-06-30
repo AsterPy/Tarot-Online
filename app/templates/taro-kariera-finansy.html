@@ -7,7 +7,6 @@
 {% block head %}
 <meta name="description" content="Карти Таро для кар’єри та фінансів: як зрозуміти професійні перспективи, фінансовий стан і можливості розвитку за допомогою Таро.">
 <meta name="keywords" content="таро карєра, таро фінанси, розклади таро на гроші, таро робота, карти таро перспективи">
-<meta name="robots" content="index, follow">
 <link rel="canonical" href="https://tarot-online.com.ua/taro-kariera-finansy">
 
 <meta property="og:type" content="article">
@@ -109,6 +108,12 @@
       це інструмент усвідомлення,
       відповідальності та внутрішнього балансу.
     </p>
+
+    {% from "macros/seo.html" import article_cta %}
+    {{ article_cta([
+      ("/taro-online", "Розклад Таро про кар'єру та фінанси"),
+      ("/taro-meaning", "Значення карт Таро")
+    ]) }}
 
   </article>
 </section>

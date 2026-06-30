@@ -1,4 +1,6 @@
 import random
+from datetime import date
+
 from fastapi import APIRouter, Request, HTTPException
 from fastapi.responses import HTMLResponse, Response
 from fastapi.templating import Jinja2Templates
@@ -19,8 +21,8 @@ async def taro(request: Request):
         "cards": cards
     })
 
-@router.get("/taro-meaning") 
-async def about(request: Request): 
+@router.get("/taro-meaning", response_class=HTMLResponse)
+async def about(request: Request):
     categories = { "arcan": [c for c in tarot_data if 0 <= c.get("id", -1) <= 21],
     "wands": [c for c in tarot_data if c.get("suit") == "wands"], 
     "cups": [c for c in tarot_data if c.get("suit") == "cups"], 
@@ -51,7 +53,8 @@ async def card_page(request: Request, card_slug: str):
 
 @router.get("/sitemap.xml", response_class=Response)
 async def sitemap(request: Request):
-    base_url = "https://tarot-online.com.ua"  
+    base_url = "https://tarot-online.com.ua"
+    lastmod = date.today().isoformat()
     static_pages = [
         "/",
         "/taro-online",
@@ -73,16 +76,18 @@ async def sitemap(request: Request):
         f"""
         <url>
             <loc>{base_url}{page}</loc>
+            <lastmod>{lastmod}</lastmod>
             <priority>0.9</priority>
             <changefreq>weekly</changefreq>
         </url>
         """ for page in static_pages
     ])
-    
+
     for card in tarot_data:
         urls += f"""
         <url>
             <loc>{base_url}/taro-card/{card['slug']}</loc>
+            <lastmod>{lastmod}</lastmod>
             <priority>0.8</priority>
             <changefreq>monthly</changefreq>
         </url>

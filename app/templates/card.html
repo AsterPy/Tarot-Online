@@ -5,7 +5,6 @@
 {% block head %}
 <meta name="description" content="Дізнайтеся повне значення карти Таро {{ card.name_ua }}: ключові сенси, пряме та перевернуте положення, символіка, вплив на любов, кар’єру та фінанси, астрологія та стихія.">
 <meta name="keywords" content="{{ card.name_ua }}, {{ card.name }}, значення карти Таро, Таро онлайн, гадання Таро, карта Таро {{ card.name_ua }}, символіка карти Таро, пряма та перевернута карта">
-<meta name="robots" content="index, follow">
 <link rel="canonical" href="https://tarot-online.com.ua/taro-card/{{ card.slug }}">
 
 <!-- Open Graph -->
@@ -20,10 +19,15 @@
 <meta name="twitter:description" content="Дізнайтеся повне значення карти Таро {{ card.name_ua }}: ключові сенси, пряме та перевернуте положення, символіка, вплив на любов, кар’єру та фінанси, астрологія та стихія.">
 {% endblock %}
 
+{% block og_image %}
+<meta property="og:image" content="https://tarot-online.com.ua/static{{ card.image }}">
+<meta name="twitter:image" content="https://tarot-online.com.ua/static{{ card.image }}">
+{% endblock %}
+
 
 {% block content %}
 <section class="max-w-6xl mx-auto">
-    <img decoding="async" src="/static/img/GIF-bg.webp" class="absolute inset-0 -z-10 w-full h-[30vh] object-cover pointer-events-none" alt="Background GIF">
+    <img decoding="async" src="/static/img/GIF-bg.webp" class="absolute inset-0 -z-10 w-full h-[30vh] object-cover pointer-events-none" alt="" role="presentation">
     <div class="absolute bg-gradient-to-b from-transparent to-black/100 inset-0 -z-10 w-full h-[30vh] object-cover pointer-events-none"></div>
   <section id="hero" class="container mx-auto px-4">
     <nav class="text-sm text-gray-400 mb-4 pt-40">
@@ -108,8 +112,8 @@
 
         <div data-aos="fade-up" data-aos-duration="1000" class="mt-16 p-4 rounded-xl border border-amber-900 flex flex-col lg:flex-row gap-4 items-center justify-center bg-[radial-gradient(circle_at_center,rgba(237,227,203)_0%,rgba(209,177,135)_100%)]">
           <div class="">
-            <img decoding="async" src="/static/img/love.webp" 
-                alt="{{ card.name_ua }}" 
+            <img decoding="async" loading="lazy" src="/static/img/love.webp"
+                alt="Ілюстрація: кохання та стосунки в Таро"
                 class="w-56 md:w-80  md:rotate-12 rounded-2xl">
           </div>
          <div class=" max-w-3xl">
@@ -122,8 +126,8 @@
 
         <div data-aos="fade-up" data-aos-duration="1000" class="mt-16 p-4 rounded-xl border border-yellow-600 flex flex-col lg:flex-row gap-4 items-center justify-center bg-[radial-gradient(circle_at_center,rgba(62,121,111)_0%,rgba(33,63,77)_100%)]">
           <div class="">
-            <img decoding="async" src="/static/img/work.webp" 
-                alt="{{ card.name_ua }}" 
+            <img decoding="async" loading="lazy" src="/static/img/work.webp"
+                alt="Ілюстрація: кар'єра та фінанси в Таро"
                 class="w-56 md:w-80  md:-rotate-12 rounded-2xl">
           </div>
           <div class=" max-w-3xl">
@@ -136,8 +140,8 @@
 
         <div data-aos="fade-up" data-aos-duration="1000" class="mt-16 p-4 rounded-xl border border-gray-600 flex flex-col lg:flex-row gap-4 items-center justify-center bg-[radial-gradient(circle_at_center,rgba(155,45,185)_0%,rgba(25,5,32)_100%)]">
           <div class=" p-8">
-            <img decoding="async" src="/static/img/taro.webp" 
-                alt="{{ card.name_ua }}" 
+            <img decoding="async" loading="lazy" src="/static/img/taro.webp" 
+                alt="Ілюстрація: астрологія та символіка карти Таро" 
                 class="w-56 md:w-80  md:rotate-12 rounded-2xl">
           </div>
           <div class="max-w-3xl">
@@ -150,8 +154,8 @@
 
          <div data-aos="fade-up" data-aos-duration="1000" class="my-16 p-4 rounded-xl border border-yellow-700 flex flex-col lg:flex-row gap-4 items-center justify-center bg-[radial-gradient(circle_at_center,rgba(136,61,67)_0%,rgba(37,43,62)_100%)]">
           <div class="">
-            <img decoding="async" src="/static/img/yes_no.webp" 
-                alt="{{ card.name_ua }}" 
+            <img decoding="async" loading="lazy" src="/static/img/yes_no.webp" 
+                alt="Ілюстрація: гадання «Так чи ні» на Таро" 
                 class="w-56 md:w-80  md:-rotate-12 rounded-2xl">
           </div>
           <div class="max-w-3xl">

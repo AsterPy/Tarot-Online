@@ -5,6 +5,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>{% block title %}{% endblock %}</title>
+  <link rel="preconnect" href="https://www.googletagmanager.com">
+  <link rel="dns-prefetch" href="https://www.googletagmanager.com">
+  <link rel="preconnect" href="https://unpkg.com">
   <link rel="stylesheet" href="{{ url_for('static', path='output.css') }}">
   <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
   <meta name="robots" content="index, follow">
@@ -16,38 +19,38 @@
   <link rel="manifest" href="{{ url_for('static', path='site.webmanifest') }}">
   <meta name="apple-mobile-web-app-title" content="Tarot Online" />
 
-
   {% block head %}{% endblock %}
   <meta property="og:site_name" content="Tarot Online">
+  <meta property="og:locale" content="uk_UA">
+  {% block og_image %}
   <meta property="og:image" content="https://tarot-online.com.ua/static/img/og.webp">
   <meta name="twitter:image" content="https://tarot-online.com.ua/static/img/og.webp">
-</head>
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-VZ793XVCNZ"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag() { dataLayer.push(arguments); }
-  gtag('js', new Date());
+  {% endblock %}
 
-  gtag('config', 'G-VZ793XVCNZ');
-</script>
-<!-- Google Tag Manager -->
-<script>(function (w, d, s, l, i) {
-    w[l] = w[l] || []; w[l].push({
-      'gtm.start':
-        new Date().getTime(), event: 'gtm.js'
-    }); var f = d.getElementsByTagName(s)[0],
-      j = d.createElement(s), dl = l != 'dataLayer' ? '&l=' + l : ''; j.async = true; j.src =
-        'https://www.googletagmanager.com/gtm.js?id=' + i + dl; f.parentNode.insertBefore(j, f);
-  })(window, document, 'script', 'dataLayer', 'GTM-TVLJGD2J');</script>
-<!-- End Google Tag Manager -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-VZ793XVCNZ"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+    gtag('config', 'G-VZ793XVCNZ');
+  </script>
+  <script>(function (w, d, s, l, i) {
+      w[l] = w[l] || []; w[l].push({
+        'gtm.start': new Date().getTime(), event: 'gtm.js'
+      }); var f = d.getElementsByTagName(s)[0],
+        j = d.createElement(s), dl = l != 'dataLayer' ? '&l=' + l : ''; j.async = true; j.src =
+          'https://www.googletagmanager.com/gtm.js?id=' + i + dl; f.parentNode.insertBefore(j, f);
+    })(window, document, 'script', 'dataLayer', 'GTM-TVLJGD2J');</script>
+</head>
 
 <body class="bg-black text-white font-sans overflow-x-hidden">
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TVLJGD2J" height="0" width="0"
+      style="display:none;visibility:hidden"></iframe></noscript>
 
   <header class="w-full fixed top-0 left-0 z-50 transition-transform duration-300">
     <div class="mx-auto px-4 flex justify-between items-center h-16">
       <div class="flex justify-center items-center gap-2">
-        <img decoding="async" class="max-w-10" src="/static/icons/logo_h.webp" alt="Логотип Tarot Online">
+        <img decoding="async" width="40" height="40" class="max-w-10" src="/static/icons/logo_h.webp" alt="Логотип Tarot Online">
         <div class="font-semibold text-xl">TAROT-ONLINE</div>
       </div>
       <nav class="hidden lg:flex space-x-6">
@@ -58,7 +61,7 @@
         <a href="/faq" class="hover:text-purple-300 transition">Поширені питання про карти Таро</a>
       </nav>
 
-      <button id="menu-toggle" class="lg:hidden flex flex-col gap-1.5 w-8 h-8 justify-center items-center">
+      <button id="menu-toggle" class="lg:hidden flex flex-col gap-1.5 w-8 h-8 justify-center items-center" aria-label="Відкрити меню">
         <span class="w-6 h-0.5 bg-white transition-all duration-300"></span>
         <span class="w-6 h-0.5 bg-white transition-all duration-300"></span>
         <span class="w-6 h-0.5 bg-white transition-all duration-300"></span>
@@ -90,7 +93,7 @@
     {% endblock %}
   </main>
 
-  <footer data-card-point="5" class="bg-black text-gray-300 mt-20 border-t border-slate-900 ">
+  <footer class="bg-black text-gray-300 mt-20 border-t border-slate-900 ">
     <div class="container mx-auto px-4 py-12 grid grid-cols-1 md:grid-cols-4 gap-10">
 
       <div>
@@ -177,20 +180,16 @@
     window.addEventListener("scroll", () => {
       const currentScroll = window.scrollY;
 
-      // --- 1. Поява напівпрозорого фону при скролі ---
       if (currentScroll > 10) {
         header.classList.add("bg-black/20", "backdrop-blur-sm");
       } else {
         header.classList.remove("bg-black/20", "backdrop-blur-sm");
       }
 
-      // --- 2. Ховати / показувати меню при великому скролі ---
       if (currentScroll > lastScroll && currentScroll > 500 && !headerHidden) {
-        // скролимо вниз - ховаємо
         header.style.transform = "translateY(-100%)";
         headerHidden = true;
       } else if (currentScroll < lastScroll - 10 && headerHidden) {
-        // скролимо вверх на 100px - показуємо
         header.style.transform = "translateY(0)";
         headerHidden = false;
       }
@@ -200,8 +199,4 @@
   </script>
 
 </body>
-<!-- Google Tag Manager (noscript) -->
-<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TVLJGD2J" height="0" width="0"
-    style="display:none;visibility:hidden"></iframe></noscript>
-<!-- End Google Tag Manager (noscript) -->
 </html>

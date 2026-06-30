@@ -1,0 +1,5 @@
+{% macro section_video(src, label="", extra_class="") %}
+<div class="section-video w-full max-w-xs sm:max-w-sm lg:max-w-md shrink-0 {{ extra_class }}">
+  <video class="section-video__player" muted loop playsinline preload="none" data-src="{{ src }}" aria-label="{{ label }}"></video>
+</div>
+{% endmacro %}

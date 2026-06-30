@@ -7,7 +7,6 @@
 {% block head %}
 <meta name="description" content="Дізнайтеся, як правильно трактувати символи на картах Таро. Поради для початківців і досвідчених тарологів для точного читання карт.">
 <meta name="keywords" content="символи карт таро, трактування карт таро, значення символів таро, як читати таро, поради таро, таро для початківців">
-<meta name="robots" content="index, follow">
 <link rel="canonical" href="https://tarot-online.com.ua/traktuvannya-symvoliv-taro">
 
 <meta property="og:type" content="article">
@@ -96,6 +95,12 @@
       Трактування символів на картах Таро — це поєднання знань, інтуїції та досвіду.
       З часом ви зможете швидко «читати» карти, бачити зв’язки між символами та давати точні та усвідомлені поради як собі, так і іншим.
     </p>
+
+    {% from "macros/seo.html" import article_cta %}
+    {{ article_cta([
+      ("/taro-meaning", "Значення всіх карт Таро"),
+      ("/taro-online", "Зробити розклад онлайн")
+    ]) }}
 
   </article>
 </section>

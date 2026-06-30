@@ -6,7 +6,6 @@
 {% block head %}
 <meta name="description" content="Зробіть безкоштовний онлайн-розклад карт Таро та дізнайтеся точне значення кожної карти. Розкрийте минуле, теперішнє та майбутнє за допомогою карт Таро онлайн.">
 <meta name="keywords" content="Таро онлайн, розклад карт Таро, онлайн-гадання, безкоштовний розклад Таро, значення карт Таро, онлайн Таро, Таро інтерпретація">
-<meta name="robots" content="index, follow">
 <link rel="canonical" href="https://tarot-online.com.ua/taro-online">
 
 <meta property="og:type" content="website">
@@ -21,7 +20,7 @@
 
 {% block content %}
 <section class="container mx-auto px-4 mt-32">
-    <img decoding="async" src="/static/img/GIF-bg.webp" class="absolute inset-0 -z-10 w-full h-[30vh] object-cover pointer-events-none" alt="Background GIF">
+    <img decoding="async" src="/static/img/GIF-bg.webp" class="absolute inset-0 -z-10 w-full h-[30vh] object-cover pointer-events-none" alt="" role="presentation">
   <div class="absolute bg-gradient-to-b from-transparent to-black/100 inset-0 -z-10 w-full h-[30vh] object-cover pointer-events-none"></div>
 
   <div data-aos="fade-up" data-aos-duration="1000" >
@@ -165,7 +164,7 @@ function renderReading() {
         <p class="text-white/80 mt-1 mb-2">
           ${c.isReversed ? c.reversed : c.upright}
         </p>
-        <a href="/taro-card/${c.slug}" target="_blank" class="text-purple-400 underline mt-3 inline-block">
+        <a href="/taro-card/${c.slug}" class="text-purple-400 underline mt-3 inline-block">
           Прочитати більше про карту ${c.name_ua}
         </a>
       </div>
@@ -191,5 +190,12 @@ function renderReading() {
 
 
 </script>
+
+{% from "macros/seo.html" import web_application_schema %}
+{{ web_application_schema(
+  "Розклад Таро Онлайн",
+  "Безкоштовний онлайн-розклад карт Таро з інтерпретацією кожної карти.",
+  "https://tarot-online.com.ua/taro-online"
+) }}
 
 {% endblock %}
