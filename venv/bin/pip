@@ -1,4 +1,4 @@
-#!/var/www/Tarot-Online/venv/bin/python3.11
+#!/var/www/tarot-online.com.ua/venv/bin/python3
 # -*- coding: utf-8 -*-
 import re
 import sys
