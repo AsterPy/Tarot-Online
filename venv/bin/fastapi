@@ -1,4 +1,4 @@
-#!/var/www/tarot-online.com.ua/venv/bin/python3
+#!/Users/mylian/Desktop/TARO/venv/bin/python
 import sys
 from fastapi.cli import main
 if __name__ == '__main__':

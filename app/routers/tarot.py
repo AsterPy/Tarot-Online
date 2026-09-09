@@ -50,6 +50,15 @@ async def card_page(request: Request, card_slug: str):
         "card": card
     })
 
+@router.get("/karta-dnya", response_class=HTMLResponse)
+async def taro(request: Request):
+        cards = tarot_data.copy()
+        rng = random.Random(date.today().toordinal())
+        card_of_day = rng.choice(cards)
+        return templates.TemplateResponse("karta-dnya.html", {
+             "request": request,
+             "card_of_day": card_of_day
+             })
 
 @router.get("/sitemap.xml", response_class=Response)
 async def sitemap(request: Request):
@@ -59,6 +68,7 @@ async def sitemap(request: Request):
         "/",
         "/taro-online",
         "/taro-meaning",
+        "/karta-dnya",
         "/taro-yes-or-no",
         "/faq",
         "/shcho-take-karty-taro",

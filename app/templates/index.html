@@ -65,14 +65,14 @@
 
 </section>
 <section class="container mx-auto">
-  <div class="flex flex-col lg:flex-row items-center justify-center lg:justify-between w-full min-h-[100vh] gap-8 px-2">
+  <div class="flex flex-col lg:flex-row items-center justify-center lg:justify-between min-h-[100vh] gap-8 px-2">
 
     {{ section_video("/static/videos/1.mp4", "Розклад карт Таро онлайн") }}
 
     <div
-      class="max-w-2xl text-white p-3 bg-black/90 backdrop-blur-none z-40 lg:bg-none lg:backdrop-blur-none lg:z-10 ">
+      class="max-w-2xl text-white p-3 bg-black/90 backdrop-blur-none z-40 lg:bg-none lg:backdrop-blur-none lg:z-10">
       <h2 class="text-3xl lg:text-5xl font-bold mb-6">Розклад карт Таро онлайн</h2>
-      <p class="text-white/80 text-md  mb-6 max-w-3xl">
+      <p class="text-white/80 text-md mb-6 max-w-3xl">
         Розклад карт Таро онлайн — це зручний спосіб отримати підказку для будь-якої життєвої ситуації. Карти Таро
         допомагають глибше зрозуміти свої думки, емоції та можливі варіанти розвитку подій. Такий формат підходить для
         питань про кохання, стосунки, роботу, фінанси або особистий шлях.
@@ -84,18 +84,22 @@
       <a href="/taro-online"
         class="btn inline-flex text-white items-center gap-4 transform transition-all duration-300">
         Розклад карт Таро онлайн
-        <div class=" rounded-full">
+        <div class="rounded-full">
           <img decoding="async" src="/static/icons/logo.webp" alt="Логотип Tarot Online" class="max-w-10">
         </div>
       </a>
     </div>
+
   </div>
 </section>
+
+
 <section class="container mx-auto">
   <div class="flex flex-col lg:flex-row items-center justify-center lg:justify-between w-full min-h-[90vh] gap-8 px-2">
+
     <div
-      class="order-2 lg:order-1 max-w-2xl text-white p-3 bg-black/90 backdrop-blur-none z-40 lg:bg-none lg:backdrop-blur-none lg:z-10 ">
-      <h2 class="text-3xl lg:text-5xl font-bold mb-6 ">Значення усіх карт Таро</h2>
+      class="order-2 lg:order-1 max-w-2xl text-white p-3 bg-black/90 backdrop-blur-none z-40 lg:bg-none lg:backdrop-blur-none lg:z-10">
+      <h2 class="text-3xl lg:text-5xl font-bold mb-6">Значення усіх карт Таро</h2>
       <p class="text-white/80 text-md mb-6 max-w-3xl">
         Значення карт Таро — це основа для правильного тлумачення будь-якого розкладу. На сайті зібрані детальні описи
         всіх карт Таро, включаючи Старші та Молодші Аркани, їхню символіку, ключові значення та життєві інтерпретації.
@@ -107,23 +111,69 @@
       <a href="/taro-meaning"
         class="btn inline-flex text-white items-center gap-4 transform transition-all duration-300">
         Значення усіх карт Таро
-        <div class=" rounded-full">
+        <div class="rounded-full">
           <img decoding="async" src="/static/icons/logo.webp" alt="Логотип Tarot Online" class="max-w-10">
         </div>
       </a>
     </div>
 
-    {{ section_video("/static/videos/2.mp4", "Значення усіх карт Таро", "order-1 lg:order-2") }}
+    {{ section_video("/static/videos/5.mp4", "Значення усіх карт Таро", "order-1 lg:order-2") }}
+
   </div>
 </section>
+
+
+<section class="container mx-auto">
+  <div class="flex flex-col lg:flex-row items-center justify-center lg:justify-between w-full min-h-[90vh] gap-8 px-2">
+
+    {{ section_video("/static/videos/2.mp4", "Карта дня Таро онлайн", "order-1 lg:order-1") }}
+
+    <div
+      class="order-2 lg:order-2 max-w-2xl text-white p-3 bg-black/90 backdrop-blur-none z-40 lg:bg-none lg:backdrop-blur-none lg:z-10">
+
+      <h2 class="text-3xl lg:text-5xl font-bold mb-6">
+        Карта дня на сьогодні
+      </h2>
+
+      <p class="text-white/80 text-md mb-6 max-w-3xl">
+        Карта дня Таро — це безкоштовний розклад на одну карту, який допомагає отримати
+        підказку на сьогодні. Дізнайтеся, яке значення має ваша карта дня, на що звернути
+        увагу та які можливості можуть бути важливими протягом дня.
+        <br><br>
+        Щоденний розклад Таро підходить для роздумів про кохання, стосунки, роботу,
+        фінанси та особистий розвиток. Витягніть одну карту, прочитайте її значення
+        та подумайте, як її символіка може проявитися саме сьогодні.
+      </p>
+
+      <a
+        href="/karta-dnya"
+        class="btn inline-flex text-white items-center gap-4 transform transition-all duration-300">
+        Карта дня на сьогодні
+
+        <div class="rounded-full">
+          <img
+            decoding="async"
+            src="/static/icons/logo.webp"
+            alt="Логотип Tarot Online"
+            class="max-w-10">
+        </div>
+      </a>
+
+    </div>
+
+  </div>
+</section>
+
+
 <section class="container mx-auto">
   <div class="flex flex-col lg:flex-row items-center justify-center lg:justify-between w-full min-h-[100vh] gap-8 px-2">
 
-    {{ section_video("/static/videos/3.mp4", "Гадання Так чи ні") }}
-
     <div
-      class="max-w-2xl text-white p-3 bg-black/90 backdrop-blur-none z-40 lg:bg-none lg:backdrop-blur-none lg:z-10 ">
-      <h2 class="text-3xl lg:text-5xl font-bold mb-6">Отримай відповідь <br> "Так чи ні"</h2>
+      class="order-2 lg:order-1 max-w-2xl text-white p-3 bg-black/90 backdrop-blur-none z-40 lg:bg-none lg:backdrop-blur-none lg:z-10">
+      <h2 class="text-3xl lg:text-5xl font-bold mb-6">
+        Отримай відповідь <br> "Так чи ні"
+      </h2>
+
       <p class="text-white/80 mb-6 text-md max-w-3xl">
         Гадання «Так чи ні» на картах Таро — це швидкий і зрозумілий формат для отримання відповіді на конкретне
         запитання. Карта у прямому положенні дає чітку підказку, яка допомагає оцінити ситуацію без зайвих деталей.
@@ -132,21 +182,34 @@
         змінювати підхід. «Так чи ні» на картах Таро допомагає зосередитися на головному та прийняти більш усвідомлений
         вибір.
       </p>
+
       <a href="/taro-yes-or-no"
         class="btn inline-flex text-white items-center gap-4 transform transition-all duration-300">
         Отримати відповідь "Так чи ні"
-        <div class=" rounded-full">
+        <div class="rounded-full">
           <img decoding="async" src="/static/icons/logo.webp" alt="Логотип Tarot Online" class="max-w-10">
         </div>
       </a>
     </div>
+
+    {{ section_video("/static/videos/3.mp4", "Гадання Так чи ні", "order-1 lg:order-2") }}
+
   </div>
 </section>
+
+
 <section class="container mx-auto">
   <div class="flex flex-col lg:flex-row items-center justify-center lg:justify-between w-full min-h-[90vh] gap-8 px-2">
+
+    {{ section_video("/static/videos/4.mp4", "Статті про карти Таро") }}
+
     <div
-      class="order-2 lg:order-1 max-w-2xl text-whitep-3 p-3 bg-black/90 backdrop-blur-none z-40 lg:bg-none lg:backdrop-blur-none lg:z-10 ">
-      <h2 class="text-3xl lg:text-5xl font-bold mb-6">Статті з поширеними питаннями про карти Таро</h2>
+      class="order-2 lg:order-2 max-w-2xl text-white p-3 bg-black/90 backdrop-blur-none z-40 lg:bg-none lg:backdrop-blur-none lg:z-10">
+
+      <h2 class="text-3xl lg:text-5xl font-bold mb-6">
+        Статті з поширеними питаннями про карти Таро
+      </h2>
+
       <p class="text-white/80 text-md mb-8 max-w-3xl">
         Карти Таро часто викликають багато запитань — від значень окремих карт до правильного формулювання запитів і
         тлумачення розкладів. У цьому розділі зібрані корисні статті з відповідями на найпопулярніші питання про Таро.
@@ -155,6 +218,7 @@
         відповіді. Таро розглядається як безпечний, пізнавальний і творчий інструмент для саморефлексії, розваги та
         дослідження внутрішніх питань, без шкоди для себе чи оточуючих.
       </p>
+
       <ul class="space-y-2 text-white/70 text-sm mb-8 max-w-3xl">
         <li><a href="/shcho-take-karty-taro" class="hover:text-purple-400 underline">Що таке карти Таро?</a></li>
         <li><a href="/yak-robyty-rozklad-taro" class="hover:text-purple-400 underline">Як робити розклад карт Таро</a></li>
@@ -166,18 +230,18 @@
         <li><a href="/taro-pomylky" class="hover:text-purple-400 underline">Помилки при гаданні на Таро</a></li>
         <li><a href="/traktuvannya-symvoliv-taro" class="hover:text-purple-400 underline">Символи на картах Таро</a></li>
       </ul>
+
       <a href="/faq" class="btn inline-flex text-white items-center gap-4 transform transition-all duration-300">
         Переглянути статті
-        <div class=" rounded-full">
+        <div class="rounded-full">
           <img decoding="async" src="/static/icons/logo.webp" alt="Логотип Tarot Online" class="max-w-10">
         </div>
       </a>
+
     </div>
 
-    {{ section_video("/static/videos/4.mp4", "Статті про карти Таро", "order-1 lg:order-2") }}
   </div>
 </section>
-
 <script>
   const images = [
     "/static/cards/00-TheFool.webp",

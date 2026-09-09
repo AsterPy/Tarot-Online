@@ -1,0 +1,134 @@
+{% extends "base.html" %}
+
+{% block title %}
+Карта дня на сьогодні: розклад Таро онлайн безкоштовно
+{% endblock %}
+
+{% block head %}
+<meta name="description" content="Карта дня на сьогодні: розклад Таро онлайн безкоштовно. Витягніть свою карту дня та отримайте точне значення, поради і послання. Ворожіння на один день.">
+
+<meta name="keywords" content="карта дня, карта дня на сьогодні, карта дня Таро, розклад таро на день, карта дня онлайн, безкоштовне гадання Таро, значення карти на сьогодні">
+
+<link rel="canonical" href="https://tarot-online.com.ua/karta-dnya">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="Карта дня на сьогодні: розклад Таро онлайн безкоштовно">
+<meta property="og:description" content="Дізнайтеся свою карту дня Таро онлайн. Зробіть безкоштовний розклад на одну карту та отримайте точне значення, пораду і послання на сьогодні.">
+<meta property="og:url" content="https://tarot-online.com.ua/karta-dnya">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Карта дня на сьогодні: розклад Таро онлайн безкоштовно">
+<meta name="twitter:description" content="Дізнайтеся свою карту дня Таро онлайн. Безкоштовний розклад на одну карту: отримайте точне значення і послання на сьогодні.">
+{% endblock %}
+
+{% block content %}
+<section class="container mx-auto px-4 mt-32">
+    <img decoding="async" src="/static/img/GIF-bg.webp" class="absolute inset-0 -z-10 w-full h-[30vh] object-cover pointer-events-none" alt="" role="presentation">
+  <div class="absolute bg-gradient-to-b from-transparent to-black/100 inset-0 -z-10 w-full h-[30vh] object-cover pointer-events-none"></div>
+
+  <div data-aos="fade-up" data-aos-duration="1000" >
+    <h1 class="text-3xl md:text-5xl font-bold bg-clip-text mb-4">Карта дня: розклад Таро на сьогодні</h1>
+  <p class="max-w-4xl mb-2 text-white/80 text-lg">Карта дня Таро — безкоштовна підказка на сьогодні. Дізнайтеся значення карти Таро, отримайте пораду на день та зверніть увагу на можливості, події й емоції, які можуть бути важливими саме сьогодні.
+</p>
+  <a href="/yak-robyty-rozklad-taro" class="text-purple-400 underline mt-3 inline-block mb-16">
+          Як робити розклад карт Таро стаття
+        </a>
+  </div>
+  <div 
+    data-aos="fade-up"
+  data-aos-duration="1200"
+  class="
+  flex items-center justify-center
+  w-full
+    mx-auto
+    mb-20
+    py-16
+    border-2 border-neutral-900  border-dashed rounded-xl">
+    <div
+  class="
+    flex
+    flex-col md:flex-row
+    items-center
+    gap-10 md:gap-16 
+  "
+>
+  <!-- Фото -->
+  <div class="shrink-0">
+    <div class="relative">
+      <div
+        class="
+          absolute -inset-8
+          bg-purple-600/20
+          blur-3xl
+          rounded-full
+          opacity-60
+        "
+      ></div>
+
+      <img
+        decoding="async"
+        src="/static{{ card_of_day.image }}"
+        alt="{{ card_of_day.name_ua }}"
+        class="
+          relative
+          w-64 md:w-80 lg:w-96
+          rounded-xl
+          shadow-2xl
+        "
+      >
+    </div>
+  </div>
+
+  <!-- Інформація -->
+  <div class="flex-1 text-start md:text-left px-4">
+
+    <span class="text-white/30 text-sm uppercase tracking-widest">
+      Карта дня
+    </span>
+
+    <h2 class="text-4xl md:text-5xl font-bold mt-3">
+      {{ card_of_day.name_ua }}
+    </h2>
+
+    <p class="text-white/70 text-lg md:text-xl leading-relaxed mt-4 max-w-3xl">
+      {{ card_of_day.meanings.upright }}
+    </p>
+
+    <a
+      href="/taro-card/{{ card_of_day.slug }}"
+      class="
+        inline-block
+        mt-7
+        text-purple-400
+        underline
+        underline-offset-4
+        hover:text-purple-300
+        transition
+      "
+    >
+      Детальніше про карту
+    </a>
+
+  </div>
+</div>
+  </div>
+
+<p class="max-w-4xl mb-16 text-white/80 text-lg">Карта дня Таро допомагає звернути увагу на головні події, емоції та можливості сьогоднішнього дня. Її значення варто сприймати як підказку для роздумів, а не як точне передбачення майбутнього.
+<br>
+Зверніть увагу на основне значення карти, її символіку та власні відчуття. Подумайте, як послання карти може проявитися у ваших справах, стосунках чи рішеннях протягом дня.</p>
+</section>
+<a href="#taro" id="scroll-top" 
+   class="fixed bottom-8 right-8 w-12 h-12 bg-purple-700 text-white rounded-full shadow-lg flex items-center justify-center opacity-0 pointer-events-none transition-opacity duration-300 hover:bg-purple-500 hover:scale-110 z-50">
+  <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 15l7-7 7 7" />
+  </svg>
+</a>
+
+{% from "macros/seo.html" import web_application_schema %}
+{{ web_application_schema(
+  "Карта дня на сьогодні: розклад Таро онлайн",
+  "Дізнайтеся свою карту дня Таро онлайн безкоштовно: точне значення та поради на день",
+  "https://tarot-online.com.ua/karta-dnya"
+) }}
+
+{% endblock %}

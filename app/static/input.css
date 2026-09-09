@@ -46,7 +46,7 @@
   .section-video {
     position: relative;
     aspect-ratio: 5 / 5;
-    max-height: 42rem;
+    max-width: 50rem;
     background: #000;
   }
 
