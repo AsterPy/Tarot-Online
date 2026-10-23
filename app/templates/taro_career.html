@@ -1,0 +1,159 @@
+{% extends "base.html" %}
+{% block title %}
+Гадання на кар’єру, роботу та фінанси на картах Таро
+{% endblock %}
+
+{% block head %}
+<meta name="description" content="Онлайн розклад Таро на роботу, бізнес, фінанси та кар'єрне зростання допоможе прийняти зважені рішення. Простий та зрозумілий розклад.">
+<meta name="keywords" content="розклад таро на роботу, таро кар'єра онлайн, таро на фінанси, гадання на гроші та бізнес таро, онлайн таро безкоштовно">
+<link rel="canonical" href="https://tarot-online.com.ua/taro-career">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="Гадання на кар’єру, роботу та фінанси на картах Таро — онлайн">
+<meta property="og:description" content="Дізнайтеся свої фінансові перспективи та отримайте пораду для роботи та бізнесу за допомогою карт Таро онлайн.">
+<meta property="og:url" content="https://tarot-online.com.ua/taro-career">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Гадання на кар’єру та фінанси на картах Таро">
+<meta name="twitter:description" content="Онлайн розклад Таро на роботу, гроші та успіх у професійній сфері.">
+{% endblock %}
+
+{% block og_image %}
+<meta property="og:image" content="https://tarot-online.com.ua/static/img/bg-career.webp">
+<meta name="twitter:image" content="https://tarot-online.com.ua/static/img/bg-career.webp">
+{% endblock %}
+
+{% block content %}
+<section class="container mx-auto px-4 mt-32">
+    <img decoding="async" src="/static/img/bg-career.webp" class="absolute inset-0 -z-10 w-full h-[30vh] object-cover pointer-events-none" alt="Фон розкладу Таро на кар'єру та роботу" role="presentation">
+  <div class="absolute bg-gradient-to-b from-transparent to-black/100 inset-0 -z-10 w-full h-[30vh] object-cover pointer-events-none"></div>
+
+  <div data-aos="fade-up" data-aos-duration="1000">
+    <h1 class="text-4xl md:text-5xl font-bold bg-clip-text mb-4">Гадання на кар’єру, роботу та фінанси на картах Таро</h1>
+    <p class="max-w-4xl mb-2 text-white/80 text-lg">Розклад Таро на кар'єру та фінанси допомагає оцінити професійні перспективи, знайти нові джерела доходу та зрозуміти приховані можливості чи ризики. Сфокусуйтеся на питанні про роботу, проєкт або матеріальний стан та оберіть карту.</p>
+    <a href="/taro-kariera-finansy" class="text-purple-400 underline mt-3 inline-block mb-16">
+          Таро для кар'єри та фінансів стаття
+        </a>
+  </div>
+  <div data-aos="fade-up" data-aos-duration="1200" id="taro" class="flex justify-center gap-6 mb-16">
+    <div class="slot w-56 h-96 border-2 border-neutral-900  border-dashed rounded-xl flex items-center justify-center bg-black relative overflow-hidden">
+      <span class="text-white/40 text-sm absolute inset-0 flex items-center justify-center">Карта</span>
+    </div>
+  </div>
+  <div id="reading-container" class="mt-10 hidden">
+    <div id="reading" class="space-y-6 text-white/80 flex flex-col items-center justify-center"></div>
+    <div class="w-full flex item center justify-center my-16">
+       <a href="/taro-career" class="btn inline-flex text-white items-center gap-4 transform transition-all duration-300">
+     Зробити новий розклад
+      <div class=" rounded-full">
+        <img decoding="async" src="/static/icons/logo.webp" alt="Логотип Tarot Online" class="max-w-10">
+      </div>
+    </a>
+    </div>
+    </div>
+  <div data-aos="fade-up" data-aos-duration="1500">
+    <h2 class="text-3xl font-bold bg-clip-text mb-4">Оберіть карту:</h2>
+  <div id="deck" class="flex justify-center mb-16 items-center overflow-hidden select-none relative h-52">
+    {% for card in cards %}
+    <div
+      class="tarot-card -ml-16 first:ml-0 cursor-pointer transition hover:-translate-y-4 relative"
+      data-image="/static{{ card.image }}"
+      data-name="{{ card.name }}"
+      data-name_ua="{{ card.name_ua }}"
+      data-work="{{ card.work|e }}"
+      data-slug="{{ card.slug }}"
+    >
+      <img decoding="async"
+        src="/static/cards/CardBacks.webp"
+        alt="Рубашка карти Таро"
+        class="w-24 h-40 rounded-lg shadow-xl"
+      >
+    </div>
+    {% endfor %}
+  </div>
+  </div>
+
+<p class="max-w-4xl mb-16 text-white/80 text-lg">Розклад Таро на професійну сферу — це надійний орієнтир перед ухваленням важливих ділових рішень, зміною місця роботи або інвестиціями.
+    <br><br>Гадання на картах Таро на кар'єру та фінанси допомагає визначити найкращу стратегію для досягнення стабільності та фінансового успіху.</p>
+</section>
+<a href="#taro" id="scroll-top" 
+   class="fixed bottom-8 right-8 w-12 h-12 bg-purple-700 text-white rounded-full shadow-lg flex items-center justify-center opacity-0 pointer-events-none transition-opacity duration-300 hover:bg-purple-500 hover:scale-110 z-50">
+  <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 15l7-7 7 7" />
+  </svg>
+</a>
+
+<script>
+  const scrollBtn = document.getElementById('scroll-top');
+
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 1000) {
+      scrollBtn.classList.remove('opacity-0', 'pointer-events-none');
+      scrollBtn.classList.add('opacity-100');
+    } else {
+      scrollBtn.classList.add('opacity-0', 'pointer-events-none');
+      scrollBtn.classList.remove('opacity-100');
+    }
+  });
+</script>
+
+<script>
+const deck = document.getElementById("deck");
+const cards = Array.from(deck.children);
+const slot = document.querySelector(".slot");
+const readingContainer = document.getElementById("reading-container");
+const readingDiv = document.getElementById("reading");
+
+// Перемішуємо колоду
+cards.sort(() => Math.random() - 0.5);
+
+let hasSelected = false;
+
+cards.forEach(card => {
+  card.addEventListener("click", () => {
+    if (hasSelected) return;
+
+    hasSelected = true;
+    deck.classList.add("pointer-events-none", "opacity-50", "select-none");
+
+    const img = document.createElement("img");
+    img.src = card.dataset.image;
+    img.className = "w-full h-full rounded-lg shadow-lg absolute top-0 left-0";
+
+    slot.innerHTML = "";
+    slot.appendChild(img);
+
+    const name = card.dataset.name_ua;
+    const work = card.dataset.work;
+
+    readingDiv.innerHTML = `
+      <div class="flex flex-col md:flex-row gap-4 items-center border border-neutral-900 p-4 rounded-xl transform transition-all duration-500 opacity-0 translate-y-10">
+        <div class="max-w-2xl text-center">
+          <h3 class="text-2xl font-semibold mb-6 text-white/90">Значення карти ${name} у кар’єрі та фінансах</h3>
+          <p class="text-xl text-white/80 mt-1">${work}</p>
+          <a href="/taro-card/${card.dataset.slug}" class="text-purple-400 underline mt-2 inline-block">
+            Прочитати більше про карту ${name}
+          </a>
+        </div>
+      </div>
+    `;
+
+    setTimeout(() => {
+      readingContainer.classList.remove("hidden");
+      const child = readingDiv.children[0];
+      child.classList.remove("opacity-0", "translate-y-10");
+      child.scrollIntoView({ behavior: "smooth", block: "start" });
+    }, 3000);
+  });
+});
+
+</script>
+
+{% from "macros/seo.html" import web_application_schema %}
+{{ web_application_schema(
+  "Гадання на кар’єру, роботу та фінанси на картах Таро",
+  "Онлайн розклад Таро для аналізу професійних та фінансових питань.",
+  "https://tarot-online.com.ua/taro-career"
+) }}
+
+{% endblock %}

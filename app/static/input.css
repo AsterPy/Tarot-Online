@@ -45,9 +45,13 @@
 
   .section-video {
     position: relative;
-    aspect-ratio: 5 / 5;
-    max-width: 50rem;
+    width: 100%;
+    max-width: 40rem;
+    aspect-ratio: 1 / 1;
+    margin-inline: auto;
+    overflow: hidden;
     background: #000;
+    isolation: isolate;
   }
 
   .section-video video {
@@ -55,11 +59,14 @@
     width: 100%;
     height: 100%;
     object-fit: cover;
+    object-position: center;
+
     -webkit-mask-image: radial-gradient(
       ellipse 72% 72% at 50% 50%,
       #000 42%,
       transparent 100%
     );
+
     mask-image: radial-gradient(
       ellipse 72% 72% at 50% 50%,
       #000 42%,
@@ -71,9 +78,52 @@
     content: "";
     position: absolute;
     inset: 0;
+    z-index: 1;
     pointer-events: none;
+
     box-shadow:
-      inset 0 0 48px 24px #000,
-      inset 0 0 96px 48px rgba(0, 0, 0, 0.65);
+      inset 0 0 32px 16px #000,
+      inset 0 0 64px 32px rgba(0, 0, 0, 0.65);
+  }
+
+  /* Планшети */
+  @media (max-width: 1024px) {
+    .section-video {
+      width: 85%;
+      max-width: 32rem;
+      aspect-ratio: 1 / 1;
+    }
+
+    .section-video::after {
+      box-shadow:
+        inset 0 0 28px 12px #000,
+        inset 0 0 52px 24px rgba(0, 0, 0, 0.65);
+    }
+  }
+
+  @media (max-width: 640px) {
+    .section-video {
+      width: 78%;
+      max-width: 22rem;
+      aspect-ratio: 1 / 1;
+      margin-inline: auto;
+    }
+
+    .section-video video {
+      object-fit: cover;
+    }
+
+    .section-video::after {
+      box-shadow:
+        inset 0 0 20px 8px #000,
+        inset 0 0 36px 16px rgba(0, 0, 0, 0.65);
+    }
+  }
+
+  @media (max-width: 380px) {
+    .section-video {
+      width: 82%;
+      max-width: 18rem;
+    }
   }
 }

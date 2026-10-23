@@ -53,13 +53,26 @@
         <img decoding="async" width="40" height="40" class="max-w-10" src="/static/icons/logo_h.webp" alt="Логотип Tarot Online">
         <div class="font-semibold text-xl">TAROT-ONLINE</div>
       </div>
-      <nav class="hidden lg:flex space-x-6">
+      <nav class="hidden lg:flex items-center space-x-6">
         <a href="/" class="hover:text-purple-300 transition">Головна</a>
-        <a href="/taro-online" class="hover:text-purple-300 transition">Розклад таро Онлайн</a>
-        <a href="/taro-meaning" class="hover:text-purple-300 transition">Значення карт Таро</a>
+        <div class="relative" id="dropdown-wrapper">
+          <button id="dropdown-button" type="button" class="flex items-center gap-1 hover:text-purple-300 transition focus:outline-none py-2 cursor-pointer" aria-expanded="false" aria-haspopup="true">
+            <span>Розклади Таро</span>
+            <svg id="dropdown-arrow" class="w-4 h-4 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+            </svg>
+          </button>
+          <div id="dropdown-menu" class="hidden absolute left-0 mt-1 w-64 border border-purple-900/60 rounded-xl shadow-2xl py-2 z-50 transition-all duration-200" style="background-color: rgba(13, 13, 18, 0.58); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);">
+            <a href="/taro-online" class="block px-4 py-2 hover:bg-purple-950/60 hover:text-purple-300 transition text-sm">Класичний розклад (3 карти)</a>
+            <a href="/taro-love" class="block px-4 py-2 hover:bg-purple-950/60 hover:text-purple-300 transition text-sm">Кохання та стосунки</a>
+            <a href="/taro-career" class="block px-4 py-2 hover:bg-purple-950/60 hover:text-purple-300 transition text-sm">Кар’єра, робота та фінанси</a>
+            <a href="/taro-yes-or-no" class="block px-4 py-2 hover:bg-purple-950/60 hover:text-purple-300 transition text-sm">Гадання «Так чи ні»</a>
+            <a href="/taro-astrology" class="block px-4 py-2 hover:bg-purple-950/60 hover:text-purple-300 transition text-sm">Астрологія та символізм</a>
+          </div>
+        </div>
         <a href="/karta-dnya" class="hover:text-purple-300 transition">Карта дня</a>
-        <a href="/taro-yes-or-no" class="hover:text-purple-300 transition">Гадання так чи ні</a>
-        <a href="/faq" class="hover:text-purple-300 transition">Поширені питання про карти Таро</a>
+        <a href="/taro-meaning" class="hover:text-purple-300 transition">Значення карт Таро</a>
+        <a href="/faq" class="hover:text-purple-300 transition">Поширені питання</a>
       </nav>
 
       <button id="menu-toggle" class="lg:hidden flex flex-col gap-1.5 w-8 h-8 justify-center items-center" aria-label="Відкрити меню">
@@ -73,16 +86,20 @@
   <nav id="mobile-menu" class="fixed inset-0 bg-black/90 backdrop-blur-sm
          flex items-center justify-center
          opacity-0 pointer-events-none
-         transition-all duration-300 z-50 lg:hidden">
-    <div class="flex flex-col items-center space-y-8 text-xl">
+         transition-all duration-300 z-50 lg:hidden"
+       style="background-color: rgba(0, 0, 0, 0.92); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);">
+    <div class="flex flex-col items-center space-y-5 text-lg max-h-[90vh] overflow-y-auto px-6 py-8 w-full max-w-sm text-center">
       <a href="/" class="hover:text-purple-300 transition">Головна</a>
-      <a href="/taro-online" class="hover:text-purple-300 transition">Розклад таро Онлайн</a>
-      <a href="/taro-meaning" class="hover:text-purple-300 transition">Значення карт Таро</a>
+      <a href="/taro-online" class="hover:text-purple-300 transition">Розклад Таро онлайн</a>
+      <a href="/taro-love" class="hover:text-purple-300 transition">Таро на кохання</a>
+      <a href="/taro-career" class="hover:text-purple-300 transition">Таро на кар'єру та гроші</a>
+      <a href="/taro-yes-or-no" class="hover:text-purple-300 transition">Гадання «Так чи ні»</a>
+      <a href="/taro-astrology" class="hover:text-purple-300 transition">Астрологія та символізм</a>
       <a href="/karta-dnya" class="hover:text-purple-300 transition">Карта дня</a>
-      <a href="/taro-yes-or-no" class="hover:text-purple-300 transition">Гадання так чи ні</a>
-      <a href="/faq" class="hover:text-purple-300 transition">Поширені питання про карти Таро</a>
-      <div class="flex justify-end p-6 w-full">
-        <button id="menu-close" class="mt-12  text-sm text-white border rounded-xl w-full py-4 border-white">
+      <a href="/taro-meaning" class="hover:text-purple-300 transition">Значення карт Таро</a>
+      <a href="/faq" class="hover:text-purple-300 transition">Поширені питання</a>
+      <div class="flex justify-center p-2 w-full pt-4">
+        <button id="menu-close" class="text-sm text-white border rounded-xl w-full py-3 border-white/40 hover:bg-white/10 transition">
           Закрити
         </button>
       </div>
@@ -107,13 +124,15 @@
       </div>
 
       <div>
-        <h3 class="text-lg font-semibold text-white mb-4">Навігація</h3>
+        <h3 class="text-lg font-semibold text-white mb-4">Розклади та гадання</h3>
         <ul class="space-y-2 text-gray-400 text-sm">
-          <li><a href="/" class="hover:text-purple-400">Головна</a></li>
-          <li><a href="/taro-online" class="hover:text-purple-400">Розклад таро Онлайн</a></li>
-          <li><a href="/taro-meaning" class="hover:text-purple-400">Значення карт Таро</a></li>
-          <li><a href="/karta-dnya" class="hover:text-purple-400">Карта дня</a></li>
+          <li><a href="/taro-online" class="hover:text-purple-400">Розклад Таро (3 карти)</a></li>
+          <li><a href="/taro-love" class="hover:text-purple-400">Гадання на кохання</a></li>
+          <li><a href="/taro-career" class="hover:text-purple-400">Гадання на кар’єру та гроші</a></li>
           <li><a href="/taro-yes-or-no" class="hover:text-purple-400">Гадання «Так чи ні»</a></li>
+          <li><a href="/taro-astrology" class="hover:text-purple-400">Астрологія та символізм</a></li>
+          <li><a href="/karta-dnya" class="hover:text-purple-400">Карта дня</a></li>
+          <li><a href="/taro-meaning" class="hover:text-purple-400">Значення карт Таро</a></li>
           <li><a href="/faq" class="hover:text-purple-400">Поширені питання</a></li>
         </ul>
       </div>
@@ -174,6 +193,46 @@
       });
     });
 
+    // Десктопна розгортка (клік + наведення)
+    const dropdownWrapper = document.getElementById('dropdown-wrapper');
+    const dropdownButton = document.getElementById('dropdown-button');
+    const dropdownMenu = document.getElementById('dropdown-menu');
+    const dropdownArrow = document.getElementById('dropdown-arrow');
+
+    function toggleDesktopDropdown(show) {
+      if (!dropdownMenu) return;
+      const isVisible = show !== undefined ? show : dropdownMenu.classList.contains('hidden');
+      if (isVisible) {
+        dropdownMenu.classList.remove('hidden');
+        if (dropdownArrow) dropdownArrow.style.transform = 'rotate(180deg)';
+        if (dropdownButton) dropdownButton.setAttribute('aria-expanded', 'true');
+      } else {
+        dropdownMenu.classList.add('hidden');
+        if (dropdownArrow) dropdownArrow.style.transform = 'rotate(0deg)';
+        if (dropdownButton) dropdownButton.setAttribute('aria-expanded', 'false');
+      }
+    }
+
+    if (dropdownButton && dropdownMenu && dropdownWrapper) {
+      dropdownButton.addEventListener('click', (e) => {
+        e.stopPropagation();
+        toggleDesktopDropdown();
+      });
+
+      dropdownWrapper.addEventListener('mouseenter', () => {
+        toggleDesktopDropdown(true);
+      });
+
+      dropdownWrapper.addEventListener('mouseleave', () => {
+        toggleDesktopDropdown(false);
+      });
+
+      document.addEventListener('click', (e) => {
+        if (!dropdownWrapper.contains(e.target)) {
+          toggleDesktopDropdown(false);
+        }
+      });
+    }
   </script>
   <script>
     const header = document.querySelector("header");

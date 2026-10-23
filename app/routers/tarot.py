@@ -40,6 +40,35 @@ async def yes_no(request: Request):
         "cards": cards
     })
 
+@router.get("/taro-love", response_class=HTMLResponse)
+@router.get("/taro-na-kokhannia", response_class=HTMLResponse)
+async def taro_love(request: Request):
+    cards = tarot_data.copy()
+    random.shuffle(cards)
+    return templates.TemplateResponse("taro_love.html", {
+        "request": request,
+        "cards": cards
+    })
+
+@router.get("/taro-career", response_class=HTMLResponse)
+@router.get("/taro-work", response_class=HTMLResponse)
+async def taro_career(request: Request):
+    cards = tarot_data.copy()
+    random.shuffle(cards)
+    return templates.TemplateResponse("taro_career.html", {
+        "request": request,
+        "cards": cards
+    })
+
+@router.get("/taro-astrology", response_class=HTMLResponse)
+async def taro_astrology(request: Request):
+    cards = tarot_data.copy()
+    random.shuffle(cards)
+    return templates.TemplateResponse("taro_astrology.html", {
+        "request": request,
+        "cards": cards
+    })
+
 @router.get("/taro-card/{card_slug}", response_class=HTMLResponse)
 async def card_page(request: Request, card_slug: str):
     card = cards_by_slug.get(card_slug)
@@ -70,6 +99,9 @@ async def sitemap(request: Request):
         "/taro-meaning",
         "/karta-dnya",
         "/taro-yes-or-no",
+        "/taro-love",
+        "/taro-career",
+        "/taro-astrology",
         "/faq",
         "/shcho-take-karty-taro",
         "/yak-robyty-rozklad-taro",
