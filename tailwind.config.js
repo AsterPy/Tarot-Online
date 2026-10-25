@@ -1,15 +1,16 @@
 /** @type {import('tailwindcss').Config} */
 module.exports = {
   content: [
-    './app/templates/*.html',  
-    './app/static/*.js',    
-    './app/static/*.css',    
+    './app/templates/**/*.html',
+    './app/static/**/*.js',
+    './app/static/**/*.css',
+    './app/**/*.py',
   ],
   theme: {
     extend: {
       fontFamily: {
-        montserrat: ["Montserrat", "sans-serif"],
-        geologica: ["Geologica", "sans-serif"],
+        sans: ["Inter", "sans-serif"],
+        inter: ["Inter", "sans-serif"],
       },
     },
     container: {

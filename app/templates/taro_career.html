@@ -29,7 +29,7 @@
   <div class="absolute bg-gradient-to-b from-transparent to-black/100 inset-0 -z-10 w-full h-[30vh] object-cover pointer-events-none"></div>
 
   <div data-aos="fade-up" data-aos-duration="1000">
-    <h1 class="text-4xl md:text-5xl font-bold bg-clip-text mb-4">Гадання на кар’єру, роботу та фінанси на картах Таро</h1>
+    <h1 class="text-4xl md:text-5xl font-bold bg-clip-text mb-4 uppercase">Гадання на кар’єру, роботу та фінанси на картах Таро</h1>
     <p class="max-w-4xl mb-2 text-white/80 text-lg">Розклад Таро на кар'єру та фінанси допомагає оцінити професійні перспективи, знайти нові джерела доходу та зрозуміти приховані можливості чи ризики. Сфокусуйтеся на питанні про роботу, проєкт або матеріальний стан та оберіть карту.</p>
     <a href="/taro-kariera-finansy" class="text-purple-400 underline mt-3 inline-block mb-16">
           Таро для кар'єри та фінансів стаття
@@ -43,12 +43,21 @@
   <div id="reading-container" class="mt-10 hidden">
     <div id="reading" class="space-y-6 text-white/80 flex flex-col items-center justify-center"></div>
     <div class="w-full flex item center justify-center my-16">
-       <a href="/taro-career" class="btn inline-flex text-white items-center gap-4 transform transition-all duration-300">
-     Зробити новий розклад
-      <div class=" rounded-full">
-        <img decoding="async" src="/static/icons/logo.webp" alt="Логотип Tarot Online" class="max-w-10">
-      </div>
-    </a>
+       <a href="/taro-career"
+        class="group inline-flex items-center gap-4 rounded-full bg-purple-950/50 pl-6 pr-2 py-2 text-white font-medium transition-all duration-300 ">
+
+        <span>Зробити новий розклад</span>
+
+        <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-black">
+          <img
+            decoding="async"
+            src="/static/icons/logo.webp"
+            alt="Логотип Tarot Online"
+            class="h-8 w-8 rounded-full object-contain transition-transform duration-300 group-hover:rotate-90"
+          >
+        </div>
+
+      </a>
     </div>
     </div>
   <div data-aos="fade-up" data-aos-duration="1500">
