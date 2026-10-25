@@ -67,13 +67,16 @@
           <p class="text-gray-300 text-md leading-relaxed ">
             <span class="font-semibold">{{ card.name }}</span> ({{ card.name_ua }}) {{ card.about }}
           </p>
+        </div>
+      </div>
     </div>
-</section>
+  </section>
   <section class="container mx-auto px-4 mt-16">
       <div data-aos="fade-up" data-aos-duration="1000" class="mb-16 bg-[#0E0011] border border-purple-950 p-6 rounded-xl">
           <h2 class="text-2xl font-semibold mb-2 text-white">Візуальний образ карти {{ card.name }} ({{ card.name_ua }})</h2>
           <p class="text-gray-300 text-md leading-relaxed ">
             {{ card.look }}
+          </p>
         </div>
 
       <div data-aos="fade-up" data-aos-duration="1000" class="mb-16 flex flex-col lg:flex-row gap-4 items-center  justify-center">
@@ -179,7 +182,7 @@
           </div>
         </div>
   </section>
-  <a href="#hero" id="scroll-top" 
+  <a href="#hero" id="scroll-top" aria-label="Прокрутити вгору"
    class="fixed bottom-8 right-8 w-12 h-12 bg-purple-700 text-white rounded-full shadow-lg flex items-center justify-center opacity-0 pointer-events-none transition-opacity duration-300 hover:bg-purple-500 hover:scale-110 z-50">
   <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 15l7-7 7 7" />

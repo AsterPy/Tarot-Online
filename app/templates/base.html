@@ -5,12 +5,15 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>{% block title %}{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="preconnect" href="https://www.googletagmanager.com">
   <link rel="dns-prefetch" href="https://www.googletagmanager.com">
   <link rel="preconnect" href="https://unpkg.com">
   <link rel="stylesheet" href="{{ url_for('static', path='output.css') }}">
   <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
-  <meta name="robots" content="index, follow">
+  {% block robots %}<meta name="robots" content="index, follow">{% endblock %}
 
   <link rel="icon" type="image/png" href="{{ url_for('static', path='favicon-96x96.png') }}" sizes="96x96">
   <link rel="icon" type="image/svg+xml" href="{{ url_for('static', path='favicon.svg') }}">
@@ -49,10 +52,10 @@
 
   <header class="w-full fixed top-0 left-0 z-50 transition-transform duration-300">
     <div class="mx-auto px-4 flex justify-between items-center h-16">
-      <div class="flex justify-center items-center gap-2">
+      <a href="/" class="flex justify-center items-center gap-2">
         <img decoding="async" width="40" height="40" class="max-w-10" src="/static/icons/logo_h.webp" alt="Логотип Tarot Online">
         <div class="font-semibold text-xl">TAROT-ONLINE</div>
-      </div>
+      </a>
       <nav class="hidden lg:flex items-center space-x-6">
         <a href="/" class="hover:text-purple-300 transition">Головна</a>
         <div class="relative" id="dropdown-wrapper">

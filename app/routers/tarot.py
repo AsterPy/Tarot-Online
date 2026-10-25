@@ -41,7 +41,6 @@ async def yes_no(request: Request):
     })
 
 @router.get("/taro-love", response_class=HTMLResponse)
-@router.get("/taro-na-kokhannia", response_class=HTMLResponse)
 async def taro_love(request: Request):
     cards = tarot_data.copy()
     random.shuffle(cards)
@@ -51,7 +50,6 @@ async def taro_love(request: Request):
     })
 
 @router.get("/taro-career", response_class=HTMLResponse)
-@router.get("/taro-work", response_class=HTMLResponse)
 async def taro_career(request: Request):
     cards = tarot_data.copy()
     random.shuffle(cards)

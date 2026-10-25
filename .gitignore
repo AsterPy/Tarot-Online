@@ -4,5 +4,8 @@ dist/
 *.log
 .env
 venv/
+.venv/
 __pycache__/
-*.pyc
+**/__pycache__/
+*.py[cod]
+
