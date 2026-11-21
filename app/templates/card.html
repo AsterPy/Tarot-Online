@@ -37,21 +37,21 @@
 
     <div  class="flex flex-col md:flex-row gap-6 items-start">
       
-      <div data-aos="fade-up-right" data-aos-duration="1000" class="">
+      <div class="">
           <img decoding="async" src="/static{{ card.image }}" 
                alt="{{ card.name_ua }}" 
                class="w-40 sm:w-56 md:w-80 rounded-2xl md:rotate-6">
         </div>
       
       <div class="w-full space-y-8">
-        <div data-aos="fade-up" data-aos-duration="1100">
+        <div>
           <h1  class="text-3xl uppercase md:text-5xl font-bold bg-clip-text  mb-4">
             Карта таро {{ card.name_ua }}
           </h1>
           <div class="h-1 w-20 bg-purple-500 rounded-full"></div>
         </div>
 
-        <div data-aos="fade-up" data-aos-duration="1200">
+        <div>
           <h2 class="text-xl font-semibold mb-3 ">Ключові сенси</h2>
           <div class="flex flex-wrap gap-2">
             {% for keyword in card.keywords %}
@@ -62,8 +62,8 @@
           </div>
         </div>
 
-        <div data-aos="fade-up" data-aos-duration="1300" class="mb-4">
-          <h2 class="text-2xl font-semibold mb-2 text-white">{{ card.name }} ({{ card.name_ua }}) — загальне значення карти Таро</h2>
+        <div class="mb-4">
+          <h2 class="text-xl sm:text-2xl md:text-3xl font-semibold mb-2 text-white leading-snug">{{ card.name }} ({{ card.name_ua }}) — загальне значення карти Таро</h2>
           <p class="text-gray-300 text-md leading-relaxed ">
             <span class="font-semibold">{{ card.name }}</span> ({{ card.name_ua }}) {{ card.about }}
           </p>
@@ -72,31 +72,31 @@
     </div>
   </section>
   <section class="container mx-auto px-4 mt-16">
-      <div data-aos="fade-up" data-aos-duration="1000" class="mb-16 bg-[#0E0011] border border-purple-950 p-6 rounded-xl">
-          <h2 class="text-2xl font-semibold mb-2 text-white">Візуальний образ карти {{ card.name }} ({{ card.name_ua }})</h2>
+      <div class="mb-16 bg-[#0E0011] border border-purple-950 p-6 rounded-xl">
+          <h2 class="text-xl sm:text-2xl md:text-3xl font-semibold mb-2 text-white leading-snug">Візуальний образ карти {{ card.name }} ({{ card.name_ua }})</h2>
           <p class="text-gray-300 text-md leading-relaxed ">
             {{ card.look }}
           </p>
         </div>
 
-      <div data-aos="fade-up" data-aos-duration="1000" class="mb-16 flex flex-col lg:flex-row gap-4 items-center  justify-center">
+      <div class="mb-16 flex flex-col lg:flex-row gap-4 items-center  justify-center">
           <div  class="relative">
             <img decoding="async" src="/static{{ card.image }}" 
                 alt="{{ card.name_ua }}" 
                 class="w-40 sm:w-56  rounded-2xl">
           </div>
           <div  class=" max-w-3xl">
-            <h2 class="text-2xl font-semibold mb-2 text-white">Значення карти {{ card.name }} ({{ card.name_ua }}) у прямому положенні</h2>
+            <h2 class="text-xl sm:text-2xl md:text-3xl font-semibold mb-2 text-white leading-snug">Значення карти {{ card.name }} ({{ card.name_ua }}) у прямому положенні</h2>
             <p class="text-gray-300 text-md leading-relaxed ">
               {{ card.meanings.upright }}
               </p>
           </div>
         </div>
 
-       <div data-aos="fade-up" data-aos-duration="1000" class="mb-4 flex flex-col lg:flex-row gap-4 items-center justify-center">
+       <div class="mb-4 flex flex-col lg:flex-row gap-4 items-center justify-center">
   
         <div class= "max-w-3xl order-2 lg:order-1">
-          <h2 class="text-2xl font-semibold mb-2 text-white bg-black">
+          <h2 class="text-xl sm:text-2xl md:text-3xl font-semibold mb-2 text-white bg-black leading-snug">
             Значення карти {{ card.name }} ({{ card.name_ua }}) у перевернутому положенні
           </h2>
           <p class="text-gray-300 text-md leading-relaxed bg-black">
@@ -113,14 +113,14 @@
       </div>
 
 
-        <div data-aos="fade-up" data-aos-duration="1000" class="mt-16 p-4 rounded-xl border border-amber-900 flex flex-col lg:flex-row gap-4 items-center justify-center bg-[radial-gradient(circle_at_center,rgba(237,227,203)_0%,rgba(209,177,135)_100%)]">
+        <div class="mt-16 p-4 rounded-xl border border-amber-900 flex flex-col lg:flex-row gap-4 items-center justify-center bg-[radial-gradient(circle_at_center,rgba(237,227,203)_0%,rgba(209,177,135)_100%)]">
           <div class="">
             <img decoding="async" loading="lazy" src="/static/img/love.webp"
                 alt="Ілюстрація: кохання та стосунки в Таро"
                 class="w-56 md:w-80  md:rotate-12 rounded-2xl">
           </div>
          <div class=" max-w-3xl">
-          <h2 class="text-2xl font-semibold mb-2 text-red-950">{{ card.name }} ({{ card.name_ua }}) у коханні та стосунках</h2>
+          <h2 class="text-xl sm:text-2xl md:text-3xl font-semibold mb-2 text-red-950 leading-snug">{{ card.name }} ({{ card.name_ua }}) у коханні та стосунках</h2>
           <p class=" text-md leading-relaxed text-red-950">
             {{ card.love }}
           </p>
@@ -130,14 +130,14 @@
          </div>
         </div>
 
-        <div data-aos="fade-up" data-aos-duration="1000" class="mt-16 p-4 rounded-xl border border-yellow-600 flex flex-col lg:flex-row gap-4 items-center justify-center bg-[radial-gradient(circle_at_center,rgba(62,121,111)_0%,rgba(33,63,77)_100%)]">
+        <div class="mt-16 p-4 rounded-xl border border-yellow-600 flex flex-col lg:flex-row gap-4 items-center justify-center bg-[radial-gradient(circle_at_center,rgba(62,121,111)_0%,rgba(33,63,77)_100%)]">
           <div class="">
             <img decoding="async" loading="lazy" src="/static/img/work.webp"
                 alt="Ілюстрація: кар'єра та фінанси в Таро"
                 class="w-56 md:w-80  md:-rotate-12 rounded-2xl">
           </div>
           <div class=" max-w-3xl">
-            <h2 class="text-2xl font-semibold mb-2 ">{{ card.name }} ({{ card.name_ua }}) у кар’єрі, роботі та фінансах</h2>
+            <h2 class="text-xl sm:text-2xl md:text-3xl font-semibold mb-2 leading-snug">{{ card.name }} ({{ card.name_ua }}) у кар’єрі, роботі та фінансах</h2>
           <p class="text-gray-300 text-md leading-relaxed ">
             {{ card.work }}
           </p>
@@ -147,14 +147,14 @@
           </div>
         </div>
 
-        <div data-aos="fade-up" data-aos-duration="1000" class="mt-16 p-4 rounded-xl border border-gray-600 flex flex-col lg:flex-row gap-4 items-center justify-center bg-[radial-gradient(circle_at_center,rgba(155,45,185)_0%,rgba(25,5,32)_100%)]">
+        <div class="mt-16 p-4 rounded-xl border border-gray-600 flex flex-col lg:flex-row gap-4 items-center justify-center bg-[radial-gradient(circle_at_center,rgba(155,45,185)_0%,rgba(25,5,32)_100%)]">
           <div class=" p-8">
             <img decoding="async" loading="lazy" src="/static/img/taro.webp" 
                 alt="Ілюстрація: астрологія та символіка карти Таро" 
                 class="w-56 md:w-80  md:rotate-12 rounded-2xl">
           </div>
           <div class="max-w-3xl">
-            <h2 class="text-2xl font-semibold mb-2 text-white">Астрологія, стихія та символізм карти {{ card.name }} ({{ card.name_ua }})</h2>
+            <h2 class="text-xl sm:text-2xl md:text-3xl font-semibold mb-2 text-white leading-snug">Астрологія, стихія та символізм карти {{ card.name }} ({{ card.name_ua }})</h2>
           <p class="text-gray-300 text-md leading-relaxed ">
             {{ card.astrology }}
           </p>
@@ -164,14 +164,14 @@
           </div>
         </div>
 
-         <div data-aos="fade-up" data-aos-duration="1000" class="my-16 p-4 rounded-xl border border-yellow-700 flex flex-col lg:flex-row gap-4 items-center justify-center bg-[radial-gradient(circle_at_center,rgba(136,61,67)_0%,rgba(37,43,62)_100%)]">
+         <div class="my-16 p-4 rounded-xl border border-yellow-700 flex flex-col lg:flex-row gap-4 items-center justify-center bg-[radial-gradient(circle_at_center,rgba(136,61,67)_0%,rgba(37,43,62)_100%)]">
           <div class="">
             <img decoding="async" loading="lazy" src="/static/img/yes_no.webp" 
                 alt="Ілюстрація: гадання «Так чи ні» на Таро" 
                 class="w-56 md:w-80  md:-rotate-12 rounded-2xl">
           </div>
           <div class="max-w-3xl">
-            <h2 class="text-2xl font-semibold mb-2 text-white">{{ card.name }} ({{ card.name_ua }}) у гаданні «так чи ні»</h2>
+            <h2 class="text-xl sm:text-2xl md:text-3xl font-semibold mb-2 text-white leading-snug">{{ card.name }} ({{ card.name_ua }}) у гаданні «так чи ні»</h2>
           <p class="text-gray-300 text-md leading-relaxed ">
             {{ card.yes_no_text }}
           </p>

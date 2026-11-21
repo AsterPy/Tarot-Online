@@ -21,16 +21,16 @@
 {% block content %}
 <section class="container mx-auto px-4 mt-32">
     <img decoding="async" src="/static/img/GIF-bg.webp" class="absolute inset-0 -z-10 w-full h-[30vh] object-cover pointer-events-none" alt="" role="presentation">
-  <div class="absolute bg-gradient-to-b from-transparent to-black/100 inset-0 -z-10 w-full h-[30vh] object-cover pointer-events-none"></div>
+  <div class="absolute bg-gradient-to-b from-transparent to-black inset-0 -z-10 w-full h-[30vh] object-cover pointer-events-none"></div>
 
-  <div data-aos="fade-up" data-aos-duration="1000" >
-    <h1 class="text-3xl md:text-5xl font-bold bg-clip-text mb-4 uppercase">Карти таро Онлайн безкоштовно</h1>
-  <p class="max-w-4xl mb-2 text-white/80 text-lg">На нашому сайті ви можете зробити безкоштовний онлайн-розклад карт Таро та отримати точні та глибокі інтерпретації. Онлайн-Таро допомагає зрозуміти минуле, проаналізувати сьогодення та заглянути в майбутнє, враховуючи символіку та енергетику кожної карти.</p>
+  <div>
+    <h1 class="text-3xl sm:text-4xl md:text-5xl font-bold bg-clip-text mb-4 uppercase leading-tight">Карти таро Онлайн безкоштовно</h1>
+  <p class="max-w-4xl mb-2 text-white/80 text-base md:text-lg leading-relaxed">На нашому сайті ви можете зробити безкоштовний онлайн-розклад карт Таро та отримати точні та глибокі інтерпретації. Онлайн-Таро допомагає зрозуміти минуле, проаналізувати сьогодення та заглянути в майбутнє, враховуючи символіку та енергетику кожної карти.</p>
   <a href="/yak-robyty-rozklad-taro" class="text-purple-400 underline mt-3 inline-block mb-16">
           Як робити розклад карт Таро стаття
         </a>
   </div>
-  <div data-aos="fade-up" data-aos-duration="1200" id="taro" class="flex justify-center gap-2 md:gap-6 mb-16">
+  <div id="taro" class="flex justify-center gap-2 md:gap-6 mb-16">
     {% for i in range(3) %}
     <div class="slot w-32 md:w-56 h-56 md:h-96 border-2 border-neutral-900  border-dashed rounded-xl flex items-center justify-center bg-black relative overflow-hidden">
       <span class="text-white/40 text-sm absolute inset-0 flex items-center justify-center">Карта {{ i + 1 }}</span>
@@ -38,8 +38,8 @@
     {% endfor %}
   </div>
 
-  <div data-aos="fade-up" data-aos-duration="1500">
-    <h2 class="text-3xl font-bold bg-clip-text mb-4">Оберіть 3 карти:</h2>
+  <div>
+    <h2 class="text-2xl sm:text-3xl font-bold bg-clip-text mb-4">Оберіть 3 карти:</h2>
   <div id="deck" class="flex justify-center mb-16 items-center overflow-hidden select-none relative h-52">
     {% for card in cards %}
     <div
@@ -61,7 +61,7 @@
   </div>
   </div>
   <div id="reading-container" class="mt-10 hidden">
-    <h2 class="text-3xl text-white/90 mb-4 font-semibold">Результат розкладу з описом кожної карти</h2>
+    <h2 class="text-2xl sm:text-3xl text-white/90 mb-4 font-semibold">Результат розкладу з описом кожної карти</h2>
     <div id="reading" class="space-y-6 text-white/80 flex flex-col items-center justify-center"></div>
     <div class="w-full flex item center justify-center my-16">
       <a href="/taro-online"
@@ -81,7 +81,7 @@
       </a>
     </div>
     </div>
-<p class="max-w-4xl mb-16 text-white/80 text-lg">Сервіс підходить як для початківців, так і для досвідчених користувачів: ви можете дізнатися про кохання, стосунки, кар’єру, фінанси чи особистий розвиток. Зручний інтерфейс та детальні описи карт роблять процес гадання простим, зрозумілим і захопливим, а інтуїтивні підказки допомагають приймати усвідомлені рішення та знаходити відповіді на важливі питання.</p>
+<p class="max-w-4xl mb-16 text-white/80 text-base md:text-lg leading-relaxed">Сервіс підходить як для початківців, так і для досвідчених користувачів: ви можете дізнатися про кохання, стосунки, кар’єру, фінанси чи особистий розвиток. Зручний інтерфейс та детальні описи карт роблять процес гадання простим, зрозумілим і захопливим, а інтуїтивні підказки допомагають приймати усвідомлені рішення та знаходити відповіді на важливі питання.</p>
 </section>
 <a href="#taro" id="scroll-top" aria-label="Прокрутити вгору"
    class="fixed bottom-8 right-8 w-12 h-12 bg-purple-700 text-white rounded-full shadow-lg flex items-center justify-center opacity-0 pointer-events-none transition-opacity duration-300 hover:bg-purple-500 hover:scale-110 z-50">

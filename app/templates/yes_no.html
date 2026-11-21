@@ -21,16 +21,16 @@
 {% block content %}
 <section class="container mx-auto px-4 mt-32">
     <img decoding="async" src="/static/img/taro_col-bg.webp" class="absolute inset-0 -z-10 w-full h-[30vh] object-cover pointer-events-none" alt="" role="presentation">
-  <div class="absolute bg-gradient-to-b from-transparent to-black/100 inset-0 -z-10 w-full h-[30vh] object-cover pointer-events-none"></div>
+  <div class="absolute bg-gradient-to-b from-transparent to-black inset-0 -z-10 w-full h-[30vh] object-cover pointer-events-none"></div>
 
-  <div data-aos="fade-up" data-aos-duration="1000">
-    <h1 class="text-4xl md:text-5xl font-bold bg-clip-text mb-4 uppercase">Гадання так чи ні на картах Таро</h1>
-    <p class="max-w-4xl mb-2 text-white/80 text-lg">Гадання «Так чи ні» на картах Таро допомагає отримати швидку та зрозумілу відповідь на будь-яке питання. Кожна карта у прямому положенні дає точну інтерпретацію, яка допомагає оцінити ситуацію, знайти правильний напрямок дій і зробити усвідомлений вибір. Такий розклад особливо корисний для питань про кохання, стосунки, кар’єру, фінанси чи особистий розвиток. </p>
+  <div>
+    <h1 class="text-3xl sm:text-4xl md:text-5xl font-bold bg-clip-text mb-4 uppercase leading-tight">Гадання так чи ні на картах Таро</h1>
+    <p class="max-w-4xl mb-2 text-white/80 text-base md:text-lg leading-relaxed">Гадання «Так чи ні» на картах Таро допомагає отримати швидку та зрозумілу відповідь на будь-яке питання. Кожна карта у прямому положенні дає точну інтерпретацію, яка допомагає оцінити ситуацію, знайти правильний напрямок дій і зробити усвідомлений вибір. Такий розклад особливо корисний для питань про кохання, стосунки, кар’єру, фінанси чи особистий розвиток. </p>
     <a href="/gadannia-tak-chy-ni-taro" class="text-purple-400 underline mt-3 inline-block mb-16">
           Як отримати точну відповідь стаття
         </a>
   </div>
-  <div data-aos="fade-up" data-aos-duration="1200" id="taro" class="flex justify-center gap-6 mb-16">
+  <div id="taro" class="flex justify-center gap-6 mb-16">
     <div class="slot w-56 h-96 border-2 border-neutral-900  border-dashed rounded-xl flex items-center justify-center bg-black relative overflow-hidden">
       <span class="text-white/40 text-sm absolute inset-0 flex items-center justify-center">Карта</span>
     </div>
@@ -55,8 +55,8 @@
       </a>
     </div>
     </div>
-  <div data-aos="fade-up" data-aos-duration="1500">
-    <h2 class="text-3xl font-bold bg-clip-text mb-4">Оберіть карту:</h2>
+  <div>
+    <h2 class="text-2xl sm:text-3xl font-bold bg-clip-text mb-4">Оберіть карту:</h2>
   <div id="deck" class="flex justify-center mb-16 items-center overflow-hidden select-none relative h-52">
     {% for card in cards %}
     <div
@@ -77,7 +77,7 @@
   </div>
   </div>
 
-<p class="max-w-4xl mb-16 text-white/80 text-lg">«Так чи ні» на картах Таро дозволяє швидко отримати практичну підказку, побачити можливі наслідки та визначити найкращий шлях у конкретній ситуації.
+<p class="max-w-4xl mb-16 text-white/80 text-base md:text-lg leading-relaxed">«Так чи ні» на картах Таро дозволяє швидко отримати практичну підказку, побачити можливі наслідки та визначити найкращий шлях у конкретній ситуації.
     <br><br>Гадання на картах Таро так чи ні — це простий, зрозумілий і ефективний спосіб прийняття рішень та самопізнання, який доступний кожному.</p>
 </section>
 <a href="#taro" id="scroll-top" aria-label="Прокрутити вгору"
