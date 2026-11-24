@@ -7,7 +7,7 @@ from fastapi.templating import Jinja2Templates
 from starlette.exceptions import HTTPException as StarletteHTTPException
 from starlette.middleware.gzip import GZipMiddleware
 
-from app.routers import pages, tarot
+from app.routers import pages, tarot, tarolog
 
 app = FastAPI()
 app.add_middleware(GZipMiddleware, minimum_size=1000)
@@ -49,6 +49,7 @@ async def http_exception_handler(request: Request, exc: StarletteHTTPException):
 
 app.include_router(pages.router)
 app.include_router(tarot.router)
+app.include_router(tarolog.router)
 
 
 if __name__ == "__main__":

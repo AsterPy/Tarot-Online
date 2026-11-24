@@ -1,0 +1,189 @@
+{% extends "base.html" %}
+
+{% block title %}
+ШІ-Таролог Онлайн: безкоштовна персональна відповідь на одне питання
+{% endblock %}
+
+{% block head %}
+<meta name="description" content="Поставте одне важливе запитання онлайн-тарологу. Штучний інтелект витягне для вас карту Таро та надасть глибоке, персональне тлумачення вашої ситуації.">
+<meta name="keywords" content="таролог онлайн, ШІ таролог, ворожіння на одне питання, безкоштовний таролог, розклад таро онлайн, штучний інтелект таро">
+<link rel="canonical" href="https://tarot-online.com.ua/onlain-tarolog">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="ШІ-Таролог Онлайн: персональна відповідь на одне питання">
+<meta property="og:description" content="Поставте запитання тарологу та отримайте персональне тлумачення карти Таро онлайн.">
+<meta property="og:url" content="https://tarot-online.com.ua/onlain-tarolog">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ШІ-Таролог Онлайн">
+<meta name="twitter:description" content="Отримайте персональну пораду від онлайн-таролога на основі карт Таро.">
+{% endblock %}
+
+{% block content %}
+<section class="container mx-auto px-4 mt-32 max-w-4xl">
+  <!-- Верхній фон: фото + плавний перехід у чистий чорний колір (1:1 як на інших сторінках) -->
+  <img decoding="async" src="/static/img/GIF-bg.webp" class="absolute inset-0 -z-10 w-full h-[30vh] object-cover pointer-events-none" alt="" role="presentation">
+  <div class="absolute bg-gradient-to-b from-transparent to-black inset-0 -z-10 w-full h-[30vh] object-cover pointer-events-none"></div>
+
+  <!-- Заголовок сторінки -->
+  <div class="mb-12">
+    <h1 class="text-3xl sm:text-4xl md:text-5xl font-bold bg-clip-text uppercase leading-tight text-white mb-4">
+      Персональний Таролог Онлайн
+    </h1>
+    <p class="max-w-4xl mb-2 text-white/80 text-base md:text-lg leading-relaxed">
+      Сформулюйте одне запитання, яке вас хвилює найбільше. Наш онлайн-таролог витягне карту з колоди та відкриє її таємний сенс саме для вашої життєвої ситуації.
+    </p>
+    <a href="/yak-robyty-rozklad-taro" class="text-purple-400 underline mt-3 inline-block mb-8">
+      Як робити розклад карт Таро стаття
+    </a>
+  </div>
+
+  {% if reading %}
+
+  <div class="bg-black border-2 border-neutral-900 border-dashed rounded-xl p-6 sm:p-10 mb-16">
+    <div class="space-y-6">
+      <div class="ps-16">
+        <label class="block text-sm font-medium text-white/80 mb-2">
+          Ваше запитання до карт:
+        </label>
+        <p class="w-full p-4 rounded-xl bg-black border-2 border-neutral-900 border-dashed text-white">
+          {{ question }}
+        </p>
+      </div>
+
+      <div class="pe-16">
+        <label class="block text-sm font-medium text-white/80 mb-2">
+          Ваш розклад карт:
+        </label>
+        
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 my-6  p-4 rounded-xl bg-neutral-950 border-2 border-neutral-900 border-dashed">
+          {% for item in cards %}
+          <div class="flex flex-col items-start">
+            <span class="text-xs uppercase tracking-wider opacity-50 font-extrabold">{{ item.title }}</span>
+            <span class="text-[10px] text-white/60 mb-2">{{ item.role }}</span>
+            <div class="my-2">
+              <img 
+                src="/static{{ item.card.image }}" 
+                alt="{{ item.card.name_ua }}" 
+                class="w-28 sm:w-36 rounded-xl shadow-lg transition-transform duration-300 {% if item.is_reversed %}rotate-180{% endif %}"
+              >
+            </div>
+            <p class="font-semibold text-white mt-2">{{ item.card.name_ua }}</p>
+            <p class="text-xs  mb-2">({{ item.position }})</p>
+            <a href="/taro-card/{{ item.card.slug }}" target="_blank" class="text-[11px] text-purple-400 hover:text-purple-300 underline mt-auto transition">
+              Значення карти →
+            </a>
+          </div>
+          {% endfor %}
+        </div>
+
+        <label class="block text-sm font-medium text-white/80 mb-2">
+          Відповідь таролога:
+        </label>
+        <div class="reading-content rounded-xl p-4 border-2 border-neutral-900 border-dashed text-white/90 text-base sm:text-lg leading-relaxed font-light [&_p]:mb-4 [&_p:last-child]:mb-0 [&_strong]:text-purple-300 [&_strong]:font-semibold [&_ul]:list-disc [&_ul]:pl-5 [&_ul]:mb-4 [&_h3]:text-purple-300 [&_h3]:font-semibold [&_h3]:text-xl [&_h3]:mt-6 [&_h3]:mb-2 [&_h3:first-child]:mt-0">
+          {{ reading | safe }}
+        </div>
+      </div>
+
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
+        <span class="text-xs text-white/40 flex items-center gap-1.5">
+          Відповідь формується індивідуально під ваш запит
+        </span>
+        <p
+          class="w-full sm:w-auto  px-6 py-2 bg-purple-700 opacity-50 text-white font-medium rounded-full transition duration-200 text-center inline-block"
+        >
+          Запитати ще зможете завтра
+    </p>
+      </div>
+    </div>
+  </div>
+
+  {% else %}
+
+  <!-- БЛОК ФОРМИ: без блюру, чорний фон, пунктирна обводка -->
+  <div class="bg-black border-2 border-neutral-900 border-dashed rounded-xl p-6 sm:p-10 mb-16">
+    <form method="post" action="/onlain-tarolog" class="space-y-6">
+      <div>
+        <label for="question" class="block text-sm font-medium text-white/80 mb-2">
+          Ваше запитання до карт:
+        </label>
+        <textarea 
+          id="question"
+          name="question" 
+          rows="3" 
+          required
+          placeholder="Наприклад: Чого мені очікувати у стосунках найближчим часом? або На що звернути увагу при зміні роботи?" 
+          class="w-full p-4 rounded-xl bg-black border-2 border-neutral-900 border-dashed text-white placeholder-white/30 focus:outline-none focus:border-purple-600 transition duration-200 resize-none"
+        ></textarea>
+      </div>
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
+        <span class="text-xs text-white/40 flex items-center gap-1.5">
+          Відповідь формується індивідуально під ваш запит
+        </span>
+        <button 
+          id="submit-btn"
+          type="submit" 
+          class="w-full sm:w-auto px-6 py-2 bg-purple-700 hover:bg-purple-600 text-white font-medium rounded-full transition duration-200 text-center"
+        >
+          Запитати таролога
+        </button>
+
+        <div id="typing-loader" style="display: none;" class="items-cente gap-3 px-6 py-2 rounded-full bg-purple-950">
+          <span class="text-md text-white font-light">Таролог пише</span>
+          <div class="flex items-center gap-1.5">
+            <span class="dot"></span>
+            <span class="dot"></span>
+            <span class="dot"></span>
+          </div>
+        </div>
+      </div>
+    </form>
+  </div>
+  {% endif %}
+
+  <!-- Блок рекомендацій: пунктирна обводка без блюру -->
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-20">
+    <div class="p-6 rounded-xl bg-black border-2 border-neutral-900 border-dashed">
+      <div class="text-2xl mb-3">🔮</div>
+      <h3 class="text-white font-semibold mb-2">Ставте відкриті питання</h3>
+      <p class="text-white/60 text-sm leading-relaxed">
+        Замість «Чи станеться це?» запитуйте «Що мені допоможе досягти мети?» або «Які фактори впливають на ситуацію?».
+      </p>
+    </div>
+
+    <div class="p-6 rounded-xl bg-black border-2 border-neutral-900 border-dashed">
+      <div class="text-2xl mb-3">🧘‍♀️</div>
+      <h3 class="text-white font-semibold mb-2">Сфокусуйтеся на собі</h3>
+      <p class="text-white/60 text-sm leading-relaxed">
+        Карти найкраще розкривають ваш внутрішній стан, ваші можливості, приховані страхи та точки росту.
+      </p>
+    </div>
+
+    <div class="p-6 rounded-xl bg-black border-2 border-neutral-900 border-dashed">
+      <div class="text-2xl mb-3">🌱</div>
+      <h3 class="text-white font-semibold mb-2">Таро — це порада, а не вирок</h3>
+      <p class="text-white/60 text-sm leading-relaxed">
+        Майбутнє не закарбоване в камені. Відповідь карт — це навігатор, а кермо завжди у ваших руках.
+      </p>
+    </div>
+  </div>
+</section>
+
+<script>
+  // Очищаємо історію POST-запиту, щоб F5/Оновити не викликало повторне надсилання форми
+  if (window.history.replaceState) {
+    window.history.replaceState(null, null, window.location.href);
+  }
+
+  const form = document.querySelector('form');
+  const btn = document.getElementById('submit-btn');
+  const loader = document.getElementById('typing-loader');
+
+  if (form) {
+    form.addEventListener('submit', () => {
+      btn.style.display = 'none';
+      loader.style.display = 'flex';
+    });
+  }
+</script>
+{% endblock %}
