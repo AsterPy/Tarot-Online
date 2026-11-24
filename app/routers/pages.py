@@ -1,5 +1,5 @@
 from fastapi import APIRouter, Request
-from fastapi.responses import HTMLResponse
+from fastapi.responses import HTMLResponse, RedirectResponse
 from fastapi.templating import Jinja2Templates
 
 router = APIRouter()
@@ -9,9 +9,13 @@ templates = Jinja2Templates(directory="app/templates")
 async def index(request: Request):
     return templates.TemplateResponse("index.html", {"request": request})
 
+@router.get("/blog", response_class=HTMLResponse)
+async def blog(request: Request):
+    return templates.TemplateResponse("blog.html", {"request": request})
+
 @router.get("/faq", response_class=HTMLResponse)
 async def faq(request: Request):
-    return templates.TemplateResponse("faq.html", {"request": request})
+    return RedirectResponse(url="/blog", status_code=301)
 
 @router.get("/shcho-take-karty-taro", response_class=HTMLResponse)
 async def shcho_take(request: Request):
@@ -34,7 +38,7 @@ async def love(request: Request):
     return templates.TemplateResponse("karty-taro-i-kokhannia.html", {"request": request})
 
 @router.get("/gadannia-tak-chy-ni-taro", response_class=HTMLResponse)
-async def love(request: Request):
+async def yes_or_no(request: Request):
     return templates.TemplateResponse("gadannia-tak-chy-ni-taro.html", {"request": request})
 
 @router.get("/taro-kariera-finansy", response_class=HTMLResponse)

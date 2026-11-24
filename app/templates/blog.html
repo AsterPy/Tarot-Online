@@ -1,0 +1,387 @@
+{% extends "base.html" %}
+{% block title %}Блог про карти Таро — статті, гайди та відповіді на питання | Tarot Online{% endblock %}
+
+{% block head %}
+<meta name="description" content="Блог про карти Таро: експертні статті, практичні гайди для початківців, значення карт, розклади на любов і кар'єру, тлумачення символів та відповіді на ключові питання.">
+<meta name="keywords" content="блог таро, статті про карти таро, таро для початківців, розклади таро, значення карт таро, гадання на любов, таро на кар'єру, символіка таро, таро онлайн">
+<link rel="canonical" href="https://tarot-online.com.ua/blog">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="Блог про карти Таро — статті, гайди та тлумачення | Tarot Online">
+<meta property="og:description" content="Читайте статті та покрокові посібники з карт Таро: від перших кроків і значень арканів до розкладів на стосунки, фінанси та аналізу символіки.">
+<meta property="og:url" content="https://tarot-online.com.ua/blog">
+<meta property="og:image" content="https://tarot-online.com.ua/static/img/og.webp">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Блог про карти Таро — статті та гайди | Tarot Online">
+<meta name="twitter:description" content="Цікаві та корисні матеріали про карти Таро: практичні поради, значення карт і покрокові розклади.">
+<meta name="twitter:image" content="https://tarot-online.com.ua/static/img/og.webp">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "name": "Блог про карти Таро — Tarot Online",
+  "url": "https://tarot-online.com.ua/blog",
+  "description": "Корисні SEO-статті та гайди про карти Таро, значення арканів, розклади та самопізнання.",
+  "inLanguage": "uk",
+  "mainEntity": {
+    "@type": "ItemList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "url": "https://tarot-online.com.ua/shcho-take-karty-taro",
+        "name": "Що таке карти Таро — значення, історія та як вони працюють"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "url": "https://tarot-online.com.ua/yak-robyty-rozklad-taro",
+        "name": "Як робити розклад карт Таро для початківців"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "url": "https://tarot-online.com.ua/pryame-polozhennia-karty-taro",
+        "name": "Що означає карта Таро у прямому положенні"
+      },
+      {
+        "@type": "ListItem",
+        "position": 4,
+        "url": "https://tarot-online.com.ua/perevernute-polozhennia-karty-taro",
+        "name": "Що означає карта Таро у перевернутому положенні"
+      },
+      {
+        "@type": "ListItem",
+        "position": 5,
+        "url": "https://tarot-online.com.ua/gadannia-tak-chy-ni-taro",
+        "name": "Гадання «Так чи ні» на картах Таро"
+      },
+      {
+        "@type": "ListItem",
+        "position": 6,
+        "url": "https://tarot-online.com.ua/karty-taro-i-kokhannia",
+        "name": "Карти Таро і кохання: розклади для відносин"
+      },
+      {
+        "@type": "ListItem",
+        "position": 7,
+        "url": "https://tarot-online.com.ua/taro-kariera-finansy",
+        "name": "Карти Таро для кар’єри та фінансів"
+      },
+      {
+        "@type": "ListItem",
+        "position": 8,
+        "url": "https://tarot-online.com.ua/taro-pomylky",
+        "name": "Найпоширеніші помилки при гаданні на Таро"
+      },
+      {
+        "@type": "ListItem",
+        "position": 9,
+        "url": "https://tarot-online.com.ua/traktuvannya-symvoliv-taro",
+        "name": "Як правильно трактувати символи на картах Таро"
+      }
+    ]
+  }
+}
+</script>
+{% endblock %}
+
+{% block content %}
+<img decoding="async" src="/static/img/GIF-bg.webp" class="absolute inset-0 -z-10 w-full h-[50vh] object-cover pointer-events-none" alt="Фон блогу про карти Таро">
+<div class="absolute inset-0 -z-10 w-full h-[50vh] bg-gradient-to-b from-transparent to-black pointer-events-none"></div>
+
+<section class="container mx-auto px-4 mt-32 pb-8">
+  <!-- Header Content -->
+  <div class="max-w-4xl">
+    <h1 class="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold uppercase text-white mb-6 leading-tight tracking-tight">
+      Блог про карти Таро
+    </h1>
+    <p class="text-white/80 text-base sm:text-lg leading-relaxed mb-8">
+      Дізнайтеся все про таємничий світ Таро: від значень окремих арканів до практичних порад щодо виконання розкладів. 
+      У нашому блозі зібрані докладні статті, які допоможуть вам зрозуміти символіку карт, правильно формулювати запитання, 
+      аналізувати почуття у стосунках, кар'єрні перспективи та уникати типових помилок початківців.
+    </p>
+
+    <!-- Category Filter Pills -->
+    <div class="flex flex-wrap gap-2 pt-2">
+      <a href="#all-articles" class="px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-purple-700 text-white hover:bg-purple-600 transition">Всі статті</a>
+      <a href="#basics" class="px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-white/5 text-gray-300 hover:text-white hover:bg-purple-950/60 transition">Основи Таро</a>
+      <a href="#spreads" class="px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-white/5 text-gray-300 hover:text-white hover:bg-purple-950/60 transition">Розклади</a>
+      <a href="#card-meanings" class="px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-white/5 text-gray-300 hover:text-white hover:bg-purple-950/60 transition">Значення карт</a>
+      <a href="#relationships" class="px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-white/5 text-gray-300 hover:text-white hover:bg-purple-950/60 transition">Любов і стосунки</a>
+      <a href="#career" class="px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-white/5 text-gray-300 hover:text-white hover:bg-purple-950/60 transition">Кар'єра та гроші</a>
+    </div>
+  </div>
+</section>
+
+<!-- Featured Article Section -->
+<section class="container mx-auto px-4 py-8">
+  <a href="/shcho-take-karty-taro" class="group block relative overflow-hidden rounded-3xl border border-dashed border-white/20 bg-transparent p-6 sm:p-10 transition-colors duration-300">
+    <div class="flex flex-col lg:flex-row items-center gap-8 justify-between">
+      <div class="flex-1">
+        <div class="flex items-center gap-3 mb-4">
+          <span class="px-3 py-1 rounded-full bg-purple-950/50 text-purple-300 text-xs font-semibold uppercase tracking-wider">Головний гайд</span>
+          <span class="text-xs text-gray-400">⏱ 5 хв читання</span>
+        </div>
+        <h2 class="text-2xl sm:text-3xl lg:text-4xl font-bold text-white mb-4 group-hover:text-purple-300 transition">
+          Що таке карти Таро: повний гід для початківців
+        </h2>
+        <p class="text-gray-300 text-base leading-relaxed mb-6">
+          Дізнайтеся історію походження колоди, структуру Старших і Малих Арканів, а також те, як символіка карт працює для самопізнання, рефлексії та прийняття рішень у сучасному житті.
+        </p>
+        <div class="inline-flex items-center gap-4 rounded-full bg-purple-950/50 pl-6 pr-2 py-2 text-white font-medium transition-all duration-300">
+          <span>Читати статтю</span>
+          <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-black">
+            <img
+              decoding="async"
+              src="/static/icons/logo.webp"
+              alt="Логотип Tarot Online"
+              class="h-8 w-8 rounded-full object-contain transition-transform duration-300 group-hover:rotate-90"
+            >
+          </div>
+        </div>
+      </div>
+      <div class="w-full lg:w-56 shrink-0 flex justify-center items-center">
+        <img src="/static/cards/00-TheFool.webp" alt="Карта Блазень Таро" class="w-40 sm:w-48 max-w-[200px] h-auto rounded-2xl shadow-xl object-contain">
+      </div>
+    </div>
+  </a>
+</section>
+
+<!-- Articles Grid Section -->
+<section id="all-articles" class="container mx-auto px-4 py-12">
+  <div class="flex items-center justify-between mb-10 pb-4 border-b border-white/10">
+    <h2 class="text-2xl sm:text-3xl font-bold uppercase text-white tracking-wide">
+      Усі статті блогу
+    </h2>
+    <span class="text-sm text-gray-400">9 матеріалів</span>
+  </div>
+
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+
+    <!-- Card 1: Як робити розклад -->
+    <a href="/yak-robyty-rozklad-taro" id="spreads" class="group flex flex-col justify-between rounded-2xl bg-[#1a0526] hover:bg-[#290a3c] p-6 sm:p-7 transition-colors duration-300 block">
+      <div>
+        <div class="flex items-center justify-between gap-2 mb-4">
+          <span class="px-2.5 py-1 rounded-md bg-purple-950/80 text-purple-300 text-xs font-medium">Розклади</span>
+          <span class="text-xs text-gray-400">⏱ 6 хв</span>
+        </div>
+        <h3 class="text-xl font-bold text-white group-hover:text-purple-300 transition duration-200 mb-3 leading-snug">
+          Як робити розклад карт Таро для початківців
+        </h3>
+        <p class="text-gray-400 text-sm leading-relaxed mb-6">
+          Покрокова інструкція: від налаштування та правильного формулювання питання до тасування колоди й зчитування цілісної картини розкладу.
+        </p>
+      </div>
+      <div class="pt-4 flex items-center justify-between">
+        <span class="text-sm font-semibold text-purple-400 group-hover:text-purple-300 inline-flex items-center gap-1.5 transition">
+          Читати далі
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+        </span>
+      </div>
+    </a>
+
+    <!-- Card 2: Пряме положення -->
+    <a href="/pryame-polozhennia-karty-taro" id="card-meanings" class="group flex flex-col justify-between rounded-2xl bg-[#1a0526] hover:bg-[#290a3c] p-6 sm:p-7 transition-colors duration-300 block">
+      <div>
+        <div class="flex items-center justify-between gap-2 mb-4">
+          <span class="px-2.5 py-1 rounded-md bg-purple-950/80 text-purple-300 text-xs font-medium">Значення карт</span>
+          <span class="text-xs text-gray-400">⏱ 4 хв</span>
+        </div>
+        <h3 class="text-xl font-bold text-white group-hover:text-purple-300 transition duration-200 mb-3 leading-snug">
+          Що означає карта Таро у прямому положенні
+        </h3>
+        <p class="text-gray-400 text-sm leading-relaxed mb-6">
+          Основні принципи тлумачення прямого положення: відкрита енергія аркана, природний розвиток подій та робота з позитивними й нейтральними сигналами.
+        </p>
+      </div>
+      <div class="pt-4 flex items-center justify-between">
+        <span class="text-sm font-semibold text-purple-400 group-hover:text-purple-300 inline-flex items-center gap-1.5 transition">
+          Читати далі
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+        </span>
+      </div>
+    </a>
+
+    <!-- Card 3: Перевернуте положення -->
+    <a href="/perevernute-polozhennia-karty-taro" class="group flex flex-col justify-between rounded-2xl bg-[#1a0526] hover:bg-[#290a3c] p-6 sm:p-7 transition-colors duration-300 block">
+      <div>
+        <div class="flex items-center justify-between gap-2 mb-4">
+          <span class="px-2.5 py-1 rounded-md bg-purple-950/80 text-purple-300 text-xs font-medium">Значення карт</span>
+          <span class="text-xs text-gray-400">⏱ 5 хв</span>
+        </div>
+        <h3 class="text-xl font-bold text-white group-hover:text-purple-300 transition duration-200 mb-3 leading-snug">
+          Що означає карта Таро у перевернутому положенні
+        </h3>
+        <p class="text-gray-400 text-sm leading-relaxed mb-6">
+          Чому перевернутих карт не варто боятися: внутрішні блоки, приховані уроки, затримки або викривлення первинної сили карти та способи їх гармонізації.
+        </p>
+      </div>
+      <div class="pt-4 flex items-center justify-between">
+        <span class="text-sm font-semibold text-purple-400 group-hover:text-purple-300 inline-flex items-center gap-1.5 transition">
+          Читати далі
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+        </span>
+      </div>
+    </a>
+
+    <!-- Card 4: Гадання Так чи Ні -->
+    <a href="/gadannia-tak-chy-ni-taro" class="group flex flex-col justify-between rounded-2xl bg-[#1a0526] hover:bg-[#290a3c] p-6 sm:p-7 transition-colors duration-300 block">
+      <div>
+        <div class="flex items-center justify-between gap-2 mb-4">
+          <span class="px-2.5 py-1 rounded-md bg-purple-950/80 text-purple-300 text-xs font-medium">Розклади</span>
+          <span class="text-xs text-gray-400">⏱ 4 хв</span>
+        </div>
+        <h3 class="text-xl font-bold text-white group-hover:text-purple-300 transition duration-200 mb-3 leading-snug">
+          Гадання «Так чи ні» на картах Таро: швидка відповідь
+        </h3>
+        <p class="text-gray-400 text-sm leading-relaxed mb-6">
+          Як швидко отримати однозначну відповідь на конкретне запитання за допомогою однієї карти та як правильно трактувати нюанси «так», «ні» чи «зачекайте».
+        </p>
+      </div>
+      <div class="pt-4 flex items-center justify-between">
+        <span class="text-sm font-semibold text-purple-400 group-hover:text-purple-300 inline-flex items-center gap-1.5 transition">
+          Читати далі
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+        </span>
+      </div>
+    </a>
+
+    <!-- Card 5: Кохання та стосунки -->
+    <a href="/karty-taro-i-kokhannia" id="relationships" class="group flex flex-col justify-between rounded-2xl bg-[#1a0526] hover:bg-[#290a3c] p-6 sm:p-7 transition-colors duration-300 block">
+      <div>
+        <div class="flex items-center justify-between gap-2 mb-4">
+          <span class="px-2.5 py-1 rounded-md bg-purple-950/80 text-purple-300 text-xs font-medium">Любов і стосунки</span>
+          <span class="text-xs text-gray-400">⏱ 7 хв</span>
+        </div>
+        <h3 class="text-xl font-bold text-white group-hover:text-purple-300 transition duration-200 mb-3 leading-snug">
+          Карти Таро і кохання: розклади для відносин
+        </h3>
+        <p class="text-gray-400 text-sm leading-relaxed mb-6">
+          Розбір почуттів і намірів партнера, сумісність у парі, діагностика конфліктів та прогнозування розвитку стосунків за допомогою любовних розкладів.
+        </p>
+      </div>
+      <div class="pt-4 flex items-center justify-between">
+        <span class="text-sm font-semibold text-purple-400 group-hover:text-purple-300 inline-flex items-center gap-1.5 transition">
+          Читати далі
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+        </span>
+      </div>
+    </a>
+
+    <!-- Card 6: Кар'єра та фінанси -->
+    <a href="/taro-kariera-finansy" id="career" class="group flex flex-col justify-between rounded-2xl bg-[#1a0526] hover:bg-[#290a3c] p-6 sm:p-7 transition-colors duration-300 block">
+      <div>
+        <div class="flex items-center justify-between gap-2 mb-4">
+          <span class="px-2.5 py-1 rounded-md bg-purple-950/80 text-purple-300 text-xs font-medium">Кар'єра та гроші</span>
+          <span class="text-xs text-gray-400">⏱ 6 хв</span>
+        </div>
+        <h3 class="text-xl font-bold text-white group-hover:text-purple-300 transition duration-200 mb-3 leading-snug">
+          Карти Таро для кар’єри та фінансів: перспективи й успіх
+        </h3>
+        <p class="text-gray-400 text-sm leading-relaxed mb-6">
+          Аналіз професійного зростання, зміна місця роботи, грошові перспективи, бізнес-рішення та фінансова стабільність через призму арканів Таро.
+        </p>
+      </div>
+      <div class="pt-4 flex items-center justify-between">
+        <span class="text-sm font-semibold text-purple-400 group-hover:text-purple-300 inline-flex items-center gap-1.5 transition">
+          Читати далі
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+        </span>
+      </div>
+    </a>
+
+    <!-- Card 7: Помилки новачків -->
+    <a href="/taro-pomylky" class="group flex flex-col justify-between rounded-2xl bg-[#1a0526] hover:bg-[#290a3c] p-6 sm:p-7 transition-colors duration-300 block">
+      <div>
+        <div class="flex items-center justify-between gap-2 mb-4">
+          <span class="px-2.5 py-1 rounded-md bg-purple-950/80 text-purple-300 text-xs font-medium">Поради для новачків</span>
+          <span class="text-xs text-gray-400">⏱ 5 хв</span>
+        </div>
+        <h3 class="text-xl font-bold text-white group-hover:text-purple-300 transition duration-200 mb-3 leading-snug">
+          Найпоширеніші помилки при гаданні на Таро
+        </h3>
+        <p class="text-gray-400 text-sm leading-relaxed mb-6">
+          Чому карти іноді «мовчать» або дають суперечливі відповіді: часті перепитування, надмірні емоції, ігнорування контексту та як цього уникнути.
+        </p>
+      </div>
+      <div class="pt-4 flex items-center justify-between">
+        <span class="text-sm font-semibold text-purple-400 group-hover:text-purple-300 inline-flex items-center gap-1.5 transition">
+          Читати далі
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+        </span>
+      </div>
+    </a>
+
+    <!-- Card 8: Трактування символів -->
+    <a href="/traktuvannya-symvoliv-taro" class="group flex flex-col justify-between rounded-2xl bg-[#1a0526] hover:bg-[#290a3c] p-6 sm:p-7 transition-colors duration-300 block">
+      <div>
+        <div class="flex items-center justify-between gap-2 mb-4">
+          <span class="px-2.5 py-1 rounded-md bg-purple-950/80 text-purple-300 text-xs font-medium">Символіка</span>
+          <span class="text-xs text-gray-400">⏱ 8 хв</span>
+        </div>
+        <h3 class="text-xl font-bold text-white group-hover:text-purple-300 transition duration-200 mb-3 leading-snug">
+          Як правильно трактувати символи на картах Таро
+        </h3>
+        <p class="text-gray-400 text-sm leading-relaxed mb-6">
+          Глибинний аналіз символіки: колірна гама, чотири стихії, нумерологія та архетипові деталі малюнків, що відкривають приховані пласти значень.
+        </p>
+      </div>
+      <div class="pt-4 flex items-center justify-between">
+        <span class="text-sm font-semibold text-purple-400 group-hover:text-purple-300 inline-flex items-center gap-1.5 transition">
+          Читати далі
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+        </span>
+      </div>
+    </a>
+
+    <!-- Card 9: Що таке карти Таро -->
+    <a href="/shcho-take-karty-taro" id="basics" class="group flex flex-col justify-between rounded-2xl bg-[#1a0526] hover:bg-[#290a3c] p-6 sm:p-7 transition-colors duration-300 block">
+      <div>
+        <div class="flex items-center justify-between gap-2 mb-4">
+          <span class="px-2.5 py-1 rounded-md bg-purple-950/80 text-purple-300 text-xs font-medium">Основи Таро</span>
+          <span class="text-xs text-gray-400">⏱ 5 хв</span>
+        </div>
+        <h3 class="text-xl font-bold text-white group-hover:text-purple-300 transition duration-200 mb-3 leading-snug">
+          Що таке карти Таро: історія та принципи роботи
+        </h3>
+        <p class="text-gray-400 text-sm leading-relaxed mb-6">
+          Чому Таро — це не магія, а психологічний та інтуїтивний інструмент саморефлексії. Повний огляд структури колоди із 78 карт.
+        </p>
+      </div>
+      <div class="pt-4 flex items-center justify-between">
+        <span class="text-sm font-semibold text-purple-400 group-hover:text-purple-300 inline-flex items-center gap-1.5 transition">
+          Читати далі
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+        </span>
+      </div>
+    </a>
+
+  </div>
+</section>
+
+<!-- Call to action block -->
+<section class="container mx-auto px-4 py-12">
+  <div class="rounded-3xl border border-dashed border-white/20 bg-transparent p-8 sm:p-12 text-center max-w-4xl mx-auto">
+    <h3 class="text-2xl sm:text-3xl font-bold text-white mb-4 uppercase">
+      Готові застосувати знання на практиці?
+    </h3>
+    <p class="text-gray-300 text-base sm:text-lg mb-8 max-w-2xl mx-auto leading-relaxed">
+      Спробуйте безкоштовні онлайн розклади на нашому сайті або поспілкуйтеся зі штучним інтелектом онлайн-тарологом для детального аналізу вашої ситуації.
+    </p>
+    <div class="flex flex-wrap items-center justify-center gap-4">
+      <a href="/taro-online" class="items-center gap-4 inline-block rounded-full bg-purple-950/50 px-6 py-3 text-white font-medium transition-all duration-300 hover:bg-purple-900/60">
+        <span>Класичний розклад (3 карти)</span>
+      </a>
+      <a href="/onlain-tarolog" class="items-center gap-4 inline-block rounded-full bg-purple-950/50 px-6 py-3 text-white font-medium transition-all duration-300 hover:bg-purple-900/60">
+        <span>Таролог онлайн</span>
+      </a>
+      <a href="/karta-dnya" class="items-center gap-4 inline-block rounded-full bg-purple-950/50 px-6 py-3 text-white font-medium transition-all duration-300 hover:bg-purple-900/60">
+        <span>Карта дня</span>
+      </a>
+    </div>
+  </div>
+</section>
+{% endblock %}

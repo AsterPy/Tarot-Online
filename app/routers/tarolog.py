@@ -19,7 +19,6 @@ async def tarolog_page(request: Request):
 
 @router.post("/onlain-tarolog", response_class=HTMLResponse)
 async def ask_tarot(request: Request, question: str = Form(...)):
-    # 1. Обираємо 3 унікальні випадкові карти з колоди
     drawn_cards = random.sample(tarot_data, 3)
 
     roles = [
@@ -43,7 +42,6 @@ async def ask_tarot(request: Request, question: str = Form(...)):
             "meaning": card_meaning,
         })
 
-    # 2. Генеруємо аналіз 3 карт у Gemini
     raw_reading = await generate_tarot_reading(
         question=question,
         cards=cards_data,

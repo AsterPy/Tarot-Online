@@ -100,7 +100,7 @@ async def sitemap(request: Request):
         "/taro-love",
         "/taro-career",
         "/taro-astrology",
-        "/faq",
+        "/blog",
         "/shcho-take-karty-taro",
         "/yak-robyty-rozklad-taro",
         "/pryame-polozhennia-karty-taro",
