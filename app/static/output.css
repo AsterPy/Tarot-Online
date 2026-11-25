@@ -2159,6 +2159,10 @@ article p {
   border-color: rgb(107 33 168 / var(--tw-border-opacity));
 }
 
+.border-purple-800\/50 {
+  border-color: rgb(107 33 168 / 0.5);
+}
+
 .border-purple-900 {
   --tw-border-opacity: 1;
   border-color: rgb(88 28 135 / var(--tw-border-opacity));
@@ -2388,6 +2392,10 @@ article p {
   background-color: rgb(59 7 100 / 0.2);
 }
 
+.bg-purple-950\/40 {
+  background-color: rgb(59 7 100 / 0.4);
+}
+
 .bg-purple-950\/50 {
   background-color: rgb(59 7 100 / 0.5);
 }
@@ -2591,12 +2599,12 @@ article p {
   padding: 1.5rem;
 }
 
-.p-8 {
-  padding: 2rem;
-}
-
 .p-7 {
   padding: 1.75rem;
+}
+
+.p-8 {
+  padding: 2rem;
 }
 
 .px-0 {
@@ -2871,6 +2879,10 @@ article p {
 
 .text-start {
   text-align: start;
+}
+
+.font-mono {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
 }
 
 .font-sans {
@@ -4020,6 +4032,10 @@ article p {
 @media (min-width: 1536px) {
   .\32xl\:-mt-32 {
     margin-top: -8rem;
+  }
+
+  .\32xl\:w-56 {
+    width: 14rem;
   }
 
   .\32xl\:max-w-3xl {

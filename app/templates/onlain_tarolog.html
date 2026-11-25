@@ -40,9 +40,9 @@
 
   {% if reading %}
 
-  <div class="bg-black border-2 border-neutral-900 border-dashed rounded-xl p-6 sm:p-10 mb-16">
+  <div id="result-box" class="bg-black border-2 border-neutral-900 border-dashed rounded-xl p-6 sm:p-10 mb-16">
     <div class="space-y-6">
-      <div class="ps-16">
+      <div class="sm:ps-16">
         <label class="block text-sm font-medium text-white/80 mb-2">
           Ваше запитання до карт:
         </label>
@@ -51,21 +51,21 @@
         </p>
       </div>
 
-      <div class="pe-16">
+      <div class="sm:pe-16">
         <label class="block text-sm font-medium text-white/80 mb-2">
           Ваш розклад карт:
         </label>
         
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 my-6  p-4 rounded-xl bg-neutral-950 border-2 border-neutral-900 border-dashed">
+        <div class="grid grid-cols-3 gap-4 my-6  sm:p-4 rounded-xl bg-black sm:border-2 sm:border-neutral-900 sm:border-dashed">
           {% for item in cards %}
           <div class="flex flex-col items-start">
             <span class="text-xs uppercase tracking-wider opacity-50 font-extrabold">{{ item.title }}</span>
-            <span class="text-[10px] text-white/60 mb-2">{{ item.role }}</span>
+            <span class="text-[11px] text-white/60 mb-2">{{ item.role }}</span>
             <div class="my-2">
               <img 
                 src="/static{{ item.card.image }}" 
                 alt="{{ item.card.name_ua }}" 
-                class="w-28 sm:w-36 rounded-xl shadow-lg transition-transform duration-300 {% if item.is_reversed %}rotate-180{% endif %}"
+                class="w-24 sm:w-56 rounded-xl shadow-lg transition-transform duration-300 {% if item.is_reversed %}rotate-180{% endif %}"
               >
             </div>
             <p class="font-semibold text-white mt-2">{{ item.card.name_ua }}</p>
@@ -80,7 +80,7 @@
         <label class="block text-sm font-medium text-white/80 mb-2">
           Відповідь таролога:
         </label>
-        <div class="reading-content rounded-xl p-4 border-2 border-neutral-900 border-dashed text-white/90 text-base sm:text-lg leading-relaxed font-light [&_p]:mb-4 [&_p:last-child]:mb-0 [&_strong]:text-purple-300 [&_strong]:font-semibold [&_ul]:list-disc [&_ul]:pl-5 [&_ul]:mb-4 [&_h3]:text-purple-300 [&_h3]:font-semibold [&_h3]:text-xl [&_h3]:mt-6 [&_h3]:mb-2 [&_h3:first-child]:mt-0">
+        <div class="reading-content rounded-xl sm:p-4 sm:border-2sm: border-neutral-900 sm:border-dashed text-white/90 text-base sm:text-lg leading-relaxed font-light [&_p]:mb-4 [&_p:last-child]:mb-0 [&_strong]:text-purple-300 [&_strong]:font-semibold [&_ul]:list-disc [&_ul]:pl-5 [&_ul]:mb-4 [&_h3]:text-purple-300 [&_h3]:font-semibold [&_h3]:text-xl [&_h3]:mt-6 [&_h3]:mb-2 [&_h3:first-child]:mt-0">
           {{ reading | safe }}
         </div>
       </div>
@@ -89,19 +89,27 @@
         <span class="text-xs text-white/40 flex items-center gap-1.5">
           Відповідь формується індивідуально під ваш запит
         </span>
-        <p
-          class="w-full sm:w-auto  px-6 py-2 bg-purple-700 opacity-50 text-white font-medium rounded-full transition duration-200 text-center inline-block"
-        >
-          Запитати ще зможете завтра
-    </p>
+        <div class="w-full sm:w-auto px-6 py-2 text-white font-medium rounded-full text-center flex items-center gap-2 justify-center">
+          <span class="text-xs text-purple-300">Наступне питання через:</span>
+          <span id="countdown-timer" class="font-mono text-xs text-white font-bold">--:--:--</span>
+        </div>
       </div>
     </div>
   </div>
 
   {% else %}
 
+  {% if limit_reached %}
+  <div class="mb-8 p-4 rounded-xl bg-purple-950/40 border-2 border-purple-800/50 text-purple-200 text-center text-sm">
+    {{ error_message }}
+  </div>
+  {% endif %}
+
+  <!-- Контейнер для збереженого сьогоднішнього розкладу -->
+  <div id="saved-result-box" class="hidden"></div>
+
   <!-- БЛОК ФОРМИ: без блюру, чорний фон, пунктирна обводка -->
-  <div class="bg-black border-2 border-neutral-900 border-dashed rounded-xl p-6 sm:p-10 mb-16">
+  <div id="form-box" class="bg-black border-2 border-neutral-900 border-dashed rounded-xl p-6 sm:p-10 mb-16">
     <form method="post" action="/onlain-tarolog" class="space-y-6">
       <div>
         <label for="question" class="block text-sm font-medium text-white/80 mb-2">
@@ -144,7 +152,6 @@
   <!-- Блок рекомендацій: пунктирна обводка без блюру -->
   <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-20">
     <div class="p-6 rounded-xl bg-black border-2 border-neutral-900 border-dashed">
-      <div class="text-2xl mb-3">🔮</div>
       <h3 class="text-white font-semibold mb-2">Ставте відкриті питання</h3>
       <p class="text-white/60 text-sm leading-relaxed">
         Замість «Чи станеться це?» запитуйте «Що мені допоможе досягти мети?» або «Які фактори впливають на ситуацію?».
@@ -152,7 +159,6 @@
     </div>
 
     <div class="p-6 rounded-xl bg-black border-2 border-neutral-900 border-dashed">
-      <div class="text-2xl mb-3">🧘‍♀️</div>
       <h3 class="text-white font-semibold mb-2">Сфокусуйтеся на собі</h3>
       <p class="text-white/60 text-sm leading-relaxed">
         Карти найкраще розкривають ваш внутрішній стан, ваші можливості, приховані страхи та точки росту.
@@ -160,7 +166,6 @@
     </div>
 
     <div class="p-6 rounded-xl bg-black border-2 border-neutral-900 border-dashed">
-      <div class="text-2xl mb-3">🌱</div>
       <h3 class="text-white font-semibold mb-2">Таро — це порада, а не вирок</h3>
       <p class="text-white/60 text-sm leading-relaxed">
         Майбутнє не закарбоване в камені. Відповідь карт — це навігатор, а кермо завжди у ваших руках.
@@ -170,15 +175,67 @@
 </section>
 
 <script>
-  // Очищаємо історію POST-запиту, щоб F5/Оновити не викликало повторне надсилання форми
   if (window.history.replaceState) {
     window.history.replaceState(null, null, window.location.href);
+  }
+
+  function startCountdown() {
+    function updateTimer() {
+      const now = new Date();
+      const midnight = new Date();
+      midnight.setHours(24, 0, 0, 0); 
+      const diff = midnight - now;
+
+      if (diff <= 0) {
+        localStorage.removeItem('daily_tarot');
+        location.reload();
+        return;
+      }
+
+      const h = String(Math.floor((diff / (1000 * 60 * 60)) % 24)).padStart(2, '0');
+      const m = String(Math.floor((diff / (1000 * 60)) % 60)).padStart(2, '0');
+      const s = String(Math.floor((diff / 1000) % 60)).padStart(2, '0');
+
+      document.querySelectorAll('#countdown-timer').forEach(el => {
+        el.textContent = `${h}:${m}:${s}`;
+      });
+    }
+    updateTimer();
+    setInterval(updateTimer, 1000);
+  }
+
+  const todayStr = new Date().toLocaleDateString('en-CA');
+  const currentResultBox = document.getElementById('result-box');
+  const formBox = document.getElementById('form-box');
+  const savedResultBox = document.getElementById('saved-result-box');
+
+  if (currentResultBox) {
+    localStorage.setItem('daily_tarot', JSON.stringify({
+      date: todayStr,
+      html: currentResultBox.innerHTML
+    }));
+    startCountdown();
+  } else {
+    const saved = localStorage.getItem('daily_tarot');
+    if (saved) {
+      try {
+        const data = JSON.parse(saved);
+        if (data.date === todayStr && savedResultBox && formBox) {
+          formBox.style.display = 'none'; 
+          savedResultBox.innerHTML = data.html; 
+          savedResultBox.className = "bg-black border-2 border-neutral-900 border-dashed rounded-xl p-6 sm:p-10 mb-16";
+          savedResultBox.style.display = 'block';
+          startCountdown();
+        }
+      } catch (e) {
+        console.error(e);
+      }
+    }
   }
 
   const form = document.querySelector('form');
   const btn = document.getElementById('submit-btn');
   const loader = document.getElementById('typing-loader');
-
   if (form) {
     form.addEventListener('submit', () => {
       btn.style.display = 'none';
