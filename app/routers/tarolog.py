@@ -26,17 +26,6 @@ def get_client_ip(request: Request) -> str:
         return forwarded.split(",")[0].strip()
     return request.client.host if request.client else "unknown"
 
-@router.get("/reset-tarot-test")
-async def reset_limits():
-    """Скидає ліміти IP та видаляє куку для розробника."""
-    daily_ip_limits.clear()
-    
-    # Повертаємо відповідь і очищаємо куку
-    response = HTMLResponse(
-        "<script>localStorage.clear(); window.location.href='/onlain-tarolog';</script>"
-    )
-    response.delete_cookie("tarot_daily_limit")
-    return response
 
 
 @router.post("/onlain-tarolog", response_class=HTMLResponse)
