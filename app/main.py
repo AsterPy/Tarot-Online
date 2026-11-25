@@ -21,10 +21,16 @@ templates = Jinja2Templates(directory="app/templates")
 async def add_static_cache_headers(request, call_next):
     response = await call_next(request)
     if request.url.path.startswith("/static/"):
-        response.headers.setdefault(
-            "Cache-Control",
-            "public, max-age=31536000, immutable",
-        )
+        if request.url.path.endswith((".css", ".js")):
+            response.headers.setdefault(
+                "Cache-Control",
+                "public, max-age=0, must-revalidate",
+            )
+        else:
+            response.headers.setdefault(
+                "Cache-Control",
+                "public, max-age=31536000, immutable",
+            )
     return response
 
 

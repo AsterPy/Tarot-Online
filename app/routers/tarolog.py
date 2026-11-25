@@ -1,5 +1,4 @@
-import os
-from fastapi import APIRouter, Request, Form, HTTPException
+from fastapi import APIRouter, Request, Form
 from fastapi.responses import HTMLResponse
 from fastapi.templating import Jinja2Templates
 import markdown 
@@ -26,21 +25,6 @@ def get_client_ip(request: Request) -> str:
     if forwarded:
         return forwarded.split(",")[0].strip()
     return request.client.host if request.client else "unknown"
-
-@router.get("/reset-tarot-test")
-async def reset_limits():
-    """Скидає ліміти IP та видаляє куку для розробника (тільки локально)."""
-    if os.getenv("RAILWAY_ENVIRONMENT"):
-        raise HTTPException(status_code=404, detail="Not found")
-    daily_ip_limits.clear()
-    
-    # Повертаємо відповідь і очищаємо куку
-    response = HTMLResponse(
-        "<script>localStorage.clear(); window.location.href='/onlain-tarolog';</script>"
-    )
-    response.delete_cookie("tarot_daily_limit")
-    return response
-
 
 @router.post("/onlain-tarolog", response_class=HTMLResponse)
 async def ask_tarot(request: Request, question: str = Form(...)):
