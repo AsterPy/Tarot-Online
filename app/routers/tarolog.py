@@ -1,4 +1,5 @@
-from fastapi import APIRouter, Request, Form
+import os
+from fastapi import APIRouter, Request, Form, HTTPException
 from fastapi.responses import HTMLResponse
 from fastapi.templating import Jinja2Templates
 import markdown 
@@ -28,7 +29,9 @@ def get_client_ip(request: Request) -> str:
 
 @router.get("/reset-tarot-test")
 async def reset_limits():
-    """Скидає ліміти IP та видаляє куку для розробника."""
+    """Скидає ліміти IP та видаляє куку для розробника (тільки локально)."""
+    if os.getenv("RAILWAY_ENVIRONMENT"):
+        raise HTTPException(status_code=404, detail="Not found")
     daily_ip_limits.clear()
     
     # Повертаємо відповідь і очищаємо куку

@@ -25,6 +25,10 @@ async def shcho_take(request: Request):
 async def how_to(request: Request):
     return templates.TemplateResponse("yak-robyty-rozklad-taro.html", {"request": request})
 
+@router.get("/yak-robyty-rozklad-z-tarologom-onlain", response_class=HTMLResponse)
+async def how_to_tarolog(request: Request):
+    return templates.TemplateResponse("yak-robyty-rozklad-z-tarologom-onlain.html", {"request": request})
+
 @router.get("/pryame-polozhennia-karty-taro", response_class=HTMLResponse)
 async def upright(request: Request):
     return templates.TemplateResponse("pryame-polozhennia-karty-taro.html", {"request": request})

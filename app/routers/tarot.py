@@ -93,6 +93,7 @@ async def sitemap(request: Request):
     lastmod = date.today().isoformat()
     static_pages = [
         "/",
+        "/onlain-tarolog",
         "/taro-online",
         "/taro-meaning",
         "/karta-dnya",
@@ -103,6 +104,7 @@ async def sitemap(request: Request):
         "/blog",
         "/shcho-take-karty-taro",
         "/yak-robyty-rozklad-taro",
+        "/yak-robyty-rozklad-z-tarologom-onlain",
         "/pryame-polozhennia-karty-taro",
         "/perevernute-polozhennia-karty-taro",
         "/gadannia-tak-chy-ni-taro",
@@ -134,7 +136,7 @@ async def sitemap(request: Request):
         """
     
     xml_content = f"""<?xml version="1.0" encoding="UTF-8"?>
-    <urlset xmlns="https://www.sitemaps.org/schemas/sitemap/0.9">
+    <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
         {urls}
     </urlset>
     """
