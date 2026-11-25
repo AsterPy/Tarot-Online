@@ -40,7 +40,7 @@
 
   {% if reading %}
 
-  <div id="result-box" class="bg-black border-2 border-neutral-900 border-dashed rounded-xl  p-10 mb-16">
+  <div id="result-box" class="bg-black border-2 border-neutral-900 border-dashed rounded-xl  p-4 sm:p-10 mb-16">
     <div class="space-y-6">
       <div class="sm:ps-16">
         <label class="block text-sm font-medium text-white/80 mb-2">
@@ -52,7 +52,7 @@
       </div>
 
       <div class="sm:pe-16">
-        <label class="block text-sm font-medium text-white/80 mb-2">
+        <label class="block text-sm font-medium text-white/80 ">
           Ваш розклад карт:
         </label>
         
@@ -77,10 +77,10 @@
           {% endfor %}
         </div>
 
-        <label class="block text-sm font-medium text-white/80 mb-2">
+        <label class="block text-sm font-medium text-white/80">
           Відповідь таролога:
         </label>
-        <div class="reading-content rounded-xl p-4 border-2 border-neutral-900 border-dashed text-white/90 text-base sm:text-lg leading-relaxed font-light [&_p]:mb-4 [&_p:last-child]:mb-0 [&_strong]:text-purple-300 [&_strong]:font-semibold [&_ul]:list-disc [&_ul]:pl-5 [&_ul]:mb-4 [&_h3]:text-purple-300 [&_h3]:font-semibold [&_h3]:text-xl [&_h3]:mt-6 [&_h3]:mb-2 [&_h3:first-child]:mt-0">
+        <div class="reading-content  my-6 rounded-xl p-4 border-2 border-neutral-900 border-dashed text-white/90 text-base sm:text-lg leading-relaxed font-light [&_p]:mb-4 [&_p:last-child]:mb-0 [&_strong]:text-purple-300 [&_strong]:font-semibold [&_ul]:list-disc [&_ul]:pl-5 [&_ul]:mb-4 [&_h3]:text-purple-300 [&_h3]:font-semibold [&_h3]:text-xl [&_h3]:mt-6 [&_h3]:mb-2 [&_h3:first-child]:mt-0">
           {{ reading | safe }}
         </div>
       </div>
@@ -99,7 +99,7 @@
 
   {% else %}
 
-  {% if limit_reached %}
+  {% if error_message %}
   <div class="mb-8 p-4 rounded-xl bg-purple-950/40 border-2 border-purple-800/50 text-purple-200 text-center text-sm">
     {{ error_message }}
   </div>
@@ -109,7 +109,7 @@
   <div id="saved-result-box" class="hidden"></div>
 
   <!-- БЛОК ФОРМИ: без блюру, чорний фон, пунктирна обводка -->
-  <div id="form-box" class="bg-black border-2 border-neutral-900 border-dashed rounded-xl p-6 sm:p-10 mb-16">
+  <div id="form-box" class="bg-black border-2 border-neutral-900 border-dashed rounded-xl p-4 sm:p-10 mb-16">
     <form method="post" action="/onlain-tarolog" class="space-y-6">
       <div>
         <label for="question" class="block text-sm font-medium text-white/80 mb-2">
@@ -122,7 +122,7 @@
           required
           placeholder="Наприклад: Чого мені очікувати у стосунках найближчим часом? або На що звернути увагу при зміні роботи?" 
           class="w-full p-4 rounded-xl bg-black border-2 border-neutral-900 border-dashed text-white placeholder-white/30 focus:outline-none focus:border-purple-600 transition duration-200 resize-none"
-        ></textarea>
+        >{{ question if question and api_error else '' }}</textarea>
       </div>
       <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
         <span class="text-xs text-white/40 flex items-center gap-1.5">

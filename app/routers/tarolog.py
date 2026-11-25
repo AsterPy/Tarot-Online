@@ -26,6 +26,17 @@ def get_client_ip(request: Request) -> str:
         return forwarded.split(",")[0].strip()
     return request.client.host if request.client else "unknown"
 
+@router.get("/reset-tarot-test")
+async def reset_limits():
+    """Скидає ліміти IP та видаляє куку для розробника."""
+    daily_ip_limits.clear()
+    
+    # Повертаємо відповідь і очищаємо куку
+    response = HTMLResponse(
+        "<script>localStorage.clear(); window.location.href='/onlain-tarolog';</script>"
+    )
+    response.delete_cookie("tarot_daily_limit")
+    return response
 
 
 @router.post("/onlain-tarolog", response_class=HTMLResponse)
@@ -73,8 +84,19 @@ async def ask_tarot(request: Request, question: str = Form(...)):
         cards=cards_data,
     )
 
-    reading_html = markdown.markdown(raw_reading)
+    if not raw_reading:
+        return templates.TemplateResponse(
+            "onlain_tarolog.html",
+            {
+                "request": request,
+                "api_error": True,
+                "error_message": "Таролог зараз перевантажений. Будь ласка, зачекайте хвилинку і натисніть кнопку ще раз.",
+                "question": question, 
+            }
+        )
 
+
+    reading_html = markdown.markdown(raw_reading)
     daily_ip_limits[client_ip] = today_str
 
     response = templates.TemplateResponse(
