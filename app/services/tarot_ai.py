@@ -17,6 +17,7 @@ client = genai.Client(
         retry_options=types.HttpRetryOptions(attempts=1), 
     ),
 )
+
 MODELS_PRIORITY = [
     "gemini-3.5-flash-lite",  
     "gemini-3.1-flash-lite",  

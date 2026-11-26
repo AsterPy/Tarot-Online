@@ -1,4 +1,5 @@
-from fastapi import APIRouter, Request, Form
+import os
+from fastapi import APIRouter, Request, Form, HTTPException
 from fastapi.responses import HTMLResponse
 from fastapi.templating import Jinja2Templates
 import markdown 
@@ -12,13 +13,24 @@ templates = Jinja2Templates(directory="app/templates")
 
 tarot_data, _ = load_tarot_cards()
 
-@router.get("/onlain-tarolog", response_class=HTMLResponse)
-async def tarolog_page(request: Request):
-    """Відображення сторінки онлайн-таролога."""
-    return templates.TemplateResponse("onlain_tarolog.html", {"request": request})
-
-
+MAX_DAILY_QUESTIONS = 2
 daily_ip_limits = {}
+
+def get_cookie_count(request: Request, today_str: str) -> int:
+    raw = request.cookies.get("tarot_daily_limit", "")
+    if ":" in raw:
+        saved_date, count_str = raw.split(":", 1)
+        if saved_date == today_str and count_str.isdigit():
+            return int(count_str)
+    elif raw == today_str:
+        return 1
+    return 0
+
+def get_ip_count(client_ip: str, today_str: str) -> int:
+    entry = daily_ip_limits.get(client_ip)
+    if entry and entry["date"] == today_str:
+        return entry["count"]
+    return 0
 
 def get_client_ip(request: Request) -> str:
     forwarded = request.headers.get("x-forwarded-for")
@@ -26,22 +38,34 @@ def get_client_ip(request: Request) -> str:
         return forwarded.split(",")[0].strip()
     return request.client.host if request.client else "unknown"
 
+
+@router.get("/onlain-tarolog", response_class=HTMLResponse)
+async def tarolog_page(request: Request):
+    today_str = datetime.now().strftime("%Y-%m-%d")
+    client_ip = get_client_ip(request)
+    used = max(get_cookie_count(request, today_str), get_ip_count(client_ip, today_str))
+    remaining = max(0, MAX_DAILY_QUESTIONS - used)
+    return templates.TemplateResponse(
+        "onlain_tarolog.html",
+        {"request": request, "remaining_questions": remaining}
+    )
+
 @router.post("/onlain-tarolog", response_class=HTMLResponse)
 async def ask_tarot(request: Request, question: str = Form(...)):
     today_str = datetime.now().strftime("%Y-%m-%d")
     client_ip = get_client_ip(request)
-    cookie_date = request.cookies.get("tarot_daily_limit")
+    used_count = max(get_cookie_count(request, today_str), get_ip_count(client_ip, today_str))
 
-    if cookie_date == today_str or daily_ip_limits.get(client_ip) == today_str:
+    if used_count >= MAX_DAILY_QUESTIONS:
         return templates.TemplateResponse(
             "onlain_tarolog.html",
             {
                 "request": request,
                 "limit_reached": True,
-                "error_message": "Ви вже використали своє питання на сьогодні. Карти радять осмислити отриману відповідь до завтра."
+                "remaining_questions": 0,
+                "error_message": f"Ви вже використали усі {MAX_DAILY_QUESTIONS} запитання на сьогодні. Карти радять осмислити отримані відповіді до завтра."
             }
         )
-
 
     drawn_cards = random.sample(tarot_data, 3)
 
@@ -86,9 +110,10 @@ async def ask_tarot(request: Request, question: str = Form(...)):
             }
         )
 
-
+    new_count = used_count + 1
+    remaining = MAX_DAILY_QUESTIONS - new_count
+    daily_ip_limits[client_ip] = {"date": today_str, "count": new_count}
     reading_html = markdown.markdown(raw_reading)
-    daily_ip_limits[client_ip] = today_str
 
     response = templates.TemplateResponse(
         "onlain_tarolog.html", 
@@ -97,7 +122,14 @@ async def ask_tarot(request: Request, question: str = Form(...)):
             "question": question, 
             "reading": reading_html,
             "cards": cards_data,
+            "remaining_questions": remaining,
         }
     )
-    response.set_cookie(key="tarot_daily_limit", value=today_str, max_age=86400, httponly=True, samesite="lax")
+    response.set_cookie(
+        key="tarot_daily_limit",
+        value=f"{today_str}:{new_count}",
+        max_age=86400,
+        httponly=True,
+        samesite="lax",
+    )
     return response
