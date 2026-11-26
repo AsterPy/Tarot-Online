@@ -71,6 +71,10 @@ async def ask_tarot(request: Request, question: str = Form(...)):
         cards=cards_data,
     )
 
+    if await request.is_disconnected():
+        print("Клієнт відключився до отримання відповіді — ліміт не списано.")
+        return HTMLResponse("", status_code=499)
+
     if not raw_reading:
         return templates.TemplateResponse(
             "onlain_tarolog.html",

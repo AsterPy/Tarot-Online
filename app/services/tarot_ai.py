@@ -2,6 +2,7 @@ import os
 from dotenv import load_dotenv
 from google import genai
 from google.genai import types, errors
+import asyncio
 
 load_dotenv()
 
@@ -9,11 +10,20 @@ API_KEY = os.getenv("GEMINI_API_KEY")
 if not API_KEY:
     raise ValueError("GEMINI_API_KEY не знайдено в змінних оточення!")
 
-client = genai.Client(api_key=API_KEY)
+client = genai.Client(
+    api_key=API_KEY,
+    http_options=types.HttpOptions(
+        timeout=12_000, 
+        retry_options=types.HttpRetryOptions(attempts=1), 
+    ),
+)
 MODELS_PRIORITY = [
     "gemini-3.5-flash-lite",  
-    "gemini-3.5-flash",      
-    "gemini-flash-latest",    
+    "gemini-3.1-flash-lite",  
+    "gemini-3.8-flash",        
+    "gemini-3.6-flash",        
+    "gemini-4-hydrogen",      
+    "gemini-3-flash-preview",  
 ]
 
 SYSTEM_INSTRUCTION = """
@@ -58,18 +68,28 @@ async def generate_tarot_reading(question: str, cards: list[dict]) -> str:
     for model_name in MODELS_PRIORITY:
         try:
             print(f"НУ ДАВАЙ {model_name}")
-            response = await client.aio.models.generate_content(
+            response = await asyncio.wait_for(
+                client.aio.models.generate_content(
                     model=model_name,
                     contents=prompt,
                     config=config,
-                )
+                ),
+                timeout=15.0,
+            )
             if response.text and response.text.strip():
                 return response.text
             else:
                 print(f"Модель {model_name} повернула порожній текст")
-                continue 
+                continue
+        except asyncio.TimeoutError:
+            print(f"⏱ Модель {model_name} не відповіла за 15с. Перемикаємось на наступну...")
+            continue
         except errors.APIError as e:
             print(f"Модель {model_name} тимчасово недоступна ({e.code}: {e.message}). Перемикаємось на наступну...")
+            last_error = e
+            continue
+        except Exception as e:
+            print(f"❌ Мережева або несподівана помилка з {model_name}: {e}")
             last_error = e
             continue
 
