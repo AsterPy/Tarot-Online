@@ -2,7 +2,7 @@ import random
 from datetime import date
 
 from fastapi import APIRouter, Request, HTTPException
-from fastapi.responses import HTMLResponse, Response
+from fastapi.responses import HTMLResponse, JSONResponse, Response
 from fastapi.templating import Jinja2Templates
 
 from app.core.data_loader import load_tarot_cards
@@ -49,11 +49,9 @@ for _card in ordered_cards:
 
 @router.get("/taro-online", response_class=HTMLResponse)
 async def taro(request: Request):
-    cards = tarot_data.copy()
-    random.shuffle(cards)
     return templates.TemplateResponse("taro.html", {
         "request": request,
-        "cards": cards
+        "cards": ordered_cards
     })
 
 @router.get("/taro-meaning", response_class=HTMLResponse)
@@ -68,39 +66,57 @@ async def about(request: Request):
 
 @router.get("/taro-yes-or-no", response_class=HTMLResponse)
 async def yes_no(request: Request):
-    cards = tarot_data.copy()
-    random.shuffle(cards)
     return templates.TemplateResponse("yes_no.html", {
         "request": request,
-        "cards": cards
+        "cards": ordered_cards
     })
 
 @router.get("/taro-love", response_class=HTMLResponse)
 async def taro_love(request: Request):
-    cards = tarot_data.copy()
-    random.shuffle(cards)
     return templates.TemplateResponse("taro_love.html", {
         "request": request,
-        "cards": cards
+        "cards": ordered_cards
     })
 
 @router.get("/taro-career", response_class=HTMLResponse)
 async def taro_career(request: Request):
-    cards = tarot_data.copy()
-    random.shuffle(cards)
     return templates.TemplateResponse("taro_career.html", {
         "request": request,
-        "cards": cards
+        "cards": ordered_cards
     })
 
 @router.get("/taro-astrology", response_class=HTMLResponse)
 async def taro_astrology(request: Request):
-    cards = tarot_data.copy()
-    random.shuffle(cards)
     return templates.TemplateResponse("taro_astrology.html", {
         "request": request,
-        "cards": cards
+        "cards": ordered_cards
     })
+
+
+@router.get("/api/card/{card_slug}")
+async def card_api(card_slug: str):
+    card = cards_by_slug.get(card_slug)
+    if not card:
+        raise HTTPException(status_code=404, detail="Card not found")
+
+    return JSONResponse(
+        content={
+            "slug": card["slug"],
+            "name": card["name"],
+            "name_ua": card["name_ua"],
+            "image": f"/static{card['image']}",
+            "upright": card["meanings"]["upright"],
+            "reversed": card["meanings"]["reversed"],
+            "love": card.get("love", ""),
+            "work": card.get("work", ""),
+            "astrology": card.get("astrology", ""),
+            "yes_no": card.get("yes_no", ""),
+        },
+        headers={
+            "Cache-Control": "public, max-age=86400, s-maxage=86400",
+            "X-Robots-Tag": "noindex",
+        },
+    )
 
 @router.get("/taro-card/{card_slug}", response_class=HTMLResponse)
 async def card_page(request: Request, card_slug: str):

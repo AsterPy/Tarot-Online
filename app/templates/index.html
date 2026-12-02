@@ -118,7 +118,7 @@
   <div class="flex min-h-[80vh] flex-col lg:flex-row items-center justify-center lg:justify-between py-8 px-4 sm:px-6">
 
     <div class=" w-full max-w-md sm:max-w-lg md:max-w-xl lg:max-w-xl 2xl:max-w-3xl ">
-      <video class="section-video__player" muted loop playsinline preload="none" data-src="/static/videos/12.mp4" aria-label="Розклад карт Таро онлайн"></video>
+      <video class="section-video__player" muted loop playsinline preload="none" data-src-webm="/static/videos/12.webm" data-src="/static/videos/12.mp4" aria-label="Розклад карт Таро онлайн"></video>
     </div>
 
     <div
@@ -313,7 +313,7 @@
     </div>
 
     <div class="w-full max-w-md sm:max-w-lg md:max-w-xl lg:max-w-3xl  shrink-0 order-1 lg:order-2">
-      <img src="/static/img/day-card.png" alt="">
+      <img decoding="async" loading="lazy" src="/static/img/day-card.webp" alt="Карта дня Таро на сьогодні">
     </div>
 
   </div>
@@ -322,7 +322,7 @@
   <div class="flex flex-col items-center justify-center lg:justify-between px-4 sm:px-6 w-full">
 
     <div class=" w-full">
-      <video class="section-video__player rounded-3xl" muted loop playsinline preload="none" data-src="/static/videos/13.mp4" aria-label="Значення усіх карт Таро"></video>
+      <video class="section-video__player rounded-3xl" muted loop playsinline preload="none" data-src-webm="/static/videos/13.webm" data-src="/static/videos/13.mp4" aria-label="Значення усіх карт Таро"></video>
     </div>
 
     <div
@@ -505,11 +505,24 @@
   }
 
   document.querySelectorAll(".section-video__player[data-src]").forEach((video) => {
-    const src = video.dataset.src;
+    const srcWebm = video.dataset.srcWebm;
+    const srcMp4 = video.dataset.src;
 
     const play = () => {
-      if (!video.src) {
-        video.src = src;
+      if (!video.dataset.loaded) {
+        video.dataset.loaded = "1";
+        if (srcWebm) {
+          const webmSource = document.createElement("source");
+          webmSource.src = srcWebm;
+          webmSource.type = "video/webm";
+          video.appendChild(webmSource);
+        }
+        if (srcMp4) {
+          const mp4Source = document.createElement("source");
+          mp4Source.src = srcMp4;
+          mp4Source.type = "video/mp4";
+          video.appendChild(mp4Source);
+        }
         video.load();
       }
       video.play().catch(() => {});

@@ -17,11 +17,15 @@ ROBOTS_TXT = Path(__file__).resolve().parent.parent / "robots.txt"
 templates = Jinja2Templates(directory="app/templates")
 
 
+NO_CACHE_HTML_PATHS = {"/onlain-tarolog", "/karta-dnya"}
+
+
 @app.middleware("http")
-async def add_static_cache_headers(request, call_next):
+async def add_cache_headers(request: Request, call_next):
     response = await call_next(request)
-    if request.url.path.startswith("/static/"):
-        if request.url.path.endswith((".css", ".js")):
+    path = request.url.path
+    if path.startswith("/static/"):
+        if path.endswith((".css", ".js")):
             response.headers.setdefault(
                 "Cache-Control",
                 "public, max-age=0, must-revalidate",
@@ -31,6 +35,18 @@ async def add_static_cache_headers(request, call_next):
                 "Cache-Control",
                 "public, max-age=31536000, immutable",
             )
+    elif request.method == "GET" and response.status_code == 200:
+        content_type = response.headers.get("content-type", "")
+        if "text/html" in content_type:
+            if path == "/onlain-tarolog":
+                response.headers.setdefault("Cache-Control", "private, no-store")
+            elif path in NO_CACHE_HTML_PATHS:
+                response.headers.setdefault("Cache-Control", "no-cache")
+            else:
+                response.headers.setdefault(
+                    "Cache-Control",
+                    "public, max-age=300, s-maxage=3600",
+                )
     return response
 
 

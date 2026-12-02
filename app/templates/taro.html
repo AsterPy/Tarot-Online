@@ -45,10 +45,6 @@
     <div
       class="tarot-card -ml-16 first:ml-0 cursor-pointer transition hover:-translate-y-4 relative"
       data-image="/static{{ card.image }}"
-      data-name="{{ card.name }}"
-      data-name_ua="{{ card.name_ua }}"
-      data-upright="{{ card.meanings.upright|e }}"
-      data-reversed="{{ card.meanings.reversed|e }}"
       data-slug="{{ card.slug }}"
     >
       <img decoding="async"
@@ -111,7 +107,6 @@ const readingContainer = document.getElementById("reading-container");
 const readingDiv = document.getElementById("reading");
 
 let slotIndex = 0;
-let selectedCards = [];
 
 function disableDeck() {
   deck.classList.add("opacity-50", "pointer-events-none");
@@ -123,35 +118,43 @@ const positions = [
   "Майбутнє"
 ];
 
-// Перемішуємо колоду
-cards.sort(() => Math.random() - 0.5);
+for (let i = cards.length - 1; i > 0; i--) {
+  const j = Math.floor(Math.random() * (i + 1));
+  [cards[i], cards[j]] = [cards[j], cards[i]];
+}
+cards.forEach(card => deck.appendChild(card));
+
+const selectedPromises = [];
+
 cards.forEach(card => {
   card.addEventListener("click", () => {
     if (slotIndex >= slots.length) return;
 
-    // Генеруємо випадкове положення карти (50% шанс)
+    const currentSlot = slotIndex;
+    slotIndex++;
+
+    // Генеруємо випадкове положення карти
     const isReversed = Math.random() < 0.05;
+    const slug = card.dataset.slug;
 
     const img = document.createElement("img");
     img.src = card.dataset.image;
-    img.className = `w-full h-full rounded-lg shadow-lg absolute top-0 left-0 transition-transform duration-300`;
+    img.className = "w-full h-full rounded-lg shadow-lg absolute top-0 left-0 transition-transform duration-300";
     if (isReversed) img.style.transform = "rotate(180deg)"; // перевертаємо догори дригом
 
-    slots[slotIndex].innerHTML = "";
-    slots[slotIndex].appendChild(img);
-
-    // Зберігаємо дані для нижнього блоку
-    selectedCards.push({
-      name_ua: card.dataset.name_ua,
-      image: card.dataset.image,
-      slug: card.dataset.slug,
-      isReversed: isReversed,
-      upright: card.dataset.upright,
-      reversed: card.dataset.reversed
-    });
+    slots[currentSlot].innerHTML = "";
+    slots[currentSlot].appendChild(img);
 
     card.classList.add("opacity-0", "pointer-events-none");
-    slotIndex++;
+
+    const cardPromise = fetch("/api/card/" + encodeURIComponent(slug))
+      .then(res => {
+        if (!res.ok) throw new Error("Failed to load card");
+        return res.json();
+      })
+      .then(data => ({ ...data, isReversed }));
+
+    selectedPromises.push(cardPromise);
 
     if (slotIndex === 3) {
       disableDeck();
@@ -159,41 +162,63 @@ cards.forEach(card => {
     }
   });
 });
+
 function renderReading() {
-  const html = selectedCards.map((c, index) => `
-    <div class="flex flex-col md:flex-row gap-4 items-center border border-neutral-900 p-4 rounded-xl transform transition-all duration-500 opacity-0 translate-y-10">
-      <img decoding="async" src="${c.image}" class="rounded-xl max-w-40 shadow-lg ${c.isReversed ? 'rotate-180' : ''}">
-      <div class="max-w-2xl">
-        <span class="text-white/30 text-sm uppercase tracking-wide">
-          Карта ${index + 1} — ${positions[index]}
-        </span>
-        <h3 class="text-2xl font-semibold text-white/90 mt-1">
-          ${c.name_ua} ${c.isReversed ? '(перевернута)' : ''}
-        </h3>
-        <p class="text-white/80 mt-1 mb-2">
-          ${c.isReversed ? c.reversed : c.upright}
-        </p>
-        <a href="/taro-card/${c.slug}" class="text-purple-400 underline mt-3 inline-block">
-          Прочитати більше про карту ${c.name_ua}
-        </a>
-      </div>
-    </div>
-  `).join("");
+  const delay = new Promise(resolve => setTimeout(resolve, 3000));
 
-  readingDiv.innerHTML = html;
+  Promise.all([Promise.all(selectedPromises), delay])
+    .then(([loadedCards]) => {
+      readingDiv.innerHTML = "";
 
-  setTimeout(() => {
-    readingContainer.classList.remove("hidden");
+      loadedCards.forEach((c, index) => {
+        const wrapper = document.createElement("div");
+        wrapper.className = "flex flex-col md:flex-row gap-4 items-center border border-neutral-900 p-4 rounded-xl transform transition-all duration-500 opacity-0 translate-y-10";
 
-    const children = readingDiv.children;
-    Array.from(children).forEach((child, i) => {
-      setTimeout(() => {
-        child.classList.remove("opacity-0", "translate-y-10");
-      }, i * 200);
+        const cardImg = document.createElement("img");
+        cardImg.decoding = "async";
+        cardImg.src = c.image;
+        cardImg.alt = c.name_ua;
+        cardImg.className = "rounded-xl max-w-40 shadow-lg" + (c.isReversed ? " rotate-180" : "");
+
+        const content = document.createElement("div");
+        content.className = "max-w-2xl";
+
+        const label = document.createElement("span");
+        label.className = "text-white/30 text-sm uppercase tracking-wide";
+        label.textContent = "Карта " + (index + 1) + " — " + positions[index];
+
+        const heading = document.createElement("h3");
+        heading.className = "text-2xl font-semibold text-white/90 mt-1";
+        heading.textContent = c.name_ua + (c.isReversed ? " (перевернута)" : "");
+
+        const text = document.createElement("p");
+        text.className = "text-white/80 mt-1 mb-2";
+        text.textContent = c.isReversed ? c.reversed : c.upright;
+
+        const link = document.createElement("a");
+        link.href = "/taro-card/" + encodeURIComponent(c.slug);
+        link.className = "text-purple-400 underline mt-3 inline-block";
+        link.textContent = "Прочитати більше про карту " + c.name_ua;
+
+        content.append(label, heading, text, link);
+        wrapper.append(cardImg, content);
+        readingDiv.appendChild(wrapper);
+      });
+
+      readingContainer.classList.remove("hidden");
+
+      Array.from(readingDiv.children).forEach((child, i) => {
+        setTimeout(() => {
+          child.classList.remove("opacity-0", "translate-y-10");
+        }, i * 200);
+      });
+
+      readingContainer.scrollIntoView({ behavior: "smooth", block: "start" });
+    })
+    .catch(() => {
+      readingDiv.textContent = "Не вдалося завантажити опис карт. Спробуйте оновити сторінку.";
+      readingContainer.classList.remove("hidden");
     });
-
-    readingContainer.scrollIntoView({ behavior: "smooth", block: "start" });
-  }, 3000);
 }
 
 
