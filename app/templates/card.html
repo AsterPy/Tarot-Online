@@ -30,7 +30,7 @@
     <img decoding="async" src="/static/img/GIF-bg.webp" class="absolute inset-0 -z-10 w-full h-[30vh] object-cover pointer-events-none" alt="" role="presentation">
     <div class="absolute bg-gradient-to-b from-transparent to-black/100 inset-0 -z-10 w-full h-[30vh] object-cover pointer-events-none"></div>
   <section id="hero" class="container mx-auto px-4">
-    <nav class="text-sm text-gray-400 mb-4 pt-40">
+    <nav class="text-sm text-gray-400 mb-4 pt-20 sm:pt-40">
       <a href="/taro-meaning" class="hover:text-purple-400">< Значення карт Таро</a> / 
       <span class="text-purple-300 ">{{ card.name_ua }}</span>
     </nav>
@@ -180,7 +180,42 @@
           </a>
           </div>
           </div>
+  </section>
+
+  <section class="container mx-auto px-4 mt-16">
+    <nav aria-label="Навігація по колоді Таро" class="flex flex-col sm:flex-row justify-between items-center gap-4 mb-16">
+      <a href="/taro-card/{{ prev_card.slug }}" class="w-full sm:w-auto flex items-center gap-3 group p-4 border-2 border-neutral-900  border-dashed rounded-xl">
+        <span class="text-white group-hover:text-purple-400">←</span>
+        <div>
+          <div class="text-xs text-gray-400">Попередня карта</div>
+          <div class="text-white font-semibold">{{ prev_card.name_ua }}</div>
         </div>
+      </a>
+      <a href="/taro-card/{{ next_card.slug }}" class="w-full sm:w-auto flex items-center justify-end gap-3 group p-4 border-2 border-neutral-900  border-dashed rounded-xl">
+        <div class="flex flex-col items-end">
+          <div class="text-xs text-gray-400">Наступна карта</div>
+          <div class="text-white font-semibold">{{ next_card.name_ua }}</div>
+        </div>
+        <span class="text-white group-hover:text-purple-400">→</span>
+      </a>
+    </nav>
+
+    <div class="border-t border-white/10 pt-8 mb-16">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-6">
+        <h2 class="text-2xl sm:text-3xl font-semibold text-white">{{ suit_meta.title }}</h2>
+        <a href="/taro-meaning#{{ suit_meta.anchor }}" class="text-purple-400 hover:text-purple-300 underline text-sm">
+          {{ suit_meta.all_label }}
+        </a>
+      </div>
+      <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4">
+        {% for related in same_suit_cards %}
+        <a href="/taro-card/{{ related.slug }}" class="border border-dashed border-white/10 rounded-xl p-2 text-center hover:scale-105 transition cursor-pointer block">
+          <img decoding="async" loading="lazy" src="/static{{ related.image }}" alt="{{ related.name_ua }} — карта Таро" class="w-full rounded-lg">
+          <h3 class="font-semibold text-base mt-2 text-white">{{ related.name_ua }}</h3>
+        </a>
+        {% endfor %}
+      </div>
+    </div>
   </section>
   <a href="#hero" id="scroll-top" aria-label="Прокрутити вгору"
    class="fixed bottom-8 right-8 w-12 h-12 bg-purple-700 text-white rounded-full shadow-lg flex items-center justify-center opacity-0 pointer-events-none transition-opacity duration-300 hover:bg-purple-500 hover:scale-110 z-50">

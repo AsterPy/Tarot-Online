@@ -12,6 +12,41 @@ templates = Jinja2Templates(directory="app/templates")
 
 tarot_data, cards_by_slug = load_tarot_cards()
 
+SUIT_META = {
+    "arcan": {
+        "title": "Інші Старші Аркани",
+        "all_label": "Усі Старші Аркани",
+        "anchor": "arcan",
+    },
+    "wands": {
+        "title": "Інші карти масті Жезлів",
+        "all_label": "Усі карти масті Жезлів",
+        "anchor": "wands",
+    },
+    "cups": {
+        "title": "Інші карти масті Кубків",
+        "all_label": "Усі карти масті Кубків",
+        "anchor": "cups",
+    },
+    "swords": {
+        "title": "Інші карти масті Мечів",
+        "all_label": "Усі карти масті Мечів",
+        "anchor": "swords",
+    },
+    "pentacles": {
+        "title": "Інші карти масті Пентаклів",
+        "all_label": "Усі карти масті Пентаклів",
+        "anchor": "pentacles",
+    },
+}
+
+ordered_cards = sorted(tarot_data, key=lambda c: c.get("id", 0))
+card_index_by_slug = {c["slug"]: i for i, c in enumerate(ordered_cards)}
+cards_by_suit = {key: [] for key in SUIT_META}
+for _card in ordered_cards:
+    _suit = _card.get("suit") or "arcan"
+    cards_by_suit.setdefault(_suit, []).append(_card)
+
 @router.get("/taro-online", response_class=HTMLResponse)
 async def taro(request: Request):
     cards = tarot_data.copy()
@@ -72,9 +107,24 @@ async def card_page(request: Request, card_slug: str):
     card = cards_by_slug.get(card_slug)
     if not card:
         raise HTTPException(status_code=404, detail="Card not found")
+
+    suit_key = card.get("suit") or "arcan"
+    suit_meta = SUIT_META.get(suit_key, SUIT_META["arcan"])
+    same_suit_cards = [
+        c for c in cards_by_suit.get(suit_key, []) if c["slug"] != card_slug
+    ]
+
+    idx = card_index_by_slug[card_slug]
+    prev_card = ordered_cards[(idx - 1) % len(ordered_cards)]
+    next_card = ordered_cards[(idx + 1) % len(ordered_cards)]
+
     return templates.TemplateResponse("card.html", {
         "request": request,
-        "card": card
+        "card": card,
+        "suit_meta": suit_meta,
+        "same_suit_cards": same_suit_cards,
+        "prev_card": prev_card,
+        "next_card": next_card,
     })
 
 @router.get("/karta-dnya", response_class=HTMLResponse)
