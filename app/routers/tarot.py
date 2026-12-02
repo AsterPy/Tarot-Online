@@ -174,10 +174,13 @@ async def taro(request: Request):
              "card_of_day": card_of_day
              })
 
+CONTENT_LASTMOD = "2026-12-02"
+
+
 @router.get("/sitemap.xml", response_class=Response)
 async def sitemap(request: Request):
     base_url = "https://tarot-online.com.ua"
-    lastmod = date.today().isoformat()
+    today_lastmod = date.today().isoformat()
     static_pages = [
         "/",
         "/onlain-tarolog",
@@ -200,32 +203,32 @@ async def sitemap(request: Request):
         "/taro-pomylky",
         "/traktuvannya-symvoliv-taro",
     ]
-    
+
     urls = "".join([
         f"""
         <url>
             <loc>{base_url}{page}</loc>
-            <lastmod>{lastmod}</lastmod>
+            <lastmod>{today_lastmod if page == "/karta-dnya" else CONTENT_LASTMOD}</lastmod>
             <priority>0.9</priority>
-            <changefreq>weekly</changefreq>
+            <changefreq>{"daily" if page == "/karta-dnya" else "weekly"}</changefreq>
         </url>
         """ for page in static_pages
     ])
 
-    for card in tarot_data:
+    for card in ordered_cards:
         urls += f"""
         <url>
             <loc>{base_url}/taro-card/{card['slug']}</loc>
-            <lastmod>{lastmod}</lastmod>
+            <lastmod>{CONTENT_LASTMOD}</lastmod>
             <priority>0.8</priority>
             <changefreq>monthly</changefreq>
         </url>
         """
-    
+
     xml_content = f"""<?xml version="1.0" encoding="UTF-8"?>
     <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
         {urls}
     </urlset>
     """
-    
+
     return Response(content=xml_content, media_type="application/xml")
