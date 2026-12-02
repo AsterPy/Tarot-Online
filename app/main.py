@@ -1,7 +1,7 @@
 from pathlib import Path
 
 from fastapi import FastAPI, Request
-from fastapi.responses import HTMLResponse, PlainTextResponse, JSONResponse
+from fastapi.responses import HTMLResponse, PlainTextResponse, JSONResponse, RedirectResponse
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 from starlette.exceptions import HTTPException as StarletteHTTPException
@@ -17,7 +17,21 @@ ROBOTS_TXT = Path(__file__).resolve().parent.parent / "robots.txt"
 templates = Jinja2Templates(directory="app/templates")
 
 
+CANONICAL_HOST = "tarot-online.com.ua"
+WWW_HOST = f"www.{CANONICAL_HOST}"
 NO_CACHE_HTML_PATHS = {"/onlain-tarolog", "/karta-dnya"}
+
+
+def _get_client_scheme(request: Request) -> str:
+    cf_visitor = request.headers.get("cf-visitor", "")
+    if '"https"' in cf_visitor:
+        return "https"
+    if '"http"' in cf_visitor:
+        return "http"
+    forwarded_proto = request.headers.get("x-forwarded-proto", "")
+    if forwarded_proto:
+        return forwarded_proto.split(",")[0].strip().lower()
+    return request.url.scheme.lower()
 
 
 @app.middleware("http")
@@ -48,6 +62,19 @@ async def add_cache_headers(request: Request, call_next):
                     "public, max-age=300, s-maxage=3600",
                 )
     return response
+
+
+@app.middleware("http")
+async def enforce_canonical_url(request: Request, call_next):
+    host = request.headers.get("host", "").split(":")[0].lower()
+    if host in (CANONICAL_HOST, WWW_HOST):
+        scheme = _get_client_scheme(request)
+        if host == WWW_HOST or scheme != "https":
+            target = f"https://{CANONICAL_HOST}{request.url.path}"
+            if request.url.query:
+                target = f"{target}?{request.url.query}"
+            return RedirectResponse(url=target, status_code=301)
+    return await call_next(request)
 
 
 @app.get("/robots.txt", response_class=PlainTextResponse)
