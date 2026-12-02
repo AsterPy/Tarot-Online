@@ -1,5 +1,6 @@
 User-agent: *
 Allow: /
-Disallow: /reset-tarot-test
+Disallow: /cdn-cgi/
+Disallow: /api/
 
 Sitemap: https://tarot-online.com.ua/sitemap.xml

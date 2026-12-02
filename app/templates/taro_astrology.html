@@ -67,9 +67,6 @@
     <div
       class="tarot-card -ml-16 first:ml-0 cursor-pointer transition hover:-translate-y-4 relative"
       data-image="/static{{ card.image }}"
-      data-name="{{ card.name }}"
-      data-name_ua="{{ card.name_ua }}"
-      data-astrology="{{ card.astrology|e }}"
       data-slug="{{ card.slug }}"
     >
       <img decoding="async"
@@ -82,8 +79,21 @@
   </div>
   </div>
 
-<p class="max-w-4xl mb-16 text-white/80 text-base md:text-lg leading-relaxed">Астрологічний символізм у Таро допомагає розкрити архетипи людської свідомості та приховані космічні закономірності.
-    <br><br>Розуміння стихій та планетарних впливів карт Таро дозволяє краще зрозуміти себе, свій життєвий шлях і навколишній світ.</p>
+<div class="max-w-4xl mb-16 space-y-4 text-white/80 text-base md:text-lg leading-relaxed">
+  <h2 class="text-2xl sm:text-3xl font-semibold text-white">Як читати стихії та астрологічний символізм карт</h2>
+  <p>
+    У системі Таро кожна карта поєднана зі стихією (Вогонь, Вода, Повітря або Земля), планетою чи знаком Зодіаку, що допомагає глибше відчути її характер. Наприклад,
+    <a href="/taro-card/the-star" class="text-purple-400 underline hover:text-purple-300">Зірка</a>,
+    <a href="/taro-card/justice" class="text-purple-400 underline hover:text-purple-300">Справедливість</a> та
+    <a href="/taro-card/page-of-swords" class="text-purple-400 underline hover:text-purple-300">Паж Мечів</a>
+    по-різному розкривають тему ясності, натхнення й внутрішнього балансу.
+  </p>
+  <p>
+    Щоб краще орієнтуватися у символах колоди, перегляньте повний довідник
+    <a href="/taro-meaning" class="text-purple-400 underline hover:text-purple-300">значень усіх 78 карт Таро</a> або зробіть
+    <a href="/taro-online" class="text-purple-400 underline hover:text-purple-300">класичний розклад на 3 карти</a>.
+  </p>
+</div>
 </section>
 <a href="#taro" id="scroll-top" aria-label="Прокрутити вгору"
    class="fixed bottom-8 right-8 w-12 h-12 bg-purple-700 text-white rounded-full shadow-lg flex items-center justify-center opacity-0 pointer-events-none transition-opacity duration-300 hover:bg-purple-500 hover:scale-110 z-50">
@@ -113,8 +123,12 @@ const slot = document.querySelector(".slot");
 const readingContainer = document.getElementById("reading-container");
 const readingDiv = document.getElementById("reading");
 
-// Перемішуємо колоду
-cards.sort(() => Math.random() - 0.5);
+// Перемішуємо колоду в DOM
+for (let i = cards.length - 1; i > 0; i--) {
+  const j = Math.floor(Math.random() * (i + 1));
+  [cards[i], cards[j]] = [cards[j], cards[i]];
+}
+cards.forEach(card => deck.appendChild(card));
 
 let hasSelected = false;
 
@@ -132,27 +146,51 @@ cards.forEach(card => {
     slot.innerHTML = "";
     slot.appendChild(img);
 
-    const name = card.dataset.name_ua;
-    const astrology = card.dataset.astrology;
+    const slug = card.dataset.slug;
+    const cardPromise = fetch("/api/card/" + encodeURIComponent(slug))
+      .then(res => {
+        if (!res.ok) throw new Error("Failed to load card");
+        return res.json();
+      });
+    const delay = new Promise(resolve => setTimeout(resolve, 3000));
 
-    readingDiv.innerHTML = `
-      <div class="flex flex-col md:flex-row gap-4 items-center border border-neutral-900 p-4 rounded-xl transform transition-all duration-500 opacity-0 translate-y-10">
-        <div class="max-w-2xl text-center">
-          <h3 class="text-2xl font-semibold mb-6 text-white/90">Астрологія, стихія та символізм карти ${name}</h3>
-          <p class="text-xl text-white/80 mt-1">${astrology}</p>
-          <a href="/taro-card/${card.dataset.slug}" class="text-purple-400 underline mt-2 inline-block">
-            Прочитати більше про карту ${name}
-          </a>
-        </div>
-      </div>
-    `;
+    Promise.all([cardPromise, delay])
+      .then(([data]) => {
+        readingDiv.innerHTML = "";
 
-    setTimeout(() => {
-      readingContainer.classList.remove("hidden");
-      const child = readingDiv.children[0];
-      child.classList.remove("opacity-0", "translate-y-10");
-      child.scrollIntoView({ behavior: "smooth", block: "start" });
-    }, 3000);
+        const wrapper = document.createElement("div");
+        wrapper.className = "flex flex-col md:flex-row gap-4 items-center border border-neutral-900 p-4 rounded-xl transform transition-all duration-500 opacity-0 translate-y-10";
+
+        const content = document.createElement("div");
+        content.className = "max-w-2xl text-center";
+
+        const heading = document.createElement("h3");
+        heading.className = "text-2xl font-semibold mb-6 text-white/90";
+        heading.textContent = "Астрологія, стихія та символізм карти " + data.name_ua;
+
+        const text = document.createElement("p");
+        text.className = "text-xl text-white/80 mt-1";
+        text.textContent = data.astrology;
+
+        const link = document.createElement("a");
+        link.href = "/taro-card/" + encodeURIComponent(data.slug);
+        link.className = "text-purple-400 underline mt-2 inline-block";
+        link.textContent = "Прочитати більше про карту " + data.name_ua;
+
+        content.append(heading, text, link);
+        wrapper.appendChild(content);
+        readingDiv.appendChild(wrapper);
+
+        readingContainer.classList.remove("hidden");
+        requestAnimationFrame(() => {
+          wrapper.classList.remove("opacity-0", "translate-y-10");
+          wrapper.scrollIntoView({ behavior: "smooth", block: "start" });
+        });
+      })
+      .catch(() => {
+        readingDiv.textContent = "Не вдалося завантажити опис карти. Спробуйте оновити сторінку.";
+        readingContainer.classList.remove("hidden");
+      });
   });
 });
 
