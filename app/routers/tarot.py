@@ -118,6 +118,25 @@ async def card_api(card_slug: str):
         },
     )
 
+def build_card_meta_description(card: dict) -> str:
+    name_ua = card["name_ua"]
+    about_raw = card.get("about", "").strip()
+    if about_raw.startswith(("—", "-", "–")):
+        about_raw = about_raw.lstrip("—-– ").strip()
+    first_sentence = about_raw.split(".")[0].strip()
+    if first_sentence:
+        base = f"{name_ua}: {first_sentence}."
+    else:
+        keywords = ", ".join(card.get("keywords", [])[:4])
+        base = f"Значення карти Таро {name_ua}: {keywords}."
+    suffix = " Пряме і перевернуте положення, кохання, робота, так чи ні."
+    candidate = base + suffix if len(base) + len(suffix) <= 165 else base
+    if len(candidate) <= 165:
+        return candidate
+    words = candidate[:162].rsplit(" ", 1)[0].rstrip(",;:")
+    return words + "."
+
+
 @router.get("/taro-card/{card_slug}", response_class=HTMLResponse)
 async def card_page(request: Request, card_slug: str):
     card = cards_by_slug.get(card_slug)
@@ -133,6 +152,7 @@ async def card_page(request: Request, card_slug: str):
     idx = card_index_by_slug[card_slug]
     prev_card = ordered_cards[(idx - 1) % len(ordered_cards)]
     next_card = ordered_cards[(idx + 1) % len(ordered_cards)]
+    meta_description = build_card_meta_description(card)
 
     return templates.TemplateResponse("card.html", {
         "request": request,
@@ -141,6 +161,7 @@ async def card_page(request: Request, card_slug: str):
         "same_suit_cards": same_suit_cards,
         "prev_card": prev_card,
         "next_card": next_card,
+        "meta_description": meta_description,
     })
 
 @router.get("/karta-dnya", response_class=HTMLResponse)

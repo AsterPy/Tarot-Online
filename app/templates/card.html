@@ -1,22 +1,22 @@
 {% extends "base.html" %}
 
-{% block title %}{{ card.name_ua }} — Значення карти Таро{% endblock %}
+{% block title %}{{ card.name_ua }} ({{ card.name }}) — значення карти Таро у коханні, роботі, так чи ні{% endblock %}
 
 {% block head %}
-<meta name="description" content="Дізнайтеся повне значення карти Таро {{ card.name_ua }}: ключові сенси, пряме та перевернуте положення, символіка, вплив на любов, кар’єру та фінанси, астрологія та стихія.">
-<meta name="keywords" content="{{ card.name_ua }}, {{ card.name }}, значення карти Таро, Таро онлайн, гадання Таро, карта Таро {{ card.name_ua }}, символіка карти Таро, пряма та перевернута карта">
+<meta name="description" content="{{ meta_description }}">
+<meta name="keywords" content="{{ card.name_ua }}, {{ card.name }}, {{ card.keywords | join(', ') }}, значення карти Таро, карта Таро {{ card.name_ua }}, пряма та перевернута карта">
 <link rel="canonical" href="https://tarot-online.com.ua/taro-card/{{ card.slug }}">
 
 <!-- Open Graph -->
 <meta property="og:type" content="website">
-<meta property="og:title" content="{{ card.name_ua }} — Значення карти Таро">
-<meta property="og:description" content="Дізнайтеся повне значення карти Таро {{ card.name_ua }}: ключові сенси, пряме та перевернуте положення, символіка, вплив на любов, кар’єру та фінанси, астрологія та стихія.">
+<meta property="og:title" content="{{ card.name_ua }} ({{ card.name }}) — значення карти Таро">
+<meta property="og:description" content="{{ meta_description }}">
 <meta property="og:url" content="https://tarot-online.com.ua/taro-card/{{ card.slug }}">
 
 <!-- Twitter -->
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="{{ card.name_ua }} — Значення карти Таро">
-<meta name="twitter:description" content="Дізнайтеся повне значення карти Таро {{ card.name_ua }}: ключові сенси, пряме та перевернуте положення, символіка, вплив на любов, кар’єру та фінанси, астрологія та стихія.">
+<meta name="twitter:title" content="{{ card.name_ua }} ({{ card.name }}) — значення карти Таро">
+<meta name="twitter:description" content="{{ meta_description }}">
 {% endblock %}
 
 {% block og_image %}
