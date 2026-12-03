@@ -2,7 +2,7 @@ import random
 from datetime import date
 
 from fastapi import APIRouter, Request, HTTPException
-from fastapi.responses import HTMLResponse, JSONResponse, Response
+from fastapi.responses import HTMLResponse, JSONResponse, PlainTextResponse, Response
 from fastapi.templating import Jinja2Templates
 
 from app.core.data_loader import load_tarot_cards
@@ -232,3 +232,76 @@ async def sitemap(request: Request):
     """
 
     return Response(content=xml_content, media_type="application/xml")
+
+
+def _build_llms_txt() -> str:
+    base_url = "https://tarot-online.com.ua"
+    lines = [
+        "# Tarot Online",
+        "",
+        "> Український вебсервіс безкоштовних онлайн-розкладів карт Таро, персонального онлайн-таролога та повного довідника значень усіх 78 карт класичної колоди Райдера–Вейта.",
+        "",
+        "Tarot Online створено як безпечний, пізнавальний інструмент для самопізнання, рефлексії та усвідомленого аналізу життєвих ситуацій. Матеріали сайту написані українською мовою, не містять фаталізму, маніпуляцій чи медичних/фінансових гарантій.",
+        "",
+        "## Онлайн-розклади та інструменти",
+        f"- [Головна сторінка]({base_url}/): огляд усіх безкоштовних розкладів Таро, карти дня, довідника карт та блогу.",
+        f"- [Таролог онлайн]({base_url}/onlain-tarolog): персональний розклад на 3 карти (суть ситуації, поточний вплив, порада) з тлумаченням під запитання користувача (до 2 розкладів на день).",
+        f"- [Класичний розклад Таро на 3 карти]({base_url}/taro-online): інтерактивний розклад «Минуле — Теперішнє — Майбутнє» з прямим та перевернутим положенням.",
+        f"- [Гадання «Так чи ні» онлайн]({base_url}/taro-yes-or-no): швидка відповідь однією картою Таро на конкретне запитання.",
+        f"- [Карта дня на сьогодні]({base_url}/karta-dnya): щоденна карта Таро та підказка дня, що оновлюється кожного дня.",
+        f"- [Таро на кохання та стосунки]({base_url}/taro-love): онлайн-розклад для аналізу почуттів, взаєморозуміння та динаміки у парі.",
+        f"- [Таро на кар’єру, роботу та фінанси]({base_url}/taro-career): онлайн-розклад для професійних і фінансових питань.",
+        f"- [Астрологія та символізм Таро]({base_url}/taro-astrology): розклад із акцентом на стихії, планетарні впливи та архетипи карт.",
+        f"- [Значення усіх 78 карт Таро]({base_url}/taro-meaning): повний каталог Старших та Молодших Арканів за мастями.",
+        "",
+        "## Блог та навчальні гайди",
+        f"- [Блог про карти Таро]({base_url}/blog): добірка практичних статей та інструкцій для початківців і практиків.",
+        f"- [Що таке карти Таро]({base_url}/shcho-take-karty-taro): історія колоди, структура 78 карт і принципи роботи для самопізнання.",
+        f"- [Як робити розклад карт Таро для початківців]({base_url}/yak-robyty-rozklad-taro): покрокова інструкція, формулювання відкритих запитань і базові схеми.",
+        f"- [Як робити розклад з тарологом онлайн]({base_url}/yak-robyty-rozklad-z-tarologom-onlain): як підготуватися, поставити точне запитання та прочитати відповідь із 3 карт.",
+        f"- [Пряме положення карти Таро]({base_url}/pryame-polozhennia-karty-taro): правила тлумачення прямих арканів на практичних прикладах.",
+        f"- [Перевернуте положення карти Таро]({base_url}/perevernute-polozhennia-karty-taro): 4 підходи до читання перевернутих карт без страху й фаталізму.",
+        f"- [Як працює гадання «Так чи ні» на Таро]({base_url}/gadannia-tak-chy-ni-taro): правила формулювання запитань та групи карт («так», «ні», «потрібен час»).",
+        f"- [Карти Таро і кохання]({base_url}/karty-taro-i-kokhannia): ключові любовні аркани, схеми розкладів і приклади запитань про стосунки.",
+        f"- [Карти Таро для кар’єри та фінансів]({base_url}/taro-kariera-finansy): ключові карти роботи й достатку та практичні розклади.",
+        f"- [Найпоширеніші помилки при гаданні на Таро]({base_url}/taro-pomylky): 6 типових помилок новачків і чекліст перед розкладом.",
+        f"- [Як правильно трактувати символи на картах Таро]({base_url}/traktuvannya-symvoliv-taro): значення кольорів, стихій, чисел і візуальних образів.",
+    ]
+
+    suit_sections = [
+        ("arcan", "Старші Аркани (22 карти)"),
+        ("wands", "Молодші Аркани — Жезли (14 карт)"),
+        ("cups", "Молодші Аркани — Кубки (14 карт)"),
+        ("swords", "Молодші Аркани — Мечі (14 карт)"),
+        ("pentacles", "Молодші Аркани — Пентаклі (14 карт)"),
+    ]
+
+    for suit_key, heading in suit_sections:
+        lines.extend(["", f"## {heading}"])
+        for card in cards_by_suit.get(suit_key, []):
+            keywords = ", ".join(card.get("keywords", [])[:4])
+            lines.append(
+                f"- [{card['name_ua']} ({card['name']})]({base_url}/taro-card/{card['slug']}): {keywords}."
+            )
+
+    lines.extend([
+        "",
+        "## Додаткова інформація",
+        f"- [Карта сайту XML]({base_url}/sitemap.xml): повний список усіх 98 канонічних сторінок сайту.",
+        "- Мова сайту: українська (uk-UA).",
+        "- Контактна пошта: tarot.online.com.ua@gmail.com",
+        "",
+    ])
+    return "\n".join(lines)
+
+
+LLMS_TXT_CONTENT = _build_llms_txt()
+
+
+@router.get("/llms.txt", response_class=PlainTextResponse)
+async def llms_txt():
+    return PlainTextResponse(
+        content=LLMS_TXT_CONTENT,
+        media_type="text/plain; charset=utf-8",
+        headers={"Cache-Control": "public, max-age=3600, s-maxage=86400"},
+    )
