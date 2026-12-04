@@ -13,7 +13,7 @@ templates = Jinja2Templates(directory="app/templates")
 
 tarot_data, _ = load_tarot_cards()
 
-MAX_DAILY_QUESTIONS = 2
+MAX_DAILY_QUESTIONS = 3
 daily_ip_limits = {}
 
 def get_cookie_count(request: Request, today_str: str) -> int:
